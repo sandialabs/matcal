@@ -209,7 +209,7 @@ vfm_model.add_constants(
     A=A_goal,
     b=b_goal,
 )
-vfm_model.set_number_of_cores(8)
+vfm_model.set_number_of_cores(4)
 vfm_model.add_boundary_condition_data(field_data)
 vfm_model.set_displacement_field_names("U", "V")
 vfm_model.set_number_of_time_steps(400)
