@@ -199,6 +199,21 @@ class TestGradientDakotaFileSharedSettings(MatcalUnitTest):
         self.assertNotIn("options_file", self._method_lines())
         self.assertNotIn("variable_tolerance", self._method_lines())
 
+    def test_optpp_deck_has_tight_gradient_tolerance(self):
+        for method in ["optpp_g_newton", "optpp_q_newton", "optpp_fd_newton",
+                       "optpp_cg"]:
+            with self.subTest(method=method):
+                self.grad_file.set_method(method)
+                gradient_tolerance = self._method_lines()["gradient_tolerance"]
+                self.assertEqual(gradient_tolerance.get_values()[1], 1e-12)
+
+    def test_leaving_optpp_removes_gradient_tolerance(self):
+        for method in ["nl2sol", "rol"]:
+            with self.subTest(method=method):
+                self.grad_file.set_method("optpp_q_newton")
+                self.grad_file.set_method(method)
+                self.assertNotIn("gradient_tolerance", self._method_lines())
+
     def test_invalid_absolute_tolerance(self):
         with self.assertRaises(TypeError):
             self.grad_file.set_absolute_convergence_tolerance("a")

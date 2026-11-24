@@ -19,6 +19,8 @@ from matcal.dakota.gradient_convergence import (
     total_objective,
 )
 
+OPTPP_METHODS = ["optpp_g_newton", "optpp_q_newton", "optpp_fd_newton", "optpp_cg"]
+
 
 class TestConvergenceSettings(MatcalUnitTest):
     def setUp(self):
@@ -85,6 +87,24 @@ class TestDakotaSettingLines(MatcalUnitTest):
             self.assertNotIn(
                 "convergence_tolerance", keywords_to_remove(method, self.settings)
             )
+
+    def test_optpp_methods_get_tight_gradient_tolerance(self):
+        for method in OPTPP_METHODS:
+            with self.subTest(method=method):
+                self.assertEqual(
+                    method_specific_lines(method), {"gradient_tolerance": 1e-12}
+                )
+
+    def test_optpp_relative_is_written_for_dakota(self):
+        settings = ConvergenceSettings(relative=1e-6, max_function_evaluations=50)
+        for method in OPTPP_METHODS:
+            with self.subTest(method=method):
+                self.assertEqual(
+                    dakota_setting_lines(method, settings),
+                    {"convergence_tolerance": 1e-6, "max_function_evaluations": 50},
+                )
+                checked = matcal_checked_settings(method, settings)
+                self.assertFalse(checked.is_active())
 
     def test_common_methods_only_relative_and_evaluations(self):
         lines = dakota_setting_lines("optpp_q_newton", self.settings)
@@ -158,6 +178,18 @@ class TestKeywordsToRemove(MatcalUnitTest):
         self.assertIn(
             "options_file", keywords_to_remove("nl2sol", ConvergenceSettings())
         )
+
+    def test_other_methods_remove_gradient_tolerance(self):
+        for method in ["nl2sol", "dot_sqp", "rol"]:
+            with self.subTest(method=method):
+                removed = keywords_to_remove(method, ConvergenceSettings())
+                self.assertIn("gradient_tolerance", removed)
+
+    def test_optpp_methods_keep_gradient_tolerance(self):
+        for method in OPTPP_METHODS:
+            with self.subTest(method=method):
+                removed = keywords_to_remove(method, ConvergenceSettings())
+                self.assertNotIn("gradient_tolerance", removed)
 
     def test_written_keywords_are_kept(self):
         removed = keywords_to_remove("nl2sol", ConvergenceSettings(absolute=1e-4))
