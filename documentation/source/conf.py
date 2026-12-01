@@ -176,7 +176,13 @@ extensions = [
     'sphinx.ext.todo',
     'sphinx.ext.viewcode',
     'sphinx.ext.imgmath',
-    'sphinx.ext.autosectionlabel']
+    'sphinx.ext.autosectionlabel',
+    'matplotlib.sphinxext.plot_directive']
+
+# Figures drawn by ``.. plot::`` blocks: show the figure, not its source code.
+plot_include_source = False
+plot_html_show_source_link = False
+plot_html_show_formats = False
 
 autosummary_generate = True
 numfig = True
