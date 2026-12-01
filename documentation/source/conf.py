@@ -40,11 +40,45 @@ if os.path.exists(site_docs_path):
         if rst_name in _site_toctree_exclude:
             continue
         rsts_to_include.append(rst_name)
+
+
+def _copy_hidden_site_sections(docs_path: str) -> list[str]:
+    """
+    Copy each subdirectory of the site documentation that has an
+    ``index.rst`` (its ``.rst`` files, recursively) into the build.
+
+    :param docs_path: the site documentation directory.
+    :return: the ``<subdirectory>/index`` documents, for a hidden toctree.
+    """
+    sections = []
+    for entry in sorted(os.listdir(docs_path)):
+        section_path = os.path.join(docs_path, entry)
+        if not os.path.isfile(os.path.join(section_path, "index.rst")):
+            continue
+        for root, _, files in os.walk(section_path):
+            for name in files:
+                if not name.endswith(".rst"):
+                    continue
+                target = os.path.relpath(os.path.join(root, name), docs_path)
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.copyfile(os.path.join(root, name), target)
+        sections.append(f"{entry}/index")
+    return sections
+
+
+# Site subdirectories with an index.rst are hidden sections: their pages build
+# and link to each other, but are not shown in the navigation.
+hidden_site_sections = []
+if os.path.exists(site_docs_path):
+    hidden_site_sections = _copy_hidden_site_sections(site_docs_path)
 with open("site_includes.rst", 'w') as f:
     if rsts_to_include:
         f.write('.. toctree::\n\t:maxdepth: 3\n\n')
         for rst in rsts_to_include:
             f.write(f'\t{rst}\n')
+    if hidden_site_sections:
+        f.write('\n.. toctree::\n\t:hidden:\n\n')
+        f.writelines(f'\t{section}\n' for section in hidden_site_sections)
     
 # Pre-trained (site-specific) surrogate documentation. The "Pre-trained
 # Surrogates" section of Surrogates.rst includes the generated file below. When
