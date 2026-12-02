@@ -844,6 +844,7 @@ class _MinimizeCallbackWithCounter:
 def _fit_posterior(residuals, residual_sensitivities, sigma_estimate, 
                   noise_variance, method='nelder-mead'):
     nparameters = residual_sensitivities.shape[1]
+    sigma_estimate = _make_admissible_initial_covariance(sigma_estimate)
     init_variances, init_correlation_coefficients = _decompose_covariance(sigma_estimate)
     init_theta = _to_theta(init_variances, init_correlation_coefficients)
     init_theta = [x for x in init_theta]
@@ -864,6 +865,25 @@ def _fit_posterior(residuals, residual_sensitivities, sigma_estimate,
     optimized_sigma = _process_fitted_covariance_result(theta, 
                                                         nparameters)
     return optimized_sigma
+
+
+def _make_admissible_initial_covariance(covariance: np.ndarray) -> np.ndarray:
+    """Return a positive definite starting covariance for the fit.
+
+    The fit rejects covariances that are not positive definite, so an
+    indefinite linear algebra estimate is projected first by raising its
+    eigenvalues to a small fraction of the largest one.
+
+    :param covariance: the initial parameter covariance estimate.
+    :return: the estimate, or its positive definite projection.
+    """
+    eigenvalues = np.linalg.eigvalsh(_symmetrize_matrix(covariance))
+    minimum_eigenvalue = 1e-10 * np.max(np.abs(eigenvalues))
+    if np.min(eigenvalues) > minimum_eigenvalue:
+        return covariance
+    logger.warning("The initial parameter covariance estimate is not positive "
+                   "definite; projecting it before the covariance fit.")
+    return _project_symmetric_matrix_to_psd(covariance, minimum_eigenvalue)
 
 
 def _fitted_posterior_objective(theta, residuals, 
@@ -910,6 +930,9 @@ def _log_posterior_predictive(theta, residual_sensitivities, residuals, noise_va
     if noise_variance == 0.0:
         noise_variance = _small
     variances, correlation_coefficients = _from_theta(theta, residual_sensitivities.shape[1])
+    if not _correlation_is_positive_definite(correlation_coefficients, len(variances)):
+        # Reject this candidate: it is not a valid parameter covariance.
+        return -np.inf
     Sigma_y = _pushed_forward_variances(variances,correlation_coefficients,residual_sensitivities)
     Sigma_y = Sigma_y + noise_variance*np.eye(Sigma_y.shape[0])
     logdetSigma_y = _get_log_determinant_of_positive_definite_matrix(Sigma_y)
@@ -949,6 +972,23 @@ def _get_log_determinant_of_positive_definite_matrix(
     if sign <= 0 or not np.isfinite(log_determinant):
         return None
     return float(log_determinant)
+
+
+def _correlation_is_positive_definite(correlation_coefficients: np.ndarray,
+                                      number_of_parameters: int) -> bool:
+    """Return True if the correlation coefficients form a positive definite matrix.
+
+    :param correlation_coefficients: the upper-triangle correlation coefficients
+        in row order.
+    :param number_of_parameters: the size of the correlation matrix.
+    """
+    correlation = _assemble_covariance_matrix(np.ones(number_of_parameters),
+                                              correlation_coefficients)
+    try:
+        np.linalg.cholesky(correlation)
+    except np.linalg.LinAlgError:
+        return False
+    return True
 
 
 def _from_theta(theta, nparameters, clip=True):

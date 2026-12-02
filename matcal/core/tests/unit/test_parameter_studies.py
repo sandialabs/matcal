@@ -23,7 +23,9 @@ from matcal.core.parameter_studies import (FiniteDifference, ClassicLaplaceStudy
                                            _get_residual_covariance, 
                                            _combine_array_list_into_zero_padded_single_array, 
                                            _package_parameter_specific_results,
+                                           _correlation_is_positive_definite,
                                            _fit_posterior,
+                                           _make_admissible_initial_covariance,
                                            _get_log_determinant_of_positive_definite_matrix,
                                            _log_posterior_predictive,
                                            _project_symmetric_matrix_to_psd,
@@ -860,6 +862,47 @@ class TestFitPosteriors(MatcalUnitTest):
         fitted_posterior = _fit_posterior(resids, sens, start, noise_guess, method=None)
         self.assert_close_arrays(cov, fitted_posterior, show_on_fail=True, 
                                  rtol=1e-2)
+
+
+class TestPositiveDefiniteParameterCovariance(MatcalUnitTest):
+    def setUp(self):
+        super().setUp(__file__)
+        self.indefinite_correlation = np.array([0.9, 0.9, -0.9])
+        self.sensitivities = np.array([[1.0, 0.0, 0.5], [0.0, 2.0, 0.1],
+                                       [1.0, 1.0, 1.0], [0.3, 0.2, 2.0]])
+        self.residuals = np.array([[0.1, -0.2, 0.05, 0.0], [-0.1, 0.3, 0.0, 0.1]])
+
+    def test_correlation_positive_definite_check(self):
+        self.assertTrue(_correlation_is_positive_definite(np.array([0.5, 0.2, 0.1]), 3))
+        self.assertFalse(_correlation_is_positive_definite(
+            self.indefinite_correlation, 3))
+
+    def test_indefinite_parameter_covariance_candidate_is_rejected(self):
+        theta = _to_theta(np.ones(3), self.indefinite_correlation)
+        value = _log_posterior_predictive(theta, self.sensitivities,
+                                          self.residuals, 0.01)
+        self.assertEqual(value, -np.inf)
+
+    def test_admissible_initial_covariance_keeps_positive_definite_estimate(self):
+        covariance = np.array([[2.0, 0.5], [0.5, 1.0]])
+        self.assert_close_arrays(_make_admissible_initial_covariance(covariance),
+                                 covariance)
+
+    def test_admissible_initial_covariance_projects_indefinite_estimate(self):
+        covariance = np.array([[1.0, 2.0], [2.0, 1.0]])
+        projected = _make_admissible_initial_covariance(covariance)
+        self.assertGreater(np.min(np.linalg.eigvalsh(projected)), 0.0)
+
+    def test_fit_from_indefinite_estimate_is_positive_definite(self):
+        rng = np.random.default_rng(5)
+        sensitivities = np.column_stack([np.linspace(0, 1, 20), np.ones(20),
+                                         np.linspace(0, 1, 20) ** 2])
+        scatter = rng.multivariate_normal(np.zeros(3), np.diag([0.04, 0.01, 0.02]), 30)
+        residuals = scatter @ sensitivities.T + rng.normal(0, 0.01, (30, 20))
+        indefinite = np.array([[0.04, 0.03, 0.03], [0.03, 0.01, -0.02],
+                               [0.03, -0.02, 0.02]])
+        fitted = _fit_posterior(residuals, sensitivities, indefinite, 1e-4)
+        self.assertGreater(np.min(np.linalg.eigvalsh(fitted)), 0.0)
 
 
 class TestClassicLaplaceStudy(StudyBaseUnitTests.CommonTests):
