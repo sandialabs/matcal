@@ -68,6 +68,7 @@ class _DramMethodMuq(BaseMethodType):
         dram = "dram"
         proposal_covariance = "proposal_covariance"
         burn_in_samples = "burn_in_samples"
+        export_chain_points_file = "export_chain_points_file"
         chain_samples = "chain_samples"
         muq = "muq"
 
@@ -76,6 +77,7 @@ class _DramMethodMuq(BaseMethodType):
     default_values = {Keywords.muq:True,
                       Keywords.chain_samples:100, 
                       Keywords.burn_in_samples:10,
+                      Keywords.export_chain_points_file:f'"{DAKOTA_MCMC_CHAIN_FILE}"',
                       Keywords.dram:True
                       }
 
@@ -278,22 +280,17 @@ def DramBayesianCalibrationStudy(*parameters, library='queso'):
     guess used to define the proposal covariance. But the better the user submitted
     values, the more efficient the early chain will be. 
     
-    There are two library options for using DRAM, QUESO and MUQ. Currently, 
-    only QUESO is fully supported with MatCal. MUQ is a newer library and can 
-    be run with MatCal, however it is on the user to gather the Dakota output.
-    The Dakota output can be found in the 'dakota.out' file.  
-    There is work with the Dakota team to add the necessary features to make 
-    MUQ fully supported by MatCal.
+    There are two library options for using DRAM, QUESO and MUQ. Both
+    export the posterior chain to a file that MatCal reads to compute
+    the posterior statistics returned in the study results. MUQ requires
+    a proposal covariance to be set with
+    ``set_proposal_covariance``.
     
     :param parameters: The parameters of interest for the study.
     :type parameters: list(:class:`~matcal.core.parameters.Parameter`) or
         :class:`~matcal.core.parameters.ParameterCollection`
     
     :param library: Which library to use for the back end Bayesian calculations. 
-        Currently there are two options queso and muq. queso is the only fully 
-        supported option at the moment. work is underway to fully support muq. 
-        muq will run a study, but the user will need to read the 'dakota.out' file
-        to get the results of their study, and MatCal will raise an error when 
-        the study completes because it can not parse the results correctly. 
+        The options are "queso" (the default) and "muq".
     """
     return matcal_dram_selector.identify(library)(*parameters)

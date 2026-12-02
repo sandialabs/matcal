@@ -5,7 +5,12 @@ from matcal.core.parameters import Parameter, ParameterCollection
 from matcal.dakota.tests.unit.test_dakota_studies_base import TestDakotaStudyBase
 from matcal.dakota.tests.unit.test_input_file_writer import (TestDakotaFileBase, 
                                                              get_param_collection)
+from matcal.dakota.dakota_constants import DAKOTA_MCMC_CHAIN_FILE
 from matcal.dakota.uncertainty_quantification_studies import _DakotaQuesoFileAM, DramBayesianCalibrationStudy
+from matcal.dakota.uncertainty_quantification_studies import (
+    _DakotaMuqFileDram,
+    _DakotaQuesoFileDram,
+)
 from matcal.dakota.uncertainty_quantification_studies import AdaptiveMetropolisBayesianCalibrationStudy
 
 
@@ -64,6 +69,28 @@ class TestDakotaQuesoFile(TestDakotaFileBase.CommonTests):
         self.assertEqual(df.get_proposal_covariance(), "diagonal values 1.0 0.01")
         df.set_proposal_covariance(1.0)
         self.assertEqual(df.get_proposal_covariance(), "diagonal values 1.0")
+
+    def test_input_exports_chain_points_file(self):
+        self.df.populate_variables(self.pc)
+        self.df.set_number_of_expected_responses(10)
+        input_string = self.df.get_input_string()
+        expected = f'export_chain_points_file = "{DAKOTA_MCMC_CHAIN_FILE}"'
+        self.assertIn(expected, input_string)
+
+
+class TestDakotaQuesoDramFile(TestDakotaQuesoFile):
+    _dakota_file_class = _DakotaQuesoFileDram
+
+
+class TestDakotaMuqDramFile(TestDakotaQuesoFile):
+    _dakota_file_class = _DakotaMuqFileDram
+
+    def test_input_selects_muq_dram(self):
+        self.df.populate_variables(self.pc)
+        self.df.set_number_of_expected_responses(10)
+        input_string = self.df.get_input_string()
+        self.assertIn("muq", input_string)
+        self.assertIn("dram", input_string)
 
 
 class TestAMBayesStudy(TestDakotaStudyBase.CommonTests):
