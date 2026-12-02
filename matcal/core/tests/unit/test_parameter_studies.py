@@ -18,6 +18,7 @@ from matcal.core.parameter_studies import (FiniteDifference, ClassicLaplaceStudy
                                            ParameterStudy,
                                            HaltonStudy, 
                                            sample_multivariate_normal,
+                                           _estimate_noise_variance,
                                            _estimate_parameter_covariance, 
                                            _get_residual_covariance, 
                                            _combine_array_list_into_zero_padded_single_array, 
@@ -1152,6 +1153,90 @@ class TestLaplaceStudyCovarianceOptions(MatcalUnitTest):
         results = study.update_laplace_estimate(0.001)
         self.assertAlmostEqual(study._noise_variance, 1e-6)
         self.assertEqual(results.estimated_parameter_covariance.shape, (1, 1))
+
+
+class TestEstimateNoiseVariance(MatcalUnitTest):
+    def setUp(self):
+        super().setUp(__file__)
+        self.rng = np.random.default_rng(42)
+        x = np.linspace(0, 1, 50)
+        self.sensitivities = np.column_stack([x, np.ones_like(x)])
+
+    def _make_residuals(self, number_of_repeats: int,
+                        noise_standard_deviation: float) -> np.ndarray:
+        parameter_covariance = np.array([[0.04, 0.005], [0.005, 0.01]])
+        scatter = self.rng.multivariate_normal(np.zeros(2), parameter_covariance,
+                                               number_of_repeats)
+        noise = self.rng.normal(0, noise_standard_deviation,
+                                (number_of_repeats, self.sensitivities.shape[0]))
+        return scatter @ self.sensitivities.T + noise + 0.3
+
+    def test_recovers_noise_variance_with_parameter_scatter(self):
+        residuals = self._make_residuals(200, 0.05)
+        estimate = _estimate_noise_variance(residuals, self.sensitivities)
+        self.assertAlmostEqual(np.sqrt(estimate), 0.05, delta=0.05 * 0.03)
+
+    def test_noise_free_residuals_give_zero_variance(self):
+        residuals = self._make_residuals(10, 0.0)
+        estimate = _estimate_noise_variance(residuals, self.sensitivities)
+        self.assertAlmostEqual(estimate, 0.0, places=12)
+
+    def test_single_repeat_raises(self):
+        residuals = self._make_residuals(1, 0.05)
+        with self.assertRaises(ValueError):
+            _estimate_noise_variance(residuals, self.sensitivities)
+
+    def test_too_few_residuals_raises(self):
+        residuals = self._make_residuals(5, 0.05)[:, :2]
+        with self.assertRaises(ValueError):
+            _estimate_noise_variance(residuals, self.sensitivities[:2, :])
+
+
+class TestLaplaceStudyNoiseEstimate(MatcalUnitTest):
+    def setUp(self):
+        super().setUp(__file__)
+
+    def _make_noisy_study(self, number_of_repeats: int) -> LaplaceStudy:
+        rng = np.random.default_rng(7)
+        study = LaplaceStudy(Parameter("a", 0, 10))
+        study.set_parameter_center(a=1)
+        data = []
+        for index in range(number_of_repeats):
+            values = linear_model_with_length(1 + 0.01 * index)
+            values["y"] = values["y"] + rng.normal(0, 0.01, values["y"].shape)
+            data.append(convert_dictionary_to_data(values))
+        study.add_evaluation_set(PythonModel(linear_model_with_length),
+                                 DirectCurveBasedInterpolatedObjective("x", "y"),
+                                 DataCollection("test", *data),
+                                 data_conditioner_class=ReturnPassedDataConditioner)
+        study.set_calibrate_covariance(False)
+        return study
+
+    def test_noise_estimate_is_off_by_default(self):
+        study = LaplaceStudy(Parameter("a", 0, 10))
+        self.assertFalse(study._estimate_noise)
+
+    def test_set_noise_estimate_turns_estimate_off(self):
+        study = LaplaceStudy(Parameter("a", 0, 10))
+        study.set_estimate_noise()
+        self.assertTrue(study._estimate_noise)
+        study.set_noise_estimate(0.1)
+        self.assertFalse(study._estimate_noise)
+        with self.assertRaises(TypeError):
+            study.set_estimate_noise(1)
+
+    def test_launch_reports_estimated_noise(self):
+        study = self._make_noisy_study(30)
+        study.set_estimate_noise()
+        results = study.launch()
+        estimate = results.estimated_noise_standard_deviation
+        self.assertAlmostEqual(estimate, 0.01, delta=0.003)
+        self.assertAlmostEqual(study._noise_variance, estimate**2)
+
+    def test_launch_without_estimate_has_no_noise_result(self):
+        study = self._make_noisy_study(3)
+        results = study.launch()
+        self.assertNotIn("estimated_noise_standard_deviation", results.outcome)
 
 
 class TestParameterCovarianceEstimators(MatcalUnitTest):

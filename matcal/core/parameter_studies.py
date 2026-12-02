@@ -489,6 +489,53 @@ def _raise_unidentifiable_parameters_error(residual_sensitivities: np.ndarray,
         "estimate.")
 
 
+def _estimate_noise_variance(residuals: np.ndarray,
+                             sensitivities: np.ndarray) -> float:
+    """Estimate the measurement noise variance from repeat residuals.
+
+    Under the linearized embedded-error model the repeat residuals are
+    ``R = m - y = -(A xi + eta)``.
+    Removing the repeat mean and projecting out the column space of the
+    sensitivities leaves only noise, so the variance estimate is the mean
+    square of that remainder corrected for the lost degrees of freedom.
+
+    :param residuals: center residuals, one row per repeat.
+    :param sensitivities: residual sensitivities with one column per
+        parameter.
+    :return: the estimated noise variance.
+    :raises ValueError: if there are fewer than two repeats or not more
+        residuals than identifiable parameter directions.
+    """
+    residuals = np.atleast_2d(residuals)
+    number_of_repeats, number_of_residuals = residuals.shape
+    centered_residuals = residuals - np.mean(residuals, axis=0)
+    coefficients, _, rank, _ = np.linalg.lstsq(sensitivities, centered_residuals.T,
+                                               rcond=None)
+    _check_noise_variance_is_determined(number_of_repeats, number_of_residuals, rank)
+    noise_residuals = centered_residuals.T - sensitivities @ coefficients
+    degrees_of_freedom = (number_of_residuals - rank) * (number_of_repeats - 1)
+    return float(np.sum(noise_residuals**2) / degrees_of_freedom)
+
+
+def _check_noise_variance_is_determined(number_of_repeats: int,
+                                        number_of_residuals: int,
+                                        sensitivity_rank: int) -> None:
+    """Raise if the residuals cannot separate noise from parameter scatter.
+
+    :param number_of_repeats: number of repeat data sets.
+    :param number_of_residuals: number of residuals per repeat.
+    :param sensitivity_rank: rank of the residual sensitivity matrix.
+    :raises ValueError: if the noise variance cannot be estimated.
+    """
+    if number_of_repeats < 2:
+        raise ValueError("Estimating the noise requires at least two repeat data "
+                         f"sets, but {number_of_repeats} were provided.")
+    if number_of_residuals <= sensitivity_rank:
+        raise ValueError("Estimating the noise requires more residuals per repeat "
+                         f"({number_of_residuals}) than identifiable parameter "
+                         f"directions ({sensitivity_rank}).")
+
+
 def _get_residual_covariance(residuals):
     Sigma_y = np.cov(residuals.T) 
     return np.atleast_2d(Sigma_y)
@@ -1458,6 +1505,30 @@ class LaplaceStudy(_LaplaceStudyBase):
         """
         check_value_is_nonnegative_real(noise_estimate, "noise_estimate")
         self._noise_variance = noise_estimate**2
+        self._estimate_noise = False
+
+    def set_estimate_noise(self, estimate_noise: bool = True) -> None:
+        """
+        Estimate the noise standard deviation from the repeat residuals
+        instead of using a value from
+        :meth:`~matcal.core.parameter_studies.LaplaceStudy.set_noise_estimate`.
+
+        The residuals are centered over the repeats and the part that the
+        parameter sensitivities can explain is removed. What remains is
+        attributed to uncorrelated measurement noise. The estimate is
+        returned in the results as ``estimated_noise_standard_deviation``.
+        Calling
+        :meth:`~matcal.core.parameter_studies.LaplaceStudy.set_noise_estimate`
+        afterwards turns the estimate off again.
+
+        This requires at least two repeat data sets and more residuals per
+        repeat than parameters; otherwise the study raises a ``ValueError``
+        after the evaluations complete.
+
+        :param estimate_noise: whether to estimate the noise from the residuals
+        """
+        check_value_is_bool(estimate_noise, "estimate_noise")
+        self._estimate_noise = estimate_noise
 
     def set_calibrate_covariance(self, calibrate_covariance=True):
         """
@@ -1527,12 +1598,15 @@ class LaplaceStudy(_LaplaceStudyBase):
             residual_gradients
         )
 
+        noise_results = self._update_noise_variance(center_resids, residual_gradients)
+
         covariance_estimates = self._calculate_covariance(
             center_resids,
             residual_gradients
         )
 
         output = self._get_parameter_specific_results("residuals_gradient")
+        output.update(noise_results)
         output.update({"residuals": center_resids})
         output.update({"objective_hessian": objective_hessian})
         output.update({
@@ -1544,6 +1618,18 @@ class LaplaceStudy(_LaplaceStudyBase):
 
         self._results._set_outcome(output)
         self._log_total_sensitivity_information()
+
+    def _update_noise_variance(self, center_resids: np.ndarray,
+                               residual_sensitivities: np.ndarray) -> OrderedDict:
+        """Estimate the noise variance if requested and return its result."""
+        noise_results = OrderedDict()
+        if self._estimate_noise:
+            self._noise_variance = _estimate_noise_variance(center_resids,
+                                                            residual_sensitivities)
+            noise_standard_deviation = np.sqrt(self._noise_variance)
+            noise_results["estimated_noise_standard_deviation"] = noise_standard_deviation
+            logger.info(f"Estimated noise standard deviation: {noise_standard_deviation}\n")
+        return noise_results
 
     def _get_overall_results(self, covariance_estimates):
         results = OrderedDict()
