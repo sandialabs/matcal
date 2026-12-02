@@ -406,18 +406,21 @@ class DakotaOutputReader(object):
     chain_stats[f'pearson'] = OrderedDict({p_order_name:cor})
     chain_stats[f'covariance'] = OrderedDict({p_order_name:co_var})
 
-    self._calculate_covariance(all_parmaeters)
     self.results.update(chain_stats)
 
+  def _calculate_covariance(self, chain_parameters: np.ndarray) -> np.ndarray:
+    """Return the chain covariance and write it to the covariance file.
 
+    The covariance uses the population normalization so that its diagonal
+    equals the square of the ``stddev`` chain statistic.
 
-  def _calculate_covariance(self, all_parmaeters):
-      if self.nparameters > 1:
-        co_var  = np.cov(all_parmaeters, rowvar=False)
-        np.savetxt(DAKOTA_COVARIANCE_FILE, co_var)
-      else:
-        co_var= np.array([[1]])
-      return co_var
+    :param chain_parameters: chain samples with one row per sample and one
+        column per parameter.
+    :return: the parameter covariance matrix, always two-dimensional.
+    """
+    covariance = np.atleast_2d(np.cov(chain_parameters, rowvar=False, ddof=0))
+    np.savetxt(DAKOTA_COVARIANCE_FILE, covariance)
+    return covariance
 
 
   def parse_bayes(self):

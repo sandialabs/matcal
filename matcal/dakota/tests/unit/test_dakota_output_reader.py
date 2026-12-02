@@ -90,7 +90,34 @@ class TestDakotaMCMCChainReader(MatcalUnitTest):
         chain  = read_dakota_mcmc_chain(fn, n_param)
         self.assert_close_arrays(spring, chain['spring_const'], show_on_fail=True)
         self.assert_close_arrays(drag, chain['drag'], show_on_fail=True)
-        
+
+    def _process_mock_chain(self, n_param: int) -> dict:
+        fn = 'mock_mcmc.csv'
+        self._write_mock_mcmc(fn)
+        support_dir = os.path.join(os.path.dirname(__file__), "..",
+                                   "test_support_files")
+        reader = DakotaOutputReader(os.path.join(support_dir, "dakota.out"))
+        reader.nparameters = n_param
+        reader.results = {}
+        reader.process_chain(fn)
+        return reader.results
+
+    def test_single_parameter_chain_covariance_is_variance(self):
+        results = self._process_mock_chain(1)
+        covariance = results['covariance']['spring_const']
+        self.assertEqual(covariance.shape, (1, 1))
+        expected = results['stddev']['spring_const'] ** 2
+        self.assertAlmostEqual(covariance[0, 0], expected)
+
+    def test_two_parameter_chain_covariance_diagonal_matches_stddev(self):
+        results = self._process_mock_chain(2)
+        covariance = results['covariance']['spring_const:drag']
+        self.assertEqual(covariance.shape, (2, 2))
+        expected = [results['stddev'][name] ** 2
+                    for name in ('spring_const', 'drag')]
+        self.assert_close_arrays(np.diag(covariance), expected)
+        self.assertTrue(os.path.exists("covariance.csv"))
+
 
 NL2SOL_OUTPUT = "  Begin\n\n ***** ABSOLUTE FUNCTION CONVERGENCE *****\n\n FUNCTION 1.0E-24\n"
 NL2SOL_FALSE_OUTPUT = " ***** FALSE CONVERGENCE *****\n"
