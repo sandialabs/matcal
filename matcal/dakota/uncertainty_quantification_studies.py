@@ -370,9 +370,9 @@ def DramBayesianCalibrationStudy(*parameters, library='queso'):
 
     There are two library options for using DRAM, QUESO and MUQ. Both
     export the posterior chain to a file that MatCal reads to compute
-    the posterior statistics returned in the study results. MUQ requires
+    the posterior statistics returned in the study results. Both require
     a proposal covariance to be set with
-    ``set_proposal_covariance``.
+    ``set_proposal_covariance`` before the study is launched.
     
     :param parameters: The parameters of interest for the study.
     :type parameters: list(:class:`~matcal.core.parameters.Parameter`) or
