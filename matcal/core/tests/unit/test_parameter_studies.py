@@ -25,6 +25,7 @@ from matcal.core.parameter_studies import (FiniteDifference, ClassicLaplaceStudy
                                            _package_parameter_specific_results,
                                            _correlation_is_positive_definite,
                                            _fit_posterior,
+                                           _fitted_posterior_objective,
                                            _make_admissible_initial_covariance,
                                            _get_log_determinant_of_positive_definite_matrix,
                                            _log_posterior_predictive,
@@ -892,6 +893,13 @@ class TestPositiveDefiniteParameterCovariance(MatcalUnitTest):
         covariance = np.array([[1.0, 2.0], [2.0, 1.0]])
         projected = _make_admissible_initial_covariance(covariance)
         self.assertGreater(np.min(np.linalg.eigvalsh(projected)), 0.0)
+
+    def test_rejected_candidate_objective_is_large_and_finite(self):
+        theta = _to_theta(np.ones(3), self.indefinite_correlation)
+        value = _fitted_posterior_objective(theta, self.residuals,
+                                            self.sensitivities, 0.01)
+        self.assertTrue(np.isfinite(value))
+        self.assertGreater(value, 1e299)
 
     def test_fit_from_indefinite_estimate_is_positive_definite(self):
         rng = np.random.default_rng(5)

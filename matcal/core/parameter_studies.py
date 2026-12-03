@@ -886,10 +886,20 @@ def _make_admissible_initial_covariance(covariance: np.ndarray) -> np.ndarray:
     return _project_symmetric_matrix_to_psd(covariance, minimum_eigenvalue)
 
 
+_REJECTED_CANDIDATE_OBJECTIVE = 1.0e300
+
+
 def _fitted_posterior_objective(theta, residuals, 
                                 residual_sensitivities, noise_estimate):
+    """Return the negative log posterior predictive for the covariance fit.
+
+    Rejected candidates get a large finite value instead of infinity, so
+    the Nelder-Mead simplex never subtracts infinities from each other.
+    """
     obj = -_log_posterior_predictive(theta, residual_sensitivities, 
                                               residuals, noise_estimate)
+    if not np.isfinite(obj):
+        return _REJECTED_CANDIDATE_OBJECTIVE
     return obj
 
 
