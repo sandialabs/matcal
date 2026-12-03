@@ -166,7 +166,9 @@ sphinx_gallery_conf = {
                       '../full_field_verification_examples',
                       '../full_field_study_verification_examples',
                       '../surrogate_examples',
-                      '../surrogate_verification'  
+                      '../surrogate_verification',
+                      '../uq_verification_examples',
+                      '../uq_validation_examples',
                       ],
     # '../solid_mechanics_steel'],   # path to your example scripts
 
@@ -176,7 +178,9 @@ sphinx_gallery_conf = {
                      'full_field_verification_examples',
                      'full_field_study_verification_examples', 
                      'surrogate_examples',
-                     'surrogate_verification'
+                     'surrogate_verification',
+                     'uq_verification_examples',
+                     'uq_validation_examples',
                      ],
     # 'solid_mechanics_steel'],  # path to where to save gallery generated out
     'within_subsection_order': FileNameSortKey,
@@ -252,9 +256,17 @@ def _is_class(what):
     return what == "class"
 
 
+# Users create Bayesian calibration studies only through the
+# DramBayesianCalibrationStudy factory function, so the classes it returns
+# and the adaptive Metropolis study are not documented.
+_UNDOCUMENTED_CLASSES = ["AdaptiveMetropolisBayesianCalibrationStudy",
+                         "QuesoDramBayesianCalibrationStudy",
+                         "MuqDramBayesianCalibrationStudy"]
+
+
 def autodoc_skip_explicit_class_patterns(app, what, name, obj, skip, options):
     skip_list = ["CollectionBase", "Mock", "mock", "Base"]
-    exclude = False
+    exclude = name.split(".")[-1] in _UNDOCUMENTED_CLASSES
     if _is_class(what):
         for skip_pattern in skip_list:
             if (skip_pattern in name and "StudyBase" not in name and
