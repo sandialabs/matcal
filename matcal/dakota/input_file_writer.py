@@ -56,6 +56,7 @@ class DakVarKeys():
     lower_bounds = "lower_bounds"
     upper_bounds = "upper_bounds"
     scale_types = "scale_types"
+    scales = "scales"
     active = "active"
     uncertain = "uncertain"
 
@@ -104,7 +105,10 @@ class ContinuousDesignBlock(BaseDakotaVariablesBlock):
         Add the parameter lines. Dakota's "auto" scaling computes a
         degenerate scale for a parameter with one infinite bound, so when
         any parameter is unbounded the scale types are set per parameter:
-        "auto" for bounded parameters and "none" for unbounded ones.
+        "auto" for bounded parameters, and "value" with the start value as
+        the scale for unbounded ones, so that parameters of very different
+        magnitudes are of order one to the optimizer. An unbounded parameter
+        that starts at zero has a scale of 1, which leaves it unscaled.
 
         :param pc: the parameters to write.
         :type pc: :class:`~matcal.core.parameters.ParameterCollection`
@@ -113,9 +117,22 @@ class ContinuousDesignBlock(BaseDakotaVariablesBlock):
         parameters = [pc[name] for name in pc.get_item_names()]
         if all(parameter.is_bounded() for parameter in parameters):
             return
-        scale_types = ["\"auto\"" if parameter.is_bounded() else "\"none\""
-                       for parameter in parameters]
+        scalings = [_parameter_scaling(parameter) for parameter in parameters]
+        scale_types = [scale_type for scale_type, _ in scalings]
+        scales = [scale for _, scale in scalings]
         self.add_line(InputFileLine(DakVarKeys.scale_types, *scale_types), replace=True)
+        self.add_line(InputFileLine(DakVarKeys.scales, *scales), replace=True)
+
+
+def _parameter_scaling(parameter: Parameter) -> tuple[str, float]:
+    """
+    :param parameter: a parameter of a study with unbounded parameters.
+    :return: the Dakota scale type of ``parameter`` and its scale, which
+        Dakota reads only for "value" scaling.
+    """
+    if parameter.is_bounded():
+        return "\"auto\"", 1.0
+    return "\"value\"", abs(parameter.get_current_value()) or 1.0
 
 
 class UniformUncertainBlock(BaseDakotaVariablesBlock):

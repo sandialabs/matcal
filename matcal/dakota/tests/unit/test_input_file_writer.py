@@ -100,15 +100,24 @@ class DakotaVariableBlockTest(MatcalUnitTest):
         self.assertEqual(var_block.get_line_value(
             DakVarKeys.upper_bounds, index=2), 2)
          
-    def test_continuous_design_vars_do_not_scale_unbounded_parameters(self):
+    def test_continuous_design_vars_scale_unbounded_parameters_by_start(self):
         var_block = ContinuousDesignBlock()
-        pc = ParameterCollection("test", Parameter("a", 0, np.inf, 1.0),
+        pc = ParameterCollection("test", Parameter("a", -np.inf, 0, -250.0),
                                  Parameter("b", 0, 2, 0.2),
                                  Parameter("c", -np.inf, np.inf, 0.0))
         var_block.set_parameters(pc)
         scale_types = var_block.get_line(DakVarKeys.scale_types).get_values()[1:]
-        self.assertEqual(scale_types, ['"none"', '"auto"', '"none"'])
-        self.assertEqual(var_block.get_line_value(DakVarKeys.upper_bounds), np.inf)
+        self.assertEqual(scale_types, ['"value"', '"auto"', '"value"'])
+        scales = var_block.get_line(DakVarKeys.scales).get_values()[1:]
+        self.assertEqual(scales, [250.0, 1.0, 1.0])
+        self.assertEqual(var_block.get_line_value(DakVarKeys.lower_bounds), -np.inf)
+
+    def test_continuous_design_vars_bounded_keep_auto_scaling(self):
+        var_block = ContinuousDesignBlock()
+        pc = ParameterCollection("test", Parameter("b", 0, 2, 0.2))
+        var_block.set_parameters(pc)
+        self.assertEqual(var_block.get_line_value(DakVarKeys.scale_types), '"auto"')
+        self.assertNotIn(DakVarKeys.scales, var_block.lines)
 
     def test_write_uniform_uncertain_vars(self):
         var_block = UniformUncertainBlock()

@@ -107,6 +107,11 @@ ROL_INITIAL_RADIUS = 0.1
 _TIGHT_DAKOTA_TOLERANCE = 1e-12
 _MATCAL_RELATIVE_METHODS = ("dot_sqp", "dot_slp", "dot_mmfd", "conmin_mfd")
 
+# OPT++ also stops when the gradient norm falls below gradient_tolerance,
+# which defaults to 1e-4 and ended most runs before the relative tolerance
+# was met. A tight value leaves convergence_tolerance as the stop.
+_OPTPP_METHODS = ("optpp_g_newton", "optpp_q_newton", "optpp_fd_newton", "optpp_cg")
+
 _METHOD_SETTINGS: dict[str, _MethodSettings] = {
     # NL2SOL minimizes half the sum of squared residuals; MatCal's total
     # objective for least squares methods is the full sum of squares.
@@ -134,6 +139,13 @@ _METHOD_SETTINGS: dict[str, _MethodSettings] = {
             fixed_lines={"convergence_tolerance": _TIGHT_DAKOTA_TOLERANCE},
         )
         for method in _MATCAL_RELATIVE_METHODS
+    },
+    **{
+        method: _MethodSettings(
+            _DEFAULT_METHOD_SETTINGS.dakota_keywords,
+            fixed_lines={"gradient_tolerance": _TIGHT_DAKOTA_TOLERANCE},
+        )
+        for method in _OPTPP_METHODS
     },
 }
 

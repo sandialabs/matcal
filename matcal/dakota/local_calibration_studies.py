@@ -363,7 +363,10 @@ class GradientCalibrationStudy(_GradientDakotaFile, DakotaCalibrationStudyBase):
     recorded. MatCal's relative test must hold for two consecutive iterates.
     DOT and CONMIN also stop on absolute objective change tests that Dakota
     does not expose, so MatCal gives them a Dakota tolerance of 1e-12 and
-    checks the relative tolerance itself. MatCal also counts function
+    checks the relative tolerance itself. The "optpp_*" methods also stop on
+    a gradient norm test with a default tolerance of 1e-4, which ended most
+    runs before the relative tolerance was met, so MatCal sets their
+    ``gradient_tolerance`` to 1e-12. MatCal also counts function
     evaluations for rol, which has no Dakota limit for them. For rol MatCal
     writes ``matcal_rol_options.xml`` with an initial trust region radius of
     0.1 of each scaled parameter range and uses a variable tolerance of 1e-8
