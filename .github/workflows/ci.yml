@@ -87,7 +87,7 @@ jobs:
   # Test stages — reusable matrix with shared setup
   #
   # Pull requests:  py3.13 on ubuntu only (fast feedback)
-  # Post-merge push: full matrix (py3.11-3.13 x ubuntu/macos/windows)
+  # Post-merge push: full matrix (py3.12-3.13 x ubuntu/macos/windows)
   # ============================================================================
   unit-tests:
     uses: ./.github/workflows/test-stage.yml
