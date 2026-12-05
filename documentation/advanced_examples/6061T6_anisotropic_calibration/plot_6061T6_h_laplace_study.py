@@ -7,21 +7,38 @@ to estimate the parameter uncertainty for the calibration.
 This uncertainty quantification study differs from 
 the one in :ref:`304L stainless steel viscoplastic calibration uncertainty quantification`
 because many of the parameters are directly correlated to other parameters in the 
-model. Specifically, the temperature and anisotropy parameters, are 
+model. Specifically, the temperature and anisotropy parameters are 
 multipliers of the yield stress and Voce hardening parameters. As a result,
-we will assume all parameter uncertainty can be attributed to
-the yield stress and Voce hardening parameters alone. This will significantly 
-reduce the cost of the finite difference calculations needed 
-for the :class:`~matcal.core.parameter_studies.LaplaceStudy` and ensure robustness 
-of the method. 
+we attribute all parameter variability to
+the yield stress and Voce hardening parameters alone, and hold the anisotropy
+ratios and temperature parameters at their calibrated values.
+
+We do not treat the anisotropy ratios as uncertain for three reasons:
+
+#. They are relative multipliers fitted to the mean response in each
+   direction, and the specimen-to-specimen scatter in each direction is
+   mostly a scatter in the overall strength and hardening.
+#. The embedded Laplace method treats repeat :math:`j` of every test
+   direction as one realization, although specimens from different
+   directions are different specimens, and it pads directions with fewer
+   tests with zero residuals. With 8 to 9 tension tests per direction and 5
+   to 6 top hat tests per orientation pair, these repeats cannot support
+   the cross-direction covariances of eight parameters.
+#. The finite difference stencil would grow from 7 to 17 evaluations of
+   both models.
+
+As a consequence, every test direction has the same relative scatter in
+the push-forward predictions. Direction-specific variability would require
+a separate study per direction or data resampling, as described in
+:ref:`6061T6 aluminum uncertainty quantification validation`.
 
 We want the uncertainty 
 in these three parameters to account for all uncertainty in the room temperature experiments, 
-so we include these models in the uncertainty study. 
+so we include both room temperature models in the uncertainty study. 
 
-.. warning::
-    The LaplaceStudy is still in development and may not accurately attribute uncertainty to 
-    to the parameters. Always verify results before use.
+.. note::
+    The embedded Laplace method, its assumptions and its verification are
+    described in :ref:`Uncertainty Quantification`.
 
 .. note::
     Useful Documentation links:
@@ -36,6 +53,8 @@ To begin, we import the tools we need for this study.
 from matcal import *
 from site_matcal.sandia.computing_platforms import is_sandia_cluster, get_sandia_computing_platform
 from site_matcal.sandia.tests.utilities import MATCAL_WCID
+
+import copy
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -203,20 +222,6 @@ pc = ParameterCollection("uncertain_params", yield_stress, hardening, b)
 
 
 #%%
-# We also need the anisotropy so we store those parameters with the 
-# current value equal to the calibrated parameter values from the calibration step.
-R22 = Parameter("R22", 0.8, 1.15, 
-        RT_calibrated_params["R22"])
-R33 = Parameter("R33", 0.8, 1.15, 
-        RT_calibrated_params["R33"])
-R12 = Parameter("R12", 0.8, 1.15, 
-        RT_calibrated_params["R12"])
-R23 = Parameter("R23", 0.8, 1.15, 
-        RT_calibrated_params["R23"])
-R31 = Parameter("R31", 0.8, 1.15,
-        RT_calibrated_params["R31"])
-
-#%%
 # The anisotropy parameters and temperature dependence parameters from 
 # :ref:`6061T6 aluminum temperature dependent calibration`
 # will be added as model constants because they are 
@@ -249,28 +254,29 @@ laplace_study.add_evaluation_set(top_hat_model, top_hat_objective, top_hat_data_
 # this value for practical problems, and re-running the study 
 # with different values may be required.
 laplace_study.set_step_size(1e-4)
-# %%
-# For this study type, 
-# providing an inaccurate noise estimate can result in unreasonable solutions. 
-#
-# .. warning:: 
-#    Appropriately handling the noise estimate is an
-#    active area of research. If attempted, some iteration may be required to 
-#    find an valid estimate for noise. 
-#    This can be done by running the study once to evaluate the model response and then re-running
-#    the study as a restart after changing the noise estimate or by calling
-#    :meth:`~matcal.core.parameter_studies.LaplaceStudy.update_laplace_estimate`.
-laplace_study.set_noise_estimate(1e-2)
+#%%
+# We estimate the measurement noise from the residuals with
+# :meth:`~matcal.core.parameter_studies.LaplaceStudy.set_estimate_noise`. The
+# residuals are in the units of the data, psi for the tension data and
+# pounds for the top hat data. A value given with
+# :meth:`~matcal.core.parameter_studies.LaplaceStudy.set_noise_estimate`
+# must be in these units, and one noise level applies to both data sets. The
+# tension residuals are larger and more numerous, so they dominate the
+# estimate.
+laplace_study.set_estimate_noise()
 results = laplace_study.launch()
+print("Estimated noise standard deviation:",
+      results.estimated_noise_standard_deviation)
 
 #%%
 # After the study completes, there are two results of concern:
-#  #. The estimated parameter covariance -  calculated directly from the residual magnitude 
-#     and the gradients of the residuals w.r.t. the parameters. 
-#  #. The fitted parameter covariance - an optimized covariance that ensures the 
-#     the covariance of the parameters is representative of the uncertainty due to 
-#     model form error. This corrects the estimated parameter covariance 
-#     using the objective described in :ref:`Laplace Approximation: Error Attributed to Model Error` 
+#
+# #. The estimated parameter covariance, calculated directly from the
+#    covariance of the repeat residuals and the gradients of the residuals
+#    with respect to the parameters.
+# #. The fitted parameter covariance, the covariance that maximizes the
+#    likelihood of the repeat residuals for the linearized model, starting
+#    from the estimated covariance. See :ref:`Embedded Laplace approximation`.
 #
 # We print both of these values below and save the results to be used in the next 
 # step of this example.
@@ -279,43 +285,86 @@ print("Calibrated covariance estimate:\n", results.fitted_parameter_covariance)
 matcal_save("laplace_study_results.joblib", results)
 
 #%%
-# As noted above, the results can be sensitive to the estimated noise. To illustrate this point, 
-# we re-run the study results processing with updated noise estimates and print the results. 
-# Before updating the results, we save the previous
-# results as copy of themselves because the update just updates the values on the results 
-# object.
-import copy
+# The noise estimate is the scatter of the residuals that the parameter
+# sensitivities cannot explain. It includes model form error outside the
+# span of the sensitivities, so it is an upper bound on the measurement noise.
+# To see how much the result depends on it, we recompute the covariances
+# with no noise using
+# :meth:`~matcal.core.parameter_studies.LaplaceStudy.update_laplace_estimate`,
+# which reuses the model evaluations. The update changes the results object
+# in place, so we copy the first results before updating.
 results = copy.deepcopy(results)
-
-results_high_noise = laplace_study.update_laplace_estimate(1e-1)
-results_high_noise = copy.deepcopy(results_high_noise)
-
-print("Initial covariance estimate noise set to 1e-2:\n", results.estimated_parameter_covariance)
-print("Calibrated covariance estimate noise set to 1e-2:\n", 
-      results.fitted_parameter_covariance)
-
-print("Initial covariance estimate noise set to 1e-1:\n", results_high_noise.estimated_parameter_covariance)
-print("Calibrated covariance estimate noise set to 1e-1:\n", 
-      results_high_noise.fitted_parameter_covariance)
+results_no_noise = copy.deepcopy(laplace_study.update_laplace_estimate(0.0))
+estimated_deviations = np.sqrt(np.diag(results.fitted_parameter_covariance))
+no_noise_deviations = np.sqrt(np.diag(results_no_noise.fitted_parameter_covariance))
+print("Standard deviations with the estimated noise:", estimated_deviations)
+print("Standard deviations with no noise:", no_noise_deviations)
 
 #%%
-# Note the difference in the result.
-# This highlights the sensitivity of the method to the noise estimate. Some iteration may be
-# required to obtain a useful result.
+# For these data, the parameter scatter explains most of the variation in
+# the repeats, so the covariance depends only weakly on the noise level: the
+# standard deviations with no noise are 6 % to 10 % larger.
 #
-# Next, we sample the multivariate normal provided by the study covariance 
-# and calibrated values as the mean and visualize the results using seaborn's
-# KDE pair plot
-num_samples=5000
-uncertain_param_sets = sample_multivariate_normal(num_samples, 
-                                                  results.mean.to_list(),
-                                                  results.fitted_parameter_covariance, 
-                                                  12345, 
-                                                  pc.get_item_names())
-import seaborn as sns
-import pandas as pd
-sns.pairplot(data=pd.DataFrame(uncertain_param_sets), kind="kde" )
+# Next, we plot the parameter distribution given by the study: the mean and
+# fitted covariance define a multivariate normal distribution. The diagonal
+# shows the exact normal distribution of each parameter. Below it, the
+# ellipses are the one, two and three standard deviation contours of the
+# exact normal distribution of each pair of parameters.
+def plot_multivariate_normal(mean, covariance, names, number_of_points=200):
+    mean = np.asarray(mean)
+    covariance = np.asarray(covariance)
+    deviations = np.sqrt(np.diag(covariance))
+    size = len(names)
+    figure, axes = plt.subplots(size, size, figsize=(2.2*size, 2.2*size),
+                                constrained_layout=True)
+    ranges = [np.linspace(m - 4*s, m + 4*s, number_of_points)
+              for m, s in zip(mean, deviations)]
+    for row in range(size):
+        for column in range(size):
+            axis = axes[row, column]
+            if column > row:
+                axis.set_visible(False)
+                continue
+            if row == column:
+                values = ranges[row]
+                density = (np.exp(-0.5*((values - mean[row])/deviations[row])**2)
+                           / (deviations[row]*np.sqrt(2*np.pi)))
+                axis.plot(values, density, color="tab:blue")
+                axis.set_yticks([])
+            else:
+                indices = [column, row]
+                pair_covariance = covariance[np.ix_(indices, indices)]
+                x_grid, y_grid = np.meshgrid(ranges[column], ranges[row])
+                offsets = np.stack([x_grid - mean[column], y_grid - mean[row]], axis=-1)
+                inverse = np.linalg.inv(pair_covariance)
+                squared_distance = np.einsum("...i,ij,...j->...", offsets, inverse,
+                                             offsets)
+                axis.contour(x_grid, y_grid, squared_distance, levels=[1, 4, 9],
+                             colors="tab:blue", linestyles=["-", "--", ":"])
+                axis.plot(mean[column], mean[row], "k+")
+            if row == size - 1:
+                axis.set_xlabel(names[column])
+            if column == 0 and row > 0:
+                axis.set_ylabel(names[row])
+    return figure
+
+
+plot_multivariate_normal(results.mean.to_list(), results.fitted_parameter_covariance,
+                         results.parameter_order)
 plt.show()
-# From this plot, we can see the uncertainty is considerably overestimated
-# and could result in unphysical values of the parameters. This method is still 
-# work in progress for models with significant model form error.
+
+#%%
+# The relative standard deviations and the correlations summarize the
+# estimated specimen-to-specimen variability.
+fitted_covariance = results.fitted_parameter_covariance
+print("Relative standard deviations:",
+      estimated_deviations/np.array(results.mean.to_list()))
+print("Correlation matrix:\n",
+      fitted_covariance/np.outer(estimated_deviations, estimated_deviations))
+
+#%%
+# The yield stress varies least, about one percent, while the hardening
+# parameters vary by about 5 % and 10 % and are negatively correlated: a larger
+# saturation stress with a slower saturation rate produces a similar
+# hardening curve. Whether this variability represents the test data is
+# checked in :ref:`6061T6 aluminum uncertainty quantification validation`.

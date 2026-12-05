@@ -158,7 +158,7 @@ This example has been broken into six steps:
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="    #. Uniaxial Tension Models     #. PythonModel     #. LaplaceStudy      In this example, we will use MatCal&#x27;s LaplaceStudy to estimate the parameter uncertainty for the calibration. ">
+    <div class="sphx-glr-thumbcontainer" tooltip="    #. Uniaxial Tension Models     #. PythonModel     #. LaplaceStudy      In this example, we will use MatCal&#x27;s LaplaceStudy to estimate how much the parameters vary from specimen to specimen. ">
 
 .. only:: html
 
@@ -382,7 +382,7 @@ This example has been broken into several steps:
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This uncertainty quantification study differs from  the one in 304L stainless steel viscoplastic calibration uncertainty quantification because many of the parameters are directly correlated to other parameters in the  model. Specifically, the temperature and anisotropy parameters, are  multipliers of the yield stress and Voce hardening parameters. As a result, we will assume all parameter uncertainty can be attributed to the yield stress and Voce hardening parameters alone. This will significantly  reduce the cost of the finite difference calculations needed  for the LaplaceStudy and ensure robustness  of the method. ">
+    <div class="sphx-glr-thumbcontainer" tooltip="This uncertainty quantification study differs from  the one in 304L stainless steel viscoplastic calibration uncertainty quantification because many of the parameters are directly correlated to other parameters in the  model. Specifically, the temperature and anisotropy parameters are  multipliers of the yield stress and Voce hardening parameters. As a result, we attribute all parameter variability to the yield stress and Voce hardening parameters alone, and hold the anisotropy ratios and temperature parameters at their calibrated values.">
 
 .. only:: html
 

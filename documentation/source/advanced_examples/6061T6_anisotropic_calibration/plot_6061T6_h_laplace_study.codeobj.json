@@ -372,121 +372,6 @@
    "name": "ABC"
   }
  ],
- "R12": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core.parameters",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal",
-   "module_short": "matcal",
-   "name": "Parameter"
-  }
- ],
- "R22": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core.parameters",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal",
-   "module_short": "matcal",
-   "name": "Parameter"
-  }
- ],
- "R23": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core.parameters",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal",
-   "module_short": "matcal",
-   "name": "Parameter"
-  }
- ],
- "R31": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core.parameters",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal",
-   "module_short": "matcal",
-   "name": "Parameter"
-  }
- ],
- "R33": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core.parameters",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core",
-   "module_short": "matcal",
-   "name": "Parameter"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal",
-   "module_short": "matcal",
-   "name": "Parameter"
-  }
- ],
  "RT_calibrated_params": [
   {
    "is_class": false,
@@ -1442,6 +1327,15 @@
    "name": "float"
   }
  ],
+ "estimated_deviations": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ndarray"
+  }
+ ],
  "figsize": [
   {
    "is_class": false,
@@ -1449,6 +1343,15 @@
    "module": "builtins",
    "module_short": "builtins",
    "name": "tuple"
+  }
+ ],
+ "fitted_covariance": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ndarray"
   }
  ],
  "gauge_radius": [
@@ -1844,97 +1747,97 @@
    "name": "ABC.set_core_limit"
   }
  ],
- "laplace_study.set_noise_estimate": [
+ "laplace_study.set_estimate_noise": [
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal.core.parameter_studies",
    "module_short": "matcal",
-   "name": "LaplaceStudy.set_noise_estimate"
+   "name": "LaplaceStudy.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal.core",
    "module_short": "matcal",
-   "name": "LaplaceStudy.set_noise_estimate"
+   "name": "LaplaceStudy.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal",
    "module_short": "matcal",
-   "name": "LaplaceStudy.set_noise_estimate"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core.parameter_studies",
-   "module_short": "matcal.core.parameter_studies",
-   "name": "_LaplaceStudyBase.set_noise_estimate"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core",
-   "module_short": "matcal.core",
-   "name": "_LaplaceStudyBase.set_noise_estimate"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal",
-   "module_short": "matcal",
-   "name": "_LaplaceStudyBase.set_noise_estimate"
+   "name": "LaplaceStudy.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal.core.parameter_studies",
    "module_short": "matcal.core.parameter_studies",
-   "name": "ParameterStudy.set_noise_estimate"
+   "name": "_LaplaceStudyBase.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal.core",
    "module_short": "matcal.core",
-   "name": "ParameterStudy.set_noise_estimate"
+   "name": "_LaplaceStudyBase.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal",
    "module_short": "matcal",
-   "name": "ParameterStudy.set_noise_estimate"
+   "name": "_LaplaceStudyBase.set_estimate_noise"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal.core.parameter_studies",
+   "name": "ParameterStudy.set_estimate_noise"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ParameterStudy.set_estimate_noise"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ParameterStudy.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal.core.study_base",
    "module_short": "matcal.core.study_base",
-   "name": "StudyBase.set_noise_estimate"
+   "name": "StudyBase.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal.core",
    "module_short": "matcal.core",
-   "name": "StudyBase.set_noise_estimate"
+   "name": "StudyBase.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "matcal",
    "module_short": "matcal",
-   "name": "StudyBase.set_noise_estimate"
+   "name": "StudyBase.set_estimate_noise"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "abc",
    "module_short": "abc",
-   "name": "ABC.set_noise_estimate"
+   "name": "ABC.set_estimate_noise"
   }
  ],
  "laplace_study.set_parameter_center": [
@@ -2348,16 +2251,25 @@
    "module": "matcal.core.parameter_studies",
    "module_short": "matcal",
    "name": "LaplaceStudy"
-  },
+  }
+ ],
+ "matcal.core.parameter_studies.LaplaceStudy.set_estimate_noise": [
   {
    "is_class": false,
    "is_explicit": true,
-   "module": "matcal.core.parameter_studies",
-   "module_short": "matcal",
-   "name": "LaplaceStudy"
+   "module": "matcal.core.parameter_studies.LaplaceStudy",
+   "module_short": "matcal.core.parameter_studies.LaplaceStudy",
+   "name": "set_estimate_noise"
   }
  ],
  "matcal.core.parameter_studies.LaplaceStudy.set_noise_estimate": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "matcal.core.parameter_studies.LaplaceStudy",
+   "module_short": "matcal.core.parameter_studies.LaplaceStudy",
+   "name": "set_noise_estimate"
+  },
   {
    "is_class": false,
    "is_explicit": true,
@@ -2456,6 +2368,15 @@
    "name": "int64"
   }
  ],
+ "no_noise_deviations": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ndarray"
+  }
+ ],
  "np.argmax": [
   {
    "is_class": false,
@@ -2472,16 +2393,215 @@
    "name": "argmax"
   }
  ],
- "num_cores": [
+ "np.array": [
   {
    "is_class": false,
    "is_explicit": false,
    "module": "builtins",
    "module_short": "builtins",
-   "name": "int"
+   "name": "builtin_function_or_method"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "array"
   }
  ],
- "num_samples": [
+ "np.asarray": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "builtin_function_or_method"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "asarray"
+  }
+ ],
+ "np.diag": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "diag"
+  }
+ ],
+ "np.einsum": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "einsum"
+  }
+ ],
+ "np.exp": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ufunc"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "exp"
+  }
+ ],
+ "np.ix_": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ix_"
+  }
+ ],
+ "np.linalg.inv": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy.linalg",
+   "module_short": "numpy.linalg",
+   "name": "inv"
+  }
+ ],
+ "np.linspace": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "linspace"
+  }
+ ],
+ "np.meshgrid": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "meshgrid"
+  }
+ ],
+ "np.outer": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "outer"
+  }
+ ],
+ "np.pi": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "float"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "pi"
+  }
+ ],
+ "np.sqrt": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ufunc"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "sqrt"
+  }
+ ],
+ "np.stack": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "stack"
+  }
+ ],
+ "num_cores": [
   {
    "is_class": false,
    "is_explicit": false,
@@ -2562,192 +2682,6 @@
    "module": "abc",
    "module_short": "abc",
    "name": "ABC.get_current_value_dict"
-  }
- ],
- "pc.get_item_names": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core.parameters",
-   "module_short": "matcal",
-   "name": "ParameterCollection.get_item_names"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core",
-   "module_short": "matcal",
-   "name": "ParameterCollection.get_item_names"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal",
-   "module_short": "matcal",
-   "name": "ParameterCollection.get_item_names"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core.utilities",
-   "module_short": "matcal.core.utilities",
-   "name": "CollectionBase.get_item_names"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal.core",
-   "module_short": "matcal.core",
-   "name": "CollectionBase.get_item_names"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matcal",
-   "module_short": "matcal",
-   "name": "CollectionBase.get_item_names"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "abc",
-   "module_short": "abc",
-   "name": "ABC.get_item_names"
-  }
- ],
- "pd.DataFrame": [
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core.frame",
-   "module_short": "pandas.core.frame",
-   "name": "DataFrame"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core",
-   "module_short": "pandas.core",
-   "name": "DataFrame"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas",
-   "module_short": "pandas",
-   "name": "DataFrame"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core.generic",
-   "module_short": "pandas.core.generic",
-   "name": "NDFrame"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core",
-   "module_short": "pandas.core",
-   "name": "NDFrame"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas",
-   "module_short": "pandas",
-   "name": "NDFrame"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core.arraylike",
-   "module_short": "pandas.core.arraylike",
-   "name": "OpsMixin"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core",
-   "module_short": "pandas.core",
-   "name": "OpsMixin"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas",
-   "module_short": "pandas",
-   "name": "OpsMixin"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core.base",
-   "module_short": "pandas.core.base",
-   "name": "PandasObject"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core",
-   "module_short": "pandas.core",
-   "name": "PandasObject"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas",
-   "module_short": "pandas",
-   "name": "PandasObject"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core.indexing",
-   "module_short": "pandas.core.indexing",
-   "name": "IndexingMixin"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core",
-   "module_short": "pandas.core",
-   "name": "IndexingMixin"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas",
-   "module_short": "pandas",
-   "name": "IndexingMixin"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core.accessor",
-   "module_short": "pandas.core.accessor",
-   "name": "DirNamesMixin"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas.core",
-   "module_short": "pandas.core",
-   "name": "DirNamesMixin"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "pandas",
-   "module_short": "pandas",
-   "name": "DirNamesMixin"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "pandas",
-   "module_short": "pandas",
-   "name": "DataFrame"
   }
  ],
  "peak_index": [
@@ -2872,6 +2806,15 @@
    "name": "ABC.get_processors_per_node"
   }
  ],
+ "plot_multivariate_normal": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
  "plt.rc": [
   {
    "is_class": false,
@@ -2904,6 +2847,22 @@
    "name": "show"
   }
  ],
+ "plt.subplots": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "subplots"
+  }
+ ],
  "results": [
   {
    "is_class": false,
@@ -2925,6 +2884,15 @@
    "module": "matcal",
    "module_short": "matcal",
    "name": "StudyResults"
+  }
+ ],
+ "results.estimated_noise_standard_deviation": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "float64"
   }
  ],
  "results.estimated_parameter_covariance": [
@@ -2968,7 +2936,16 @@
    "name": "ResultsAttribute.to_list"
   }
  ],
- "results_high_noise": [
+ "results.parameter_order": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "list"
+  }
+ ],
+ "results_no_noise": [
   {
    "is_class": false,
    "is_explicit": false,
@@ -2991,31 +2968,13 @@
    "name": "StudyResults"
   }
  ],
- "results_high_noise.estimated_parameter_covariance": [
+ "results_no_noise.fitted_parameter_covariance": [
   {
    "is_class": false,
    "is_explicit": false,
    "module": "numpy",
    "module_short": "numpy",
    "name": "ndarray"
-  }
- ],
- "results_high_noise.fitted_parameter_covariance": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "numpy",
-   "module_short": "numpy",
-   "name": "ndarray"
-  }
- ],
- "sample_multivariate_normal": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "builtins",
-   "module_short": "builtins",
-   "name": "function"
   }
  ],
  "scale_data_collection": [
@@ -3048,22 +3007,6 @@
    "module": "matcal",
    "module_short": "matcal",
    "name": "Material"
-  }
- ],
- "sns.pairplot": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "builtins",
-   "module_short": "builtins",
-   "name": "function"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "seaborn",
-   "module_short": "seaborn",
-   "name": "pairplot"
   }
  ],
  "state": [
@@ -8747,15 +8690,6 @@
    "module": "abc",
    "module_short": "abc",
    "name": "ABC.set_name"
-  }
- ],
- "uncertain_param_sets": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "collections",
-   "module_short": "collections",
-   "name": "OrderedDict"
   }
  ],
  "yield_stress": [
