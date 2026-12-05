@@ -4,7 +4,7 @@
 In this example, we will use MatCal's :class:`~matcal.core.parameter_studies.ParameterStudy`
 to validate the estimated parameter uncertainty for the calibration. 
 We do this by generating samples from the fitted covariance from 
-:ref:`6061T6 aluminum calibration with anisotropic yield` and 
+:ref:`6061T6 aluminum calibration uncertainty quantification` and 
 running the calibrated models with these samples. Then the 
 model results are compared to the data to see how well the sampled parameter 
 sets allow the models to represent the data uncertainty. 
@@ -93,7 +93,7 @@ for state, state_data_list in top_hat_data_collection.items():
     for index, data in enumerate(state_data_list):
         max_load_arg = np.argmax(data["load"])
         data = data[data["time"] < data["time"][max_load_arg]]
-        data = data[data["load"] > 0.005]
+        data = data[data["displacement"] > 0.005]
         top_hat_data_collection[state][index] = data[data["displacement"] < 0.02]
 top_hat_data_collection.remove_field("time")
 
@@ -126,23 +126,19 @@ tension_objective.set_name("engineering_stress_strain_obj")
 top_hat_objective = CurveBasedInterpolatedObjective("displacement", "load")
 top_hat_objective.set_name("load_displacement_obj")
 
+#%%
+# The push-forward study only evaluates the models at the sampled
+# parameters, so its parameter bounds do not need to match the calibration
+# bounds. We use wide, physically admissible bounds so that every sample
+# from the Gaussian parameter distribution can be evaluated. The anisotropy
+# ratios stay at their calibrated values as model constants.
 RT_calibrated_params = matcal_load("anisotropy_parameters.serialized")
-yield_stress = Parameter("yield_stress", 15, 50, 
+yield_stress = Parameter("yield_stress", 1, 200, 
         RT_calibrated_params.pop("yield_stress"))
-hardening = Parameter("hardening", 0, 60, 
+hardening = Parameter("hardening", 0, 500, 
         RT_calibrated_params.pop("hardening"))
-b = Parameter("b", 10, 40,
+b = Parameter("b", 1e-3, 500,
         RT_calibrated_params.pop("b"))
-R22 = Parameter("R22", 0.8, 1.15, 
-        RT_calibrated_params["R22"])
-R33 = Parameter("R33", 0.8, 1.15, 
-        RT_calibrated_params["R33"])
-R12 = Parameter("R12", 0.8, 1.15, 
-        RT_calibrated_params["R12"])
-R23 = Parameter("R23", 0.8, 1.15, 
-        RT_calibrated_params["R23"])
-R31 = Parameter("R31", 0.8, 1.15,
-        RT_calibrated_params["R31"])
 
 pc = ParameterCollection("uncertain_params", yield_stress, hardening, b)
 
@@ -158,7 +154,7 @@ results = matcal_load("laplace_study_results.joblib")
 # After importing laplace study results, we can 
 # sample parameters sets from the estimated parameter
 # uncertainties using :func:`~matcal.core.parameter_studies.sample_multivariate_normal`.
-num_samples = 50
+num_samples = 100
 uncertain_parameter_sets = sample_multivariate_normal(num_samples, 
                                                       results.mean.to_list(),
                                                       results.fitted_parameter_covariance, 
@@ -172,82 +168,126 @@ uncertain_parameter_sets = sample_multivariate_normal(num_samples,
 param_study = ParameterStudy(pc)
 param_study.add_evaluation_set(tension_model, tension_objective, down_selected_tension_data)
 param_study.add_evaluation_set(top_hat_model, top_hat_objective, top_hat_data_collection)
-param_study.set_core_limit(250)
+param_study.set_core_limit(500)
 param_study.set_working_directory("UQ_sampling_study", remove_existing=True)
 params_to_evaluate = zip(uncertain_parameter_sets["yield_stress"],
                          uncertain_parameter_sets["hardening"],
                          uncertain_parameter_sets["b"])
 
 #%%
-# Next, we add parameter evaluations for each of the samples. 
-# We do so by organizing the data using Python's
-# ``zip`` function and then loop over the result
-# to add each parameter set sample to the study.
-#
-# .. Warning::
-#    We add error catching to the addition of each parameter 
-#    evaluation. There is a chance that parameters could be 
-#    generated outside of our original bounds and we want the study to complete.
-#    If this error is caught, we will see it in the MatCal output 
-#    and know changes are needed. However, some results will still be output
-#    and can be of use.
-#
-valid_runs = 0
-for params in params_to_evaluate:
-    y_eval    = params[0]
-    A_eval    = params[1]
-    b_eval    = params[2]
- 
+# Next, we add a parameter evaluation for each sample. A sample can only be
+# skipped if it lies outside the wide bounds above, for example a negative
+# :math:`b`, which is physically inadmissible. The number of skipped samples
+# is reported.
+skipped_samples = 0
+for y_eval, A_eval, b_eval in params_to_evaluate:
+    sample = {"yield_stress": y_eval, "hardening": A_eval, "b": b_eval}
     try:
-      param_study.add_parameter_evaluation(yield_stress=y_eval, hardening=A_eval,b=b_eval)
-      print(f"Running evaluation {params}")
-      valid_runs +=1                         
+        param_study.add_parameter_evaluation(**sample)
     except ValueError:
-       print(f"Skipping evaluation with {params}. Parameters out of range. ")
-
-
-#%%
-# Next, we launch the study and plot the results.
-# We use functions to simplify the plotting processes.
-if valid_runs > 0:
-    param_study_results = param_study.launch()
-else:
-    exit()
-
-def compare_data_and_model(data, model_responses, indep_var, dep_var, 
-                           plt_func=plt.plot, fig_label=None):
-    if fig_label is not None:
-        fig = plt.figure(fig_label)
-    else:
-        fig = None
-    data.plot(indep_var, dep_var, plot_function=plt_func, ms=3, labels="data", 
-            figure=fig, marker='o', linestyle='-', color="#bdbdbd", show=False)
-    model_responses.plot(indep_var, dep_var, plot_function=plt_func,labels="models", 
-                      figure=fig, linestyle='-', alpha=0.5)
-
-all_tension_data = tension_data_collection
-all_tension_data = scale_data_collection(all_tension_data, 
-                                                  "engineering_stress", 1000)
-all_sim_tension_data = param_study_results.simulation_history[tension_model.name]
-compare_data_and_model(all_tension_data, 
-                       all_sim_tension_data, 
-                       "engineering_strain", "engineering_stress")
-
-all_top_hat_sim_data =param_study_results.simulation_history[top_hat_model.name]
-compare_data_and_model(top_hat_data_collection, 
-                       all_top_hat_sim_data, 
-                       "displacement", "load")
+        skipped_samples += 1
+        print(f"Skipping physically inadmissible sample {sample}.")
+print(f"Evaluating {num_samples - skipped_samples} of {num_samples} samples.")
+if skipped_samples == num_samples:
+    raise RuntimeError("No parameter samples are within the parameter bounds.")
 
 #%%
-# In the plots, the simulation results for the simulated samples
-# does not match the variation in the 
-# data sets in the areas where the data were used for calibration, and 
-# seem to be a poor representation of the uncertainty. Also,
-# many of the parameter samples were rejected due to being out of bounds indicating
-# an unacceptable results.
-# A potential alternative uncertainty quantification option, 
-# that is more computationally expensive, is to do data resampling. With data resampling, 
-# random data sets for each model are chosen and the models are calibrated to this
-# random selection. This is repeated for many sample selections. After many calibrations
-# are completed, a population of valid parameter sets are obtained and can be used 
-# as the uncertain parameter distributions for the parameters.  
+# Next, we launch the study.
+param_study_results = param_study.launch()
+
+#%%
+# We summarize the push-forward predictions by their mean and the curves two
+# standard deviations above and below it, computed point by point for each
+# test direction and drawn on top of the data.
+# The simulated curves end at different values of the independent variable,
+# so they are first interpolated to a common grid that ends where the
+# shortest curve ends. The band represents the parameter uncertainty only.
+# We also report the fraction of the calibration data, the down-selected
+# data used in the Laplace study, inside the band.
+def interpolate_to_common_grid(simulations, independent, dependent,
+                               number_of_points=200):
+    grid_end = min(np.max(simulation[independent]) for simulation in simulations)
+    grid = np.linspace(0.0, grid_end, number_of_points)
+    values = np.array([np.interp(grid, simulation[independent], simulation[dependent])
+                       for simulation in simulations])
+    return grid, values
+
+
+def plot_mean_and_two_sigma_band(data, simulations, independent, dependent,
+                                 xlabel, ylabel):
+    bands = {}
+    for state in simulations:
+        grid, values = interpolate_to_common_grid(simulations[state], independent,
+                                                  dependent)
+        mean, deviation = values.mean(axis=0), values.std(axis=0)
+        bands[state] = (grid, mean, deviation)
+        plt.figure(constrained_layout=True, figsize=figsize)
+        for index, state_data in enumerate(data[state]):
+            plt.plot(state_data[independent], state_data[dependent], color="#bdbdbd",
+                     zorder=1, label="data" if index == 0 else None)
+        plt.fill_between(grid, mean - 2*deviation, mean + 2*deviation,
+                         color="tab:blue", alpha=0.2, linewidth=0, zorder=2)
+        plt.plot(grid, mean, color="tab:blue", zorder=3, label="model mean")
+        plt.plot(grid, mean + 2*deviation, color="tab:blue", linestyle="--",
+                 zorder=3, label=r"model mean $\pm 2\sigma$")
+        plt.plot(grid, mean - 2*deviation, color="tab:blue", linestyle="--", zorder=3)
+        title = (f"direction {state['direction']}" if "direction" in state.params
+                 else state.name)
+        plt.title(title)
+        plt.xlabel(xlabel)
+        plt.ylabel(ylabel)
+        plt.legend()
+    return bands
+
+
+def report_band_coverage(data, bands, independent, dependent):
+    for state, (grid, mean, deviation) in bands.items():
+        inside = []
+        beyond_grid = 0
+        for state_data in data[state]:
+            in_grid = state_data[independent] <= grid[-1]
+            beyond_grid += int(np.sum(~in_grid))
+            x_values = state_data[independent][in_grid]
+            lower = np.interp(x_values, grid, mean - 2*deviation)
+            upper = np.interp(x_values, grid, mean + 2*deviation)
+            y_values = state_data[dependent][in_grid]
+            inside.append((y_values >= lower) & (y_values <= upper))
+        print(f"{state.name}: fraction of calibration data inside the band = "
+              f"{np.mean(np.concatenate(inside)):.3f} ({beyond_grid} points beyond "
+              "the end of the shortest simulation are not counted)")
+
+
+all_tension_data = scale_data_collection(tension_data_collection,
+                                         "engineering_stress", 1000)
+tension_simulations = param_study_results.simulation_history[tension_model.name]
+tension_bands = plot_mean_and_two_sigma_band(all_tension_data, tension_simulations,
+                                             "engineering_strain",
+                                             "engineering_stress",
+                                             "engineering strain",
+                                             "engineering stress (psi)")
+report_band_coverage(down_selected_tension_data, tension_bands,
+                     "engineering_strain", "engineering_stress")
+
+top_hat_simulations = param_study_results.simulation_history[top_hat_model.name]
+top_hat_bands = plot_mean_and_two_sigma_band(top_hat_data_collection,
+                                             top_hat_simulations,
+                                             "displacement", "load",
+                                             "displacement (in)", "load (lbf)")
+report_band_coverage(top_hat_data_collection, top_hat_bands, "displacement", "load")
+
+#%%
+# The model mean follows the data in each direction, but the two standard
+# deviation band covers only 39 % to 76 % of the calibration data,
+# depending on the direction. The band is narrower than the scatter of the
+# data, most visibly for the R33 tension tests and the R31 top hat tests,
+# where some specimens differ systematically from the others. This is the
+# expected consequence of treating only the yield stress and hardening
+# parameters as uncertain: every direction receives the same relative
+# scatter, while the data show direction-specific scatter. Outside the
+# calibration windows the model also departs from the data because it has
+# no failure model, so its tension curves continue after the specimens fail.
+#
+# If the parameter variability does not represent the data, a more
+# expensive alternative is data resampling: calibrate the models to many
+# random selections of the test data and use the population of calibrated
+# parameter sets as the parameter distribution.

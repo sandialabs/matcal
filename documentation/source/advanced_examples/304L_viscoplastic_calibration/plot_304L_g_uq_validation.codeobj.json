@@ -1,0 +1,5676 @@
+{
+ "A": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameters",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Parameter"
+  }
+ ],
+ "BatchDataImporter": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.data_importer",
+   "module_short": "matcal",
+   "name": "BatchDataImporter"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "BatchDataImporter"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "BatchDataImporter"
+  }
+ ],
+ "C": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameters",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Parameter"
+  }
+ ],
+ "CurveBasedInterpolatedObjective": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.objective",
+   "module_short": "matcal",
+   "name": "CurveBasedInterpolatedObjective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "CurveBasedInterpolatedObjective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "CurveBasedInterpolatedObjective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.objective",
+   "module_short": "matcal",
+   "name": "Objective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Objective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Objective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.objective",
+   "module_short": "matcal.core.objective",
+   "name": "_ObjectiveBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ObjectiveBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ObjectiveBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC"
+  }
+ ],
+ "DataCollection": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.utilities",
+   "module_short": "matcal.core.utilities",
+   "name": "ContainerCollectionBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ContainerCollectionBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ContainerCollectionBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.utilities",
+   "module_short": "matcal.core.utilities",
+   "name": "CollectionBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "CollectionBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "CollectionBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC"
+  }
+ ],
+ "JC_rate_dependence_model": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
+ "MATCAL_WCID": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "str"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "site_matcal.sandia.tests.utilities",
+   "module_short": "site_matcal.sandia.tests.utilities",
+   "name": "MATCAL_WCID"
+  }
+ ],
+ "Material": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.material",
+   "module_short": "matcal",
+   "name": "Material"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "Material"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Material"
+  }
+ ],
+ "Objective": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.objective",
+   "module_short": "matcal",
+   "name": "Objective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Objective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Objective"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.objective",
+   "module_short": "matcal.core.objective",
+   "name": "_ObjectiveBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ObjectiveBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ObjectiveBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC"
+  }
+ ],
+ "Parameter": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.parameters",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Parameter"
+  }
+ ],
+ "ParameterStudy": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "ParameterStudy"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ParameterStudy"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.study_base",
+   "module_short": "matcal.core.study_base",
+   "name": "StudyBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "StudyBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "StudyBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC"
+  }
+ ],
+ "PythonModel": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal",
+   "name": "PythonModel"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "PythonModel"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "PythonModel"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC"
+  }
+ ],
+ "RoundUniaxialTensionModel": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC"
+  }
+ ],
+ "X_calibrated": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "float"
+  }
+ ],
+ "Y_0": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameters",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Parameter"
+  }
+ ],
+ "astme8_model": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel"
+  }
+ ],
+ "astme8_model.add_boundary_condition_data": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.add_boundary_condition_data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.add_boundary_condition_data"
+  }
+ ],
+ "astme8_model.add_constants": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.add_constants"
+  }
+ ],
+ "astme8_model.continue_when_simulation_fails": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.continue_when_simulation_fails"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.continue_when_simulation_fails"
+  }
+ ],
+ "astme8_model.name": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.name"
+  }
+ ],
+ "astme8_model.run_in_queue": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.run_in_queue"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.run_in_queue"
+  }
+ ],
+ "astme8_model.set_allowable_load_drop_factor": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.set_allowable_load_drop_factor"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.set_allowable_load_drop_factor"
+  }
+ ],
+ "astme8_model.set_name": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.set_name"
+  }
+ ],
+ "astme8_model.set_number_of_cores": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RoundUniaxialTensionModel.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_UniaxialTensionModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_UniaxialTensionModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_UniaxialTensionModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_UniaxialTensionModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.tension",
+   "module_short": "matcal.sierra.models.tension",
+   "name": "_TensionDerivedModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_TensionDerivedModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_TensionDerivedModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_TensionDerivedModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_SymmetricUniaxiallyLoadedModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ThreeDimensionalStandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_CoupledStandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_CoupledStandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_CoupledStandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_CoupledStandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelWithDeathBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelWithDeathBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelWithDeathBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelWithDeathBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_StandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_StandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_StandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_StandardSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "_MatcalGeneratedSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "_MatcalGeneratedSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "_MatcalGeneratedSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_MatcalGeneratedSierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models.base",
+   "module_short": "matcal.sierra.models.base",
+   "name": "SierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.models",
+   "module_short": "matcal.sierra.models",
+   "name": "SierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal.sierra",
+   "name": "SierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "SierraModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.set_number_of_cores"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.set_number_of_cores"
+  }
+ ],
+ "astme8_objective": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.objective",
+   "module_short": "matcal",
+   "name": "CurveBasedInterpolatedObjective"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "CurveBasedInterpolatedObjective"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "CurveBasedInterpolatedObjective"
+  }
+ ],
+ "astme_results": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  }
+ ],
+ "b": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameters",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Parameter"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Parameter"
+  }
+ ],
+ "calibrated_params": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "dict"
+  }
+ ],
+ "calibrated_params.pop": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "builtin_function_or_method"
+  }
+ ],
+ "cores_per_node": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "int"
+  }
+ ],
+ "data": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "Data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Data"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Data"
+  }
+ ],
+ "deviation": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "float64"
+  }
+ ],
+ "down_selected_data": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  }
+ ],
+ "down_selected_data.add": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.utilities",
+   "module_short": "matcal.core.utilities",
+   "name": "ContainerCollectionBase.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ContainerCollectionBase.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ContainerCollectionBase.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.utilities",
+   "module_short": "matcal.core.utilities",
+   "name": "CollectionBase.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "CollectionBase.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "CollectionBase.add"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.add"
+  }
+ ],
+ "figsize": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "tuple"
+  }
+ ],
+ "geo_params": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "dict"
+  }
+ ],
+ "get_sandia_computing_platform": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "site_matcal.sandia.computing_platforms",
+   "module_short": "site_matcal.sandia.computing_platforms",
+   "name": "get_sandia_computing_platform"
+  }
+ ],
+ "index": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "int"
+  }
+ ],
+ "inside": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "list"
+  }
+ ],
+ "inside.append": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "builtin_function_or_method"
+  }
+ ],
+ "interpolate_to_common_grid": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
+ "is_sandia_cluster": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "site_matcal.sandia.computing_platforms",
+   "module_short": "site_matcal.sandia.computing_platforms",
+   "name": "is_sandia_cluster"
+  }
+ ],
+ "laplace_covariance": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ndarray"
+  }
+ ],
+ "matcal.core.models.PythonModel": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "matcal.core.models",
+   "module_short": "matcal",
+   "name": "PythonModel"
+  }
+ ],
+ "matcal.core.parameter_studies.LaplaceStudy": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "LaplaceStudy"
+  }
+ ],
+ "matcal.core.parameter_studies.ParameterStudy": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy"
+  },
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy"
+  }
+ ],
+ "matcal.core.parameter_studies.sample_multivariate_normal": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "sample_multivariate_normal"
+  },
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "sample_multivariate_normal"
+  }
+ ],
+ "matcal_load": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
+ "matcal_save": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
+ "material_filename": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "str"
+  }
+ ],
+ "material_name": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "str"
+  }
+ ],
+ "mean": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "float64"
+  }
+ ],
+ "measured": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ndarray"
+  }
+ ],
+ "np.abs": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ufunc"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "abs"
+  }
+ ],
+ "np.array": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "builtin_function_or_method"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "array"
+  }
+ ],
+ "np.atleast_1d": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "atleast_1d"
+  }
+ ],
+ "np.concatenate": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "concatenate"
+  }
+ ],
+ "np.full": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "full"
+  }
+ ],
+ "np.interp": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "interp"
+  }
+ ],
+ "np.linspace": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "linspace"
+  }
+ ],
+ "np.log": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ufunc"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "log"
+  }
+ ],
+ "np.max": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "max"
+  }
+ ],
+ "np.mean": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "mean"
+  }
+ ],
+ "np.sum": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "_ArrayFunctionDispatcher"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "sum"
+  }
+ ],
+ "num_samples": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "int"
+  }
+ ],
+ "param_study": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "ParameterStudy"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ParameterStudy"
+  }
+ ],
+ "param_study.add_evaluation_set": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy.add_evaluation_set"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "ParameterStudy.add_evaluation_set"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ParameterStudy.add_evaluation_set"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.study_base",
+   "module_short": "matcal.core.study_base",
+   "name": "StudyBase.add_evaluation_set"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "StudyBase.add_evaluation_set"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "StudyBase.add_evaluation_set"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.add_evaluation_set"
+  }
+ ],
+ "param_study.add_parameter_evaluation": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy.add_parameter_evaluation"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "ParameterStudy.add_parameter_evaluation"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ParameterStudy.add_parameter_evaluation"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.study_base",
+   "module_short": "matcal.core.study_base",
+   "name": "StudyBase.add_parameter_evaluation"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "StudyBase.add_parameter_evaluation"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "StudyBase.add_parameter_evaluation"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.add_parameter_evaluation"
+  }
+ ],
+ "param_study.launch": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy.launch"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "ParameterStudy.launch"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ParameterStudy.launch"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.study_base",
+   "module_short": "matcal.core.study_base",
+   "name": "StudyBase.launch"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "StudyBase.launch"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "StudyBase.launch"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.launch"
+  }
+ ],
+ "param_study.set_core_limit": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy.set_core_limit"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "ParameterStudy.set_core_limit"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ParameterStudy.set_core_limit"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.study_base",
+   "module_short": "matcal.core.study_base",
+   "name": "StudyBase.set_core_limit"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "StudyBase.set_core_limit"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "StudyBase.set_core_limit"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.set_core_limit"
+  }
+ ],
+ "param_study.set_working_directory": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.parameter_studies",
+   "module_short": "matcal",
+   "name": "ParameterStudy.set_working_directory"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "ParameterStudy.set_working_directory"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ParameterStudy.set_working_directory"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.study_base",
+   "module_short": "matcal.core.study_base",
+   "name": "StudyBase.set_working_directory"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "StudyBase.set_working_directory"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "StudyBase.set_working_directory"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.set_working_directory"
+  }
+ ],
+ "param_study_results": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.study_base",
+   "module_short": "matcal.core.study_base",
+   "name": "StudyResults"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "StudyResults"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "StudyResults"
+  }
+ ],
+ "param_study_results.simulation_history": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.study_base",
+   "module_short": "matcal.core.study_base",
+   "name": "StudyResults.simulation_history"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "StudyResults.simulation_history"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "StudyResults.simulation_history"
+  }
+ ],
+ "parameter_names": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "list"
+  }
+ ],
+ "platform": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.computing_platforms",
+   "module_short": "matcal.core.computing_platforms",
+   "name": "HPCComputingPlatform"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "HPCComputingPlatform"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "HPCComputingPlatform"
+  }
+ ],
+ "platform.processors_per_node": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.computing_platforms",
+   "module_short": "matcal.core.computing_platforms",
+   "name": "HPCComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "HPCComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "HPCComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.computing_platforms",
+   "module_short": "matcal.core.computing_platforms",
+   "name": "RemoteComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "RemoteComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "RemoteComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.computing_platforms",
+   "module_short": "matcal.core.computing_platforms",
+   "name": "ComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ComputingPlatform.processors_per_node"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.processors_per_node"
+  }
+ ],
+ "plot_mean_and_two_sigma_band": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
+ "plt.errorbar": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "errorbar"
+  }
+ ],
+ "plt.figure": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "figure"
+  }
+ ],
+ "plt.fill_between": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "fill_between"
+  }
+ ],
+ "plt.legend": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "legend"
+  }
+ ],
+ "plt.plot": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "plot"
+  }
+ ],
+ "plt.rc": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "rc"
+  }
+ ],
+ "plt.semilogx": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "semilogx"
+  }
+ ],
+ "plt.xlabel": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "xlabel"
+  }
+ ],
+ "plt.xscale": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "xscale"
+  }
+ ],
+ "plt.ylabel": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "ylabel"
+  }
+ ],
+ "predictions": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ndarray"
+  }
+ ],
+ "predictions.mean": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "builtin_function_or_method"
+  }
+ ],
+ "predictions.std": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "builtin_function_or_method"
+  }
+ ],
+ "rate_data_collection": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  }
+ ],
+ "rate_model": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal",
+   "name": "PythonModel"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "PythonModel"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "PythonModel"
+  }
+ ],
+ "rate_model.add_constants": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal",
+   "name": "PythonModel.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "PythonModel.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "PythonModel.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.add_constants"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.add_constants"
+  }
+ ],
+ "rate_model.name": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal",
+   "name": "PythonModel.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "PythonModel.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "PythonModel.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.name"
+  }
+ ],
+ "rate_model.set_name": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal",
+   "name": "PythonModel.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "PythonModel.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "PythonModel.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "ModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ModelBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ResultsRetriever.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ResultsRetriever.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ResultsRetriever.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.models",
+   "module_short": "matcal.core.models",
+   "name": "_ComputerControllerComponentBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "_ComputerControllerComponentBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "_ComputerControllerComponentBase.set_name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.set_name"
+  }
+ ],
+ "rate_objective": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.objective",
+   "module_short": "matcal",
+   "name": "Objective"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "Objective"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Objective"
+  }
+ ],
+ "rate_results": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  }
+ ],
+ "report_band_coverage": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
+ "sample": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "dict"
+  }
+ ],
+ "sample_index": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "int"
+  }
+ ],
+ "sample_multivariate_normal": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
+ "sampling_dir": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "str"
+  }
+ ],
+ "scale_data_collection": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  }
+ ],
+ "sierra_material": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra.material",
+   "module_short": "matcal",
+   "name": "Material"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.sierra",
+   "module_short": "matcal",
+   "name": "Material"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "Material"
+  }
+ ],
+ "skipped_samples": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "int"
+  }
+ ],
+ "state": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.state",
+   "module_short": "matcal",
+   "name": "State"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "State"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "State"
+  }
+ ],
+ "state.name": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.state",
+   "module_short": "matcal",
+   "name": "State.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "State.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "State.name"
+  }
+ ],
+ "tension_bands": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "dict"
+  }
+ ],
+ "tension_data": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  }
+ ],
+ "tension_data.batch": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  }
+ ],
+ "tension_data.keys": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.utilities",
+   "module_short": "matcal.core.utilities",
+   "name": "ContainerCollectionBase.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ContainerCollectionBase.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ContainerCollectionBase.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.utilities",
+   "module_short": "matcal.core.utilities",
+   "name": "CollectionBase.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "CollectionBase.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "CollectionBase.keys"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.keys"
+  }
+ ],
+ "tension_data.remove_field": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.utilities",
+   "module_short": "matcal.core.utilities",
+   "name": "ContainerCollectionBase.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "ContainerCollectionBase.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "ContainerCollectionBase.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.utilities",
+   "module_short": "matcal.core.utilities",
+   "name": "CollectionBase.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal.core",
+   "name": "CollectionBase.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "CollectionBase.remove_field"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC.remove_field"
+  }
+ ],
+ "tension_data.set_fixed_state_parameters": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core.data",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal.core",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matcal",
+   "module_short": "matcal",
+   "name": "DataCollection"
+  }
+ ],
+ "uncertain_param_sets": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections",
+   "module_short": "collections",
+   "name": "OrderedDict"
+  }
+ ]
+}

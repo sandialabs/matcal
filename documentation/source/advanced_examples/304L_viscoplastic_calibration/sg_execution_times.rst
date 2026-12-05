@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**12:38.870** total execution time for 7 files **from advanced_examples/304L_viscoplastic_calibration**:
+**21:10.422** total execution time for 7 files **from advanced_examples/304L_viscoplastic_calibration**:
 
 .. container::
 
@@ -33,10 +33,10 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_advanced_examples_304L_viscoplastic_calibration_plot_304L_g_uq_validation.py` (``plot_304L_g_uq_validation.py``)
-     - 08:22.926
+     - 17:13.606
      - 0.0
    * - :ref:`sphx_glr_advanced_examples_304L_viscoplastic_calibration_plot_304L_f_tension_laplace_study_cluster.py` (``plot_304L_f_tension_laplace_study_cluster.py``)
-     - 04:15.944
+     - 03:56.815
      - 0.0
    * - :ref:`sphx_glr_advanced_examples_304L_viscoplastic_calibration_plot_304L_a_data_analysis.py` (``plot_304L_a_data_analysis.py``)
      - 00:00.000
