@@ -36,12 +36,12 @@ The repo will be cloned in to a directory called 'matcal'.
 Set Python Environment
 -------------
 It is recommended that you create a new python environment to run MatCal in. 
-Conda can be used to do this. Currently, MatCal has been developed with Python 
-version 3.11.5. To create this python environment you can do: 
+Conda can be used to do this. MatCal requires Python 3.12 or newer, because
+its dependency PyApprox does. To create this python environment you can do: 
 
 .. code-block:: bash
 
-    conda create --name matcal python=3.11.5
+    conda create --name matcal python=3.12
 
 The MatCal environment can now be activated with the command:
 
