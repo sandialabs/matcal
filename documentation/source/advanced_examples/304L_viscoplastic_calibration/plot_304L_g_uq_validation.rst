@@ -39,7 +39,7 @@ To begin, we reuse the data import, model preparation
 and objective specification for the tension model and rate 
 models from :ref:`304L stainless steel viscoplastic calibration uncertainty quantification`.    
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-110
+.. GENERATED FROM PYTHON SOURCE LINES 23-50
 
 .. code-block:: Python
 
@@ -66,23 +66,37 @@ models from :ref:`304L stainless steel viscoplastic calibration uncertainty quan
                                       (data["engineering_strain"] < 0.75)])
 
     rate_data_collection = matcal_load("rate_data.joblib")
+    rate_data_collection = scale_data_collection(rate_data_collection, "yield", 1000)
 
     calibrated_params = matcal_load("voce_calibration_results.serialized")
 
-    Y_0 = Parameter("Y_0", 20, 60, 
-                    calibrated_params["Y_0"])
-    A = Parameter("A", 100, 400, 
-                  calibrated_params["A"])
-    b = Parameter("b", 0, 3, 
-                  calibrated_params["b"])
-    C = Parameter("C", -3, -0.5, calibrated_params["C"])
-    X = Parameter("X", 0.50, 1.75, 1.0)
-    params = ParameterCollection("laplace params", Y_0, A, b, C)
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
+
+The push-forward study only evaluates the models at the sampled parameters,
+so its parameter bounds do not need to match the calibration bounds. We use
+wide, physically admissible bounds so that every sample from the Gaussian
+parameter distribution can be evaluated.
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-110
+
+.. code-block:: Python
+
+    Y_0 = Parameter("Y_0", 1, 200, calibrated_params["Y_0"])
+    A = Parameter("A", 0, 2000, calibrated_params["A"])
+    b = Parameter("b", 1e-3, 50, calibrated_params["b"])
+    C = Parameter("C", -10, 0, calibrated_params["C"])
 
     def JC_rate_dependence_model(Y_0, A, b, C, X, ref_strain_rate, rate, **kwargs):
         yield_stresses = np.atleast_1d(Y_0*X*(1+10**C*np.log(rate/ref_strain_rate)))
         yield_stresses[np.atleast_1d(rate) < ref_strain_rate] = Y_0
-        return {"yield":yield_stresses}
+        return {"yield":1e3*yield_stresses}
 
     rate_model = PythonModel(JC_rate_dependence_model)
     rate_model.set_name("python_rate_model")
@@ -121,7 +135,6 @@ models from :ref:`304L stainless steel viscoplastic calibration uncertainty quan
         astme8_model.continue_when_simulation_fails()
     astme8_model.set_allowable_load_drop_factor(0.45)
     astme8_model.set_name("ASTME8_tension_model")
-    astme8_model.add_constants(ref_strain_rate=1e-5)
 
     X_calibrated = calibrated_params.pop("X")
     rate_model.add_constants(ref_strain_rate=1e-5, X=X_calibrated)
@@ -166,25 +179,18 @@ the parameter uncertainty as desired.
 
 .. code-block:: Python
 
-    num_samples=40
-    mean = [calibrated_params["Y_0"], calibrated_params["A"],
-             calibrated_params["b"], calibrated_params["C"]]
+    num_samples = 100
+    parameter_names = ["Y_0", "A", "b", "C"]
+    mean = [calibrated_params[name] for name in parameter_names]
     uncertain_param_sets = sample_multivariate_normal(num_samples, 
                                                       mean,
                                                       laplace_covariance, 
                                                       12345, 
-                                                      params.get_item_names())
+                                                      parameter_names)
 
 
 
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    /gpfs/knkarls/projects/matcal_devel/external_matcal/matcal/core/parameter_studies.py:1189: RuntimeWarning: covariance is not symmetric positive-semidefinite.
-      samples = rng.multivariate_normal(mean, sigma, nsamples).T
 
 
 
@@ -230,38 +236,27 @@ We do so using a MatCal :class:`~matcal.core.parameter_studies.ParameterStudy`.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 145-158
+.. GENERATED FROM PYTHON SOURCE LINES 145-149
 
-Next, we add parameter evaluations for each of the samples. 
-We do so by organizing the data using Python's
-``zip`` function and then loop over the result
-to add each parameter set sample to the study.
+Next, we add a parameter evaluation for each sample. A sample can only be
+skipped if it lies outside the wide bounds above, for example a negative
+:math:`b`, which is physically inadmissible. The number of skipped samples
+is reported.
 
-.. note::
-   We add error catching to the addition of each parameter 
-   evaluation. There is a chance that parameters could be 
-   generated outside of our original bounds and we want the study to complete.
-   If this error is caught, we will see it in the MatCal output 
-   and know changes are needed. However, some results will still be output
-   and can be of use.
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 158-171
+.. GENERATED FROM PYTHON SOURCE LINES 149-160
 
 .. code-block:: Python
 
-    params_to_evaluate = zip(uncertain_param_sets["Y_0"], uncertain_param_sets["A"],
-                             uncertain_param_sets["b"], uncertain_param_sets["C"])
-
-    for Y_0, A_eval, b_eval, C_eval in params_to_evaluate:
+    skipped_samples = 0
+    for sample_index in range(num_samples):
+        sample = {name: uncertain_param_sets[name][sample_index]
+                  for name in parameter_names}
         try:
-          param_study.add_parameter_evaluation(Y_0=Y_0, A=A_eval, b=b_eval, C=C_eval)
-          print(f"Running evaluation with Y_0={Y_0}, A={A_eval}, b={b_eval}, and "
-              f"C={C_eval}.")
-                               
+            param_study.add_parameter_evaluation(**sample)
         except ValueError:
-           print(f"Skipping evaluation with Y={Y_0}, A={A_eval}, b={b_eval}, and "
-                f"C={C_eval}. Parameters out of range.")
+            skipped_samples += 1
+            print(f"Skipping physically inadmissible sample {sample}.")
+    print(f"Evaluating {num_samples - skipped_samples} of {num_samples} samples.")
 
 
 
@@ -271,57 +266,16 @@ to add each parameter set sample to the study.
 
  .. code-block:: none
 
-    Running evaluation with Y_0=37.79405816086669, A=177.13823074642846, b=1.6132724857522587, and C=-1.7594644267383586.
-    Running evaluation with Y_0=32.77207555850157, A=160.73963224571133, b=1.973255702065788, and C=-1.3493433905911971.
-    Running evaluation with Y_0=30.274548397009653, A=155.53127874837864, b=1.999448180742382, and C=-1.0640528522631865.
-    Running evaluation with Y_0=36.296936794585406, A=168.9465152825305, b=1.7704112323756709, and C=-1.6145737587670426.
-    Running evaluation with Y_0=30.756826125487272, A=150.0930574275717, b=2.1554750361271657, and C=-1.111672182726573.
-    Running evaluation with Y_0=31.495260207459904, A=143.29300249477456, b=2.2114939417897306, and C=-1.1986093192262601.
-    Running evaluation with Y_0=34.744125231171374, A=161.5571499485916, b=1.937009224374007, and C=-1.5037951532398464.
-    Running evaluation with Y_0=35.48415034701685, A=137.7753776805234, b=2.3696376766477765, and C=-1.4044681150318639.
-    Running evaluation with Y_0=33.28347073852531, A=171.80246704067952, b=1.7555794743294602, and C=-1.4252782913058555.
-    Running evaluation with Y_0=31.73664811027474, A=150.4454806394862, b=2.163530067816345, and C=-1.248552329051365.
-    Running evaluation with Y_0=33.1808175296738, A=155.80576287880476, b=1.9904703159202741, and C=-1.3146564181096398.
-    Running evaluation with Y_0=32.18969103502552, A=160.6904682002945, b=1.9557220659996672, and C=-1.2578437270557454.
-    Running evaluation with Y_0=33.84866730428535, A=158.89862596366052, b=1.9568760602091209, and C=-1.3828777421973892.
-    Running evaluation with Y_0=33.9142809785038, A=152.98639684029106, b=2.04362015722875, and C=-1.3867817572913255.
-    Running evaluation with Y_0=30.899734193996753, A=156.22699735897365, b=1.9835629138709292, and C=-1.2081573594558157.
-    Running evaluation with Y_0=34.66199456765611, A=160.4725326859852, b=1.940599866521692, and C=-1.4684549745759035.
-    Running evaluation with Y_0=34.79148043872545, A=180.20528031345722, b=1.502397663283424, and C=-1.5451402386035415.
-    Running evaluation with Y_0=30.739758503130368, A=151.83531698465927, b=2.1004832640259266, and C=-1.2065790490458272.
-    Running evaluation with Y_0=34.64434134638076, A=159.48756386616907, b=1.9687702258812132, and C=-1.4855451207339074.
-    Running evaluation with Y_0=31.046742061694037, A=139.57449748999468, b=2.3696671688847815, and C=-1.151705931669471.
-    Running evaluation with Y_0=33.041288644641874, A=162.57554594422743, b=1.9508095460070642, and C=-1.380538856151217.
-    Running evaluation with Y_0=34.62731204070096, A=166.76721225204017, b=1.8601256125620775, and C=-1.4761011282672445.
-    Running evaluation with Y_0=34.30188171031257, A=150.20437845872607, b=2.142341024376436, and C=-1.393668114639965.
-    Running evaluation with Y_0=34.16676931860833, A=148.42293655607466, b=2.1555614627778943, and C=-1.3799814988778485.
-    Running evaluation with Y_0=33.15965175593927, A=164.2712176441175, b=1.887965076634966, and C=-1.3847894013716893.
-    Running evaluation with Y_0=31.055122103505074, A=163.06485212509054, b=1.9119376164274182, and C=-1.2006465185286552.
-    Running evaluation with Y_0=31.32008293115335, A=163.4198302530802, b=1.8976120995663723, and C=-1.225548700958568.
-    Running evaluation with Y_0=32.87710955189232, A=157.23740394571365, b=1.994140023827071, and C=-1.240827603765381.
-    Running evaluation with Y_0=35.23189002253301, A=160.74967843605526, b=1.9306343603415226, and C=-1.4744847051922276.
-    Running evaluation with Y_0=33.058051879662436, A=141.46743239681848, b=2.2849699291709165, and C=-1.2984142042190108.
-    Running evaluation with Y_0=34.92686975275169, A=169.76325136669317, b=1.7270301899693736, and C=-1.476138742353331.
-    Running evaluation with Y_0=34.15049197163833, A=158.96629073974378, b=1.9703461453773072, and C=-1.4074549671910435.
-    Running evaluation with Y_0=32.31841480784109, A=173.97474044579081, b=1.6541550624438703, and C=-1.3797560359192218.
-    Running evaluation with Y_0=31.30209465967817, A=139.62973639592462, b=2.3120097973499036, and C=-1.1985760834764783.
-    Running evaluation with Y_0=32.45671917875629, A=156.27676198242943, b=2.006889160305401, and C=-1.249167799328029.
-    Running evaluation with Y_0=35.54901977629208, A=169.23950169214214, b=1.8049788941199285, and C=-1.6310084213643965.
-    Running evaluation with Y_0=33.30350907746507, A=144.0457198063568, b=2.246232753545118, and C=-1.3081909572534143.
-    Running evaluation with Y_0=33.70059354256852, A=177.55144160261233, b=1.6319760577067584, and C=-1.4076494883620594.
-    Running evaluation with Y_0=37.857820937293916, A=186.53372914931137, b=1.422872635212265, and C=-1.7338170129949566.
-    Running evaluation with Y_0=34.21839963241598, A=170.5651630875461, b=1.7089554947115797, and C=-1.4856225464612332.
+    Evaluating 100 of 100 samples.
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 172-175
+.. GENERATED FROM PYTHON SOURCE LINES 161-162
 
-Next, we launch the study and plot the results.
-Once again, we use plotting functions from 
-the previous examples to simplify the plotting processes.
+Next, we launch the study.
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-224
+.. GENERATED FROM PYTHON SOURCE LINES 162-166
 
 .. code-block:: Python
 
@@ -329,94 +283,178 @@ the previous examples to simplify the plotting processes.
     astme_results = param_study_results.simulation_history[astme8_model.name]
     rate_results = param_study_results.simulation_history[rate_model.name]
 
-    def compare_data_and_model(data, model_responses, indep_var, dep_var, 
-                               plt_func=plt.plot, fig_label=""):
-      fig = plt.figure(fig_label, constrained_layout=True, figsize=figsize)
-      data.plot(indep_var, dep_var, plot_function=plt_func, ms=3, labels="data", 
-                figure=fig, marker='o', linestyle='-', color="#bdbdbd", show=False)
-      model_responses.plot(indep_var, dep_var, plot_function=plt_func,labels="models", 
-                          figure=fig, linestyle='-', alpha=0.5)
-      plt.xlabel("Engineering Strain (.)")
-      plt.ylabel("Engineering Stress (psi)")
-  
-
-    compare_data_and_model(tension_data, astme_results, 
-                           "engineering_strain", "engineering_stress", 
-                           fig_label="tension model")
-
-    def make_single_plot(data_collection, state, cur_idx, label, 
-                         color, marker, **kwargs):
-        data = data_collection[state][cur_idx]
-        plt.semilogx(state["rate"], data["yield"][0],
-                    marker=marker, label=label, color=color, 
-                    **kwargs)
-
-    def plot_dc_by_state(data_collection, label=None, color=None,
-                         marker='o', best_index=None, only_label_first=False, **kwargs):
-        for state in data_collection:
-            if best_index is None:
-                for idx, data in enumerate(data_collection[state]):
-                    make_single_plot(data_collection, state, idx, label, 
-                                     color, marker, **kwargs)
-                    if ((color is not None and label is not None) or
-                        only_label_first):
-                        label = None
-            else:
-                make_single_plot(data_collection, state, best_index, label, 
-                                 color, marker, **kwargs)
-        plt.xlabel("engineering strain rate (1/s)")
-        plt.ylabel("yield stress (ksi)")
-
-    plt.figure(constrained_layout=True, figsize=figsize)
-    plot_dc_by_state(rate_data_collection, label='experiments', 
-                     color="k", markersize=10)
-    plot_dc_by_state(rate_results, label='rate model', marker='x',
-                     only_label_first=True)
-    plt.legend()
 
 
 
 
-.. rst-class:: sphx-glr-horizontal
 
 
-    *
 
-      .. image-sg:: /advanced_examples/304L_viscoplastic_calibration/images/sphx_glr_plot_304L_g_uq_validation_001.png
-         :alt: plot 304L g uq validation
-         :srcset: /advanced_examples/304L_viscoplastic_calibration/images/sphx_glr_plot_304L_g_uq_validation_001.png
-         :class: sphx-glr-multi-img
+.. GENERATED FROM PYTHON SOURCE LINES 167-176
 
-    *
+We summarize the push-forward predictions by their mean and the curves two
+standard deviations above and below it, computed point by point and drawn
+on top of the data. The tension curves end
+at different strains, so they are first interpolated to a common strain
+grid that ends where the shortest curve ends. The band represents the
+parameter uncertainty only; the estimated measurement noise is reported by
+the Laplace study. We also report the fraction of the calibration data,
+the down-selected data used in the Laplace study, inside the band; the
+plots show all of the data.
 
-      .. image-sg:: /advanced_examples/304L_viscoplastic_calibration/images/sphx_glr_plot_304L_g_uq_validation_002.png
-         :alt: plot 304L g uq validation
-         :srcset: /advanced_examples/304L_viscoplastic_calibration/images/sphx_glr_plot_304L_g_uq_validation_002.png
-         :class: sphx-glr-multi-img
+.. GENERATED FROM PYTHON SOURCE LINES 176-234
+
+.. code-block:: Python
+
+    def interpolate_to_common_grid(simulations, independent, dependent,
+                                   number_of_points=200):
+        grid_end = min(np.max(simulation[independent]) for simulation in simulations)
+        grid = np.linspace(0.0, grid_end, number_of_points)
+        values = np.array([np.interp(grid, simulation[independent], simulation[dependent])
+                           for simulation in simulations])
+        return grid, values
+
+
+    def plot_mean_and_two_sigma_band(data, simulations, independent, dependent,
+                                     xlabel, ylabel):
+        bands = {}
+        for state in simulations:
+            grid, values = interpolate_to_common_grid(simulations[state], independent,
+                                                      dependent)
+            mean, deviation = values.mean(axis=0), values.std(axis=0)
+            bands[state] = (grid, mean, deviation)
+            plt.figure(constrained_layout=True, figsize=figsize)
+            for index, state_data in enumerate(data[state]):
+                plt.plot(state_data[independent], state_data[dependent], color="#bdbdbd",
+                         zorder=1, label="data" if index == 0 else None)
+            plt.fill_between(grid, mean - 2*deviation, mean + 2*deviation,
+                             color="tab:blue", alpha=0.2, linewidth=0, zorder=2)
+            plt.plot(grid, mean, color="tab:blue", zorder=3, label="model mean")
+            plt.plot(grid, mean + 2*deviation, color="tab:blue", linestyle="--",
+                     zorder=3, label=r"model mean $\pm 2\sigma$")
+            plt.plot(grid, mean - 2*deviation, color="tab:blue", linestyle="--", zorder=3)
+            plt.xlabel(xlabel)
+            plt.ylabel(ylabel)
+            plt.legend()
+        return bands
+
+
+    def report_band_coverage(data, bands, independent, dependent):
+        for state, (grid, mean, deviation) in bands.items():
+            inside = []
+            beyond_grid = 0
+            for state_data in data[state]:
+                in_grid = state_data[independent] <= grid[-1]
+                beyond_grid += int(np.sum(~in_grid))
+                x_values = state_data[independent][in_grid]
+                lower = np.interp(x_values, grid, mean - 2*deviation)
+                upper = np.interp(x_values, grid, mean + 2*deviation)
+                y_values = state_data[dependent][in_grid]
+                inside.append((y_values >= lower) & (y_values <= upper))
+            print(f"{state.name}: fraction of calibration data inside the band = "
+                  f"{np.mean(np.concatenate(inside)):.3f} ({beyond_grid} points beyond "
+                  "the end of the shortest simulation are not counted)")
+
+
+    tension_bands = plot_mean_and_two_sigma_band(tension_data, astme_results,
+                                                 "engineering_strain",
+                                                 "engineering_stress",
+                                                 "engineering strain",
+                                                 "engineering stress (psi)")
+    report_band_coverage(down_selected_data, tension_bands, "engineering_strain",
+                         "engineering_stress")
+
+
+
+
+.. image-sg:: /advanced_examples/304L_viscoplastic_calibration/images/sphx_glr_plot_304L_g_uq_validation_001.png
+   :alt: plot 304L g uq validation
+   :srcset: /advanced_examples/304L_viscoplastic_calibration/images/sphx_glr_plot_304L_g_uq_validation_001.png
+   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
 
-
-    <matplotlib.legend.Legend object at 0x15531fd664e0>
-
+    batch_fixed_state: fraction of calibration data inside the band = 0.949 (0 points beyond the end of the shortest simulation are not counted)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 225-231
 
-These figure show the model results from the 40 samples. 
-For the tension model, the results appear to be good estimate of parameter 
-uncertainty. The simulations encapsulate all data, without exhibiting 
-too much variability. While the python rate dependence model results do not 
-completely encapsulates all 
-data, the results seem to be an adequate measure of overall uncertainty.
+
+.. GENERATED FROM PYTHON SOURCE LINES 235-238
+
+For the rate model, each state is a single yield stress, so we plot the
+mean and two standard deviations of the predictions at each rate as an
+error bar over the measured yield stresses.
+
+.. GENERATED FROM PYTHON SOURCE LINES 238-256
+
+.. code-block:: Python
+
+    plt.figure(constrained_layout=True, figsize=figsize)
+    inside = []
+    for index, state in enumerate(rate_results):
+        predictions = np.array([result["yield"][0] for result in rate_results[state]])
+        mean, deviation = predictions.mean(), predictions.std()
+        measured = np.array([data["yield"][0] for data in rate_data_collection[state]])
+        inside.append(np.abs(measured - mean) <= 2*deviation)
+        plt.semilogx(np.full(len(measured), state["rate"]), measured, "o", color="#bdbdbd",
+                     zorder=1, label="experiments" if index == 0 else None)
+        plt.errorbar(state["rate"], mean, yerr=2*deviation, fmt="s", color="tab:blue",
+                     capsize=4, zorder=3,
+                     label=r"model mean $\pm 2\sigma$" if index == 0 else None)
+    plt.xscale("log")
+    plt.xlabel("engineering strain rate (1/s)")
+    plt.ylabel("yield stress (psi)")
+    plt.legend()
+    print(f"Fraction of rate data inside the band = {np.mean(np.concatenate(inside)):.3f}")
+
+
+
+
+.. image-sg:: /advanced_examples/304L_viscoplastic_calibration/images/sphx_glr_plot_304L_g_uq_validation_002.png
+   :alt: plot 304L g uq validation
+   :srcset: /advanced_examples/304L_viscoplastic_calibration/images/sphx_glr_plot_304L_g_uq_validation_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Fraction of rate data inside the band = 0.516
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 257-277
+
+The printed fractions summarize how well the parameter distribution
+represents the data. The tension band follows the data through peak load.
+It departs from the data near the end of the tests: the model has no
+failure, so its curves continue after the specimens fail, and the band
+widens there because the samples begin to neck and lose load at different
+strains.
+
+The rate model mean follows the trend of the measured yield stresses. At
+the three high rates the two standard deviation bars, which come mostly
+from the uncertainty in the rate sensitivity :math:`C`, cover most of the
+scatter of the data. At the two low rates they are much narrower than the
+scatter. The comparison uses all rate tests, including those not used in
+the Laplace study. The embedded Laplace study weights every residual
+equally, and each tension repeat contributes hundreds of residuals while
+each rate repeat contributes one yield stress per rate. The estimated
+covariance therefore mainly represents the specimen-to-specimen
+variability of the tension tests, not the larger scatter of the low-rate
+tests. Representing the rate scatter would require a separate uncertainty
+study for the rate parameters or additional uncertain parameters that only
+affect the rate response.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (8 minutes 22.926 seconds)
+   **Total running time of the script:** (17 minutes 13.606 seconds)
 
 
 .. _sphx_glr_download_advanced_examples_304L_viscoplastic_calibration_plot_304L_g_uq_validation.py:
