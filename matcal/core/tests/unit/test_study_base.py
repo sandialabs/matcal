@@ -1019,6 +1019,8 @@ class TestStudyResults(StudyResultsBaseUnitTests.CommonTests):
         study.add_parameter_evaluation(coeff=1.5, power=3.0)
         study.set_core_limit(2)
         results = study.launch()
+        # A failed evaluation leaves the histories empty; show why.
+        self.assertTrue(results.success, results.exit_message)
         self.assertEqual(results.parameter_history,
                          {"coeff": [1.0, 1.5], "power": [3.0, 3.0]})
         self.assertEqual(results.processed_parameter_history["coeff"], [2.0, 3.0])
