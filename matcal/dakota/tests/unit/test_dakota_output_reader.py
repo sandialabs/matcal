@@ -280,6 +280,20 @@ class TestParseTerminationText(MatcalUnitTest):
     def test_no_message_is_not_found(self):
         self._assert_termination("nothing here", "nl2sol", None, None, "not found")
 
+    def test_dakota_limit_is_reported_when_the_solver_prints_none(self):
+        text = ("Iteration terminated: max_function_evaluations limit has been met.\n"
+                "<<<<< Function evaluation summary (python_0_id): 12501 total\n")
+        self._assert_termination(
+            text, "dot_slp", False, None,
+            "Dakota: max_function_evaluations limit has been met"
+        )
+
+    def test_solver_message_wins_over_the_dakota_limit(self):
+        dakota_limit = ("Iteration terminated: max_function_evaluations limit "
+                        "has been met.\n")
+        text = DOT_LIMIT_OUTPUT + dakota_limit
+        self._assert_termination(text, "dot_mmfd", False, None, "ITMAX")
+
 
 class TestDakotaOutputReaderTermination(MatcalUnitTest):
     def setUp(self):

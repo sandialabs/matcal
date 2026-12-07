@@ -182,6 +182,17 @@ def _parse_conmin(text: str) -> DakotaTermination | None:
     return DakotaTermination(success, None, f"CONMIN: {reason}")
 
 
+def _parse_dakota_limit(text: str) -> DakotaTermination | None:
+    # Dakota prints this when one of its own limits stops the solver, for
+    # example "Iteration terminated: max_function_evaluations limit has been
+    # met."; a solver stopped this way may print no reason of its own.
+    match = _last_match(r"Iteration terminated: (\w+) limit has been met", text)
+    if match is None:
+        return None
+    reason = f"{match.group(1)} limit has been met"
+    return DakotaTermination(False, None, f"Dakota: {reason}")
+
+
 _TERMINATION_PARSERS: dict[str, Callable[[str], DakotaTermination | None]] = {
     "nl2sol": _parse_nl2sol,
     "npsol_": _parse_npsol,
@@ -209,11 +220,14 @@ def parse_termination_text(text: str, method: str) -> DakotaTermination:
     :param text: the combined Dakota and solver output to search.
     :param method: the Dakota method keyword, used to select the solver's
         termination message format.
-    :return: the last termination message found for the solver, or a
-        termination with ``success`` None if none is found.
+    :return: the last termination message found for the solver; else
+        Dakota's own message if one of its limits stopped the solver (the
+        solver then prints none); else a termination with ``success`` None.
     """
     parser = _select_termination_parser(method)
     termination = parser(text) if parser is not None else None
+    if termination is None:
+        termination = _parse_dakota_limit(text)
     return termination if termination is not None else _TERMINATION_NOT_FOUND
 
 

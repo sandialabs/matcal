@@ -76,6 +76,10 @@ class TestSimulator(MatcalUnitTest):
         self.assert_close_arrays(sim_results.results_data, self.data)
 
 
+def py_sim_function_ignoring_extra(m, **extra_parameters):
+    return py_sim_function(m=m)
+
+
 class TestPythonSimulator(MatcalUnitTest):
 
     class PythonModelSpy(PythonModel):
@@ -116,6 +120,29 @@ class TestPythonSimulator(MatcalUnitTest):
         results_delta = results['values'] - results_goal['values']
         self.assertEqual(py_sim_results.return_code, None)
         self.assertAlmostEqual(np.linalg.norm(results_delta), 0, delta=1e-10)
+
+    def test_archive_is_named_by_model_state_and_evaluation(self):
+        working_dir = MATCAL_WORKDIR_STR + ".3"
+        os.mkdir(working_dir)
+        results = self.py_sim.run({"m": 50}, working_dir=working_dir)
+        expected = os.path.join("matcal_python_results_archive",
+                                f"{self.py_sim.model_name}_{SolitaryState().name}_"
+                                f"{MATCAL_WORKDIR_STR}.3.joblib")
+        self.assertEqual(results.source_filename, expected)
+
+    def test_multi_line_parameter_values_give_a_valid_archive_name(self):
+        py_model = self.PythonModelSpy(py_sim_function_ignoring_extra)
+        inputs = py_model._get_simulator_class_inputs(SolitaryState())[0]
+        py_sim = PythonSimulator(*inputs)
+        results = py_sim.run({"m": 50, "table": "0.0, 0.0\n1.0, 2.0"})
+        name = os.path.basename(results.source_filename)
+        self.assertRegex(name, r"^[\w.=+-]+\.joblib$")
+        self.assertTrue(os.path.exists(results.source_filename))
+
+    def test_archive_names_without_a_working_directory_differ_by_parameters(self):
+        first = self.py_sim._archive_filename({"m": 1.0})
+        self.assertEqual(first, self.py_sim._archive_filename({"m": 1.0}))
+        self.assertNotEqual(first, self.py_sim._archive_filename({"m": 2.0}))
 
     def test_run_with_evaluation_number(self):
         py_model = self.PythonModelSpy(py_sim_function_with_evaluation_number, 
