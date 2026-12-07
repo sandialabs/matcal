@@ -27,7 +27,7 @@ logger = initialize_matcal_logger(__name__)
 
 DAKOTA_STDOUT_FILENAME = "dakota_stdout.log"
 OPTPP_OUTPUT_FILENAME = "OPT_DEFAULT.out"
-_TEE_JOIN_TIMEOUT_SECONDS = 10.0
+_TEE_WAIT_TIMEOUT_SECONDS = 10.0
 # The stream copier runs as its own process, started by file path so that it
 # imports only the standard library (see _stream_copy.py for why).
 _STREAM_COPY_SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -75,7 +75,7 @@ def _restore_stdout(saved_fd: int, reader: subprocess.Popen) -> None:
     os.dup2(saved_fd, 1)
     os.close(saved_fd)
     try:
-        reader.wait(timeout=_TEE_JOIN_TIMEOUT_SECONDS)
+        reader.wait(timeout=_TEE_WAIT_TIMEOUT_SECONDS)
     except subprocess.TimeoutExpired:
         # The copier ends by itself when the last writer closes the pipe.
         logger.warning("Captured solver output may be incomplete: a child "
