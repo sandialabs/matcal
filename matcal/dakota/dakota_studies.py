@@ -3,13 +3,12 @@ import ctypes.util
 import multiprocessing
 import multiprocessing.forkserver
 import os
+import subprocess
 import sys
-import threading
 from abc import abstractmethod
 from collections import OrderedDict
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
-from typing import BinaryIO
 
 from matcal.core.best_material_file_writer import matcal_file_writer_factory
 from matcal.core.logger import initialize_matcal_logger
@@ -28,48 +27,11 @@ logger = initialize_matcal_logger(__name__)
 
 DAKOTA_STDOUT_FILENAME = "dakota_stdout.log"
 OPTPP_OUTPUT_FILENAME = "OPT_DEFAULT.out"
-_TEE_JOIN_TIMEOUT_SECONDS = 10.0
-_TEE_CHUNK_SIZE = 65536
-
-
-def _write_all(file_descriptor: int, data: bytes) -> None:
-    """Write all of ``data``; ``os.write`` may write only part of it."""
-    while data:
-        data = data[os.write(file_descriptor, data):]
-
-
-def _try_write(write: Callable[..., object], *arguments: object) -> bool:
-    # Logging here would write to the captured stream itself, so failures
-    # are only reported through the return value.
-    try:
-        write(*arguments)
-    except (OSError, ValueError):
-        return False
-    return True
-
-
-def _close_quietly(file_descriptor: int) -> None:
-    try:
-        os.close(file_descriptor)
-    except OSError:
-        pass
-
-
-def _copy_stream(read_fd: int, output_fd: int, log_file: BinaryIO) -> None:
-    """
-    Copy the pipe to the original standard output and the log until the pipe
-    closes. A destination that fails is dropped, but the pipe is always
-    drained so the solver can never block on a full pipe. The reader owns
-    ``output_fd`` and closes it when done.
-    """
-    terminal_ok, log_ok = True, True
-    chunk = os.read(read_fd, _TEE_CHUNK_SIZE)
-    while chunk:
-        terminal_ok = terminal_ok and _try_write(_write_all, output_fd, chunk)
-        log_ok = log_ok and _try_write(log_file.write, chunk)
-        chunk = os.read(read_fd, _TEE_CHUNK_SIZE)
-    os.close(read_fd)
-    _close_quietly(output_fd)
+_TEE_WAIT_TIMEOUT_SECONDS = 10.0
+# The stream copier runs as its own process, started by file path so that it
+# imports only the standard library (see _stream_copy.py for why).
+_STREAM_COPY_SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   "_stream_copy.py")
 
 
 def _start_forkserver_if_used() -> None:
@@ -94,13 +56,28 @@ def _flush_native_stdout() -> None:
     _flush_library("gfortran", "_gfortran_flush_i4")
 
 
-def _restore_stdout(saved_fd: int, reader: threading.Thread) -> None:
+def _start_stream_copy(read_fd: int, output_fd: int,
+                       log_filename: str) -> subprocess.Popen:
+    """
+    :return: a process copying the pipe ``read_fd`` to ``output_fd`` and
+        ``log_filename`` until the pipe closes. A process, not a thread: the
+        study process's Python threads cannot run while Dakota's compiled code
+        holds the interpreter lock, so a thread could let the pipe fill and
+        block the solver forever.
+    """
+    return subprocess.Popen([sys.executable, _STREAM_COPY_SCRIPT, log_filename],
+                            stdin=read_fd, stdout=output_fd, close_fds=True)
+
+
+def _restore_stdout(saved_fd: int, reader: subprocess.Popen) -> None:
     sys.stdout.flush()
     _flush_native_stdout()
     os.dup2(saved_fd, 1)
-    reader.join(timeout=_TEE_JOIN_TIMEOUT_SECONDS)
-    if reader.is_alive():
-        # The reader still writes to saved_fd and closes it when it ends.
+    os.close(saved_fd)
+    try:
+        reader.wait(timeout=_TEE_WAIT_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        # The copier ends by itself when the last writer closes the pipe.
         logger.warning("Captured solver output may be incomplete: a child "
                        "process still holds standard output.")
 
@@ -118,16 +95,14 @@ def _tee_process_stdout(log_filename: str) -> Iterator[None]:
     sys.stdout.flush()
     saved_fd = os.dup(1)
     read_fd, write_fd = os.pipe()
+    reader = _start_stream_copy(read_fd, saved_fd, log_filename)
+    os.close(read_fd)
     os.dup2(write_fd, 1)
     os.close(write_fd)
-    with open(log_filename, "wb") as log_file:
-        reader = threading.Thread(target=_copy_stream, daemon=True,
-                                  args=(read_fd, saved_fd, log_file))
-        reader.start()
-        try:
-            yield
-        finally:
-            _restore_stdout(saved_fd, reader)
+    try:
+        yield
+    finally:
+        _restore_stdout(saved_fd, reader)
 
 
 def _parameters_match(first: Mapping[str, float], second: Mapping[str, float],
