@@ -4,6 +4,7 @@ process results to be passed back to MatCal after being run.
 The only user facing class is the SimulatorResults class.
 """
 from abc import ABC, abstractmethod
+import hashlib
 import os
 from collections import OrderedDict
 
@@ -325,7 +326,7 @@ class PythonSimulator(Simulator):
             logger.debug("Python Simulation: Running")
             with string_out_err_capture() as out:
                 results = self._run_python_simulation(parameters, working_dir)
-                self._archive_results(results, parameters)
+                self._archive_results(results, parameters, working_dir)
             logger.debug("Python Simulation: Finished")
         except Exception as e:
             logger.error("Python Model \"{}\" Error: {}".format(self.model_name, repr(e)))
@@ -350,12 +351,26 @@ class PythonSimulator(Simulator):
             stderr = ""
         return stdout,stderr
 
-    def _archive_results(self, results, parameters):
-        self._archive_name = os.path.join(self._save_dir, self.model_name)
-        for name, value in parameters.items():
-            self._archive_name+= f"_{name}={value}"
-        self._archive_name += ".joblib"
+    def _archive_results(self, results, parameters, working_dir=None):
+        self._archive_name = os.path.join(
+            self._save_dir, self._archive_filename(parameters, working_dir))
         matcal_save(self._archive_name, results)
+
+    def _archive_filename(self, parameters, working_dir=None) -> str:
+        """
+        :return: the archive file name of one evaluation: the model, the state
+            and the evaluation directory, or, without a working directory, a
+            hash of the parameters. Parameter values are not used in the name:
+            a value such as a multi-line table is not a valid file name on
+            Windows and would break the restart file's one-line records.
+        """
+        prefix = f"{self.model_name}_{matcal_name_format(self._state.name)}"
+        if working_dir is not None:
+            evaluation = os.path.basename(os.path.normpath(working_dir))
+            return f"{prefix}_{evaluation}.joblib"
+        text = repr(sorted((name, repr(value)) for name, value in parameters.items()))
+        digest = hashlib.sha1(text.encode()).hexdigest()[:12]
+        return f"{prefix}_{digest}.joblib"
 
     def _run_python_simulation(self, parameters, working_dir):
         model_constants = self._model.get_model_constants(self._state)

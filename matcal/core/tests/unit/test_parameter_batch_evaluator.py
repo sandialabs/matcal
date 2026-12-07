@@ -176,6 +176,12 @@ class TestFailureDefaults(MatcalUnitTest):
             self.assert_close_arrays(data[name], value)
         
 
+def _archive_path(model, evaluation):
+    """:return: where the Python simulator archives an evaluation's results."""
+    return os.path.join("matcal_python_results_archive",
+                        f"{model.name}_matcal_default_state_{evaluation}.joblib")
+
+
 class TestParameterBatchEvaluator(MatcalUnitTest):
 
     def setUp(self):
@@ -302,8 +308,7 @@ class TestParameterBatchEvaluator(MatcalUnitTest):
         self.assert_file_exists(BATCH_RESTART_FILENAME+SelectedBatchRestartClass.file_extension)
         job_keys = [['eval.1', model.name, 'matcal_default_state'],
                 ['eval.2', model.name, 'matcal_default_state']]
-        goals = [ os.path.join("matcal_python_results_archive",model.name+'_a=0.0_b=0.0.joblib'),
-                 os.path.join("matcal_python_results_archive",model.name+'_a=1.1_b=-1.0.joblib')]
+        goals = [_archive_path(model, "eval.1"), _archive_path(model, "eval.2")]
         batch_restart = SelectedBatchRestartClass(filename, True)
         for key, goal in zip(job_keys, goals):
             self.assertEqual(batch_restart.retrieve_results_file(key), goal)
@@ -321,8 +326,7 @@ class TestParameterBatchEvaluator(MatcalUnitTest):
         job_keys = [['eval.1', model.name, 'matcal_default_state'],
                 ['eval.2', model.name, 'matcal_default_state'],
                 ['eval.3', model.name, 'matcal_default_state']]
-        goals = [ os.path.join("matcal_python_results_archive", model.name+'_a=2.0_b=0.0.joblib'), None,
-                 os.path.join("matcal_python_results_archive",model.name+'_a=1.1_b=-1.0.joblib')]
+        goals = [_archive_path(model, "eval.1"), None, _archive_path(model, "eval.3")]
         batch_restart = SelectedBatchRestartClass(filename, True)
         for key, goal in zip(job_keys, goals):
             self.assertEqual(batch_restart.retrieve_results_file(key), goal)
@@ -340,8 +344,7 @@ class TestParameterBatchEvaluator(MatcalUnitTest):
         job_keys = [['eval.1', model.name, 'matcal_default_state'],
                 ['eval.2', model.name, 'matcal_default_state'],
                 ['eval.3', model.name, 'matcal_default_state']]
-        goals = [ os.path.join("matcal_python_results_archive",model.name+'_a=2.0_b=0.0.joblib'), None,
-                 os.path.join("matcal_python_results_archive",model.name+'_a=1.1_b=-1.0.joblib')]
+        goals = [_archive_path(model, "eval.1"), None, _archive_path(model, "eval.3")]
         batch_restart = SelectedBatchRestartClass(filename, True)    
         for key, goal in zip(job_keys, goals):
             self.assertEqual(batch_restart.retrieve_results_file(key), goal)
