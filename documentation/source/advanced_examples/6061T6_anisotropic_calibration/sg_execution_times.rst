@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**91:47.114** total execution time for 9 files **from advanced_examples/6061T6_anisotropic_calibration**:
+**343:26.760** total execution time for 9 files **from advanced_examples/6061T6_anisotropic_calibration**:
 
 .. container::
 
@@ -33,10 +33,10 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_advanced_examples_6061T6_anisotropic_calibration_plot_6061T6_i_uq_validation_parameter_study.py` (``plot_6061T6_i_uq_validation_parameter_study.py``)
-     - 73:28.622
+     - 327:15.405
      - 0.0
    * - :ref:`sphx_glr_advanced_examples_6061T6_anisotropic_calibration_plot_6061T6_h_laplace_study.py` (``plot_6061T6_h_laplace_study.py``)
-     - 18:18.493
+     - 16:11.355
      - 0.0
    * - :ref:`sphx_glr_advanced_examples_6061T6_anisotropic_calibration_plot_6061T6_a_anisotropy_data_analysis.py` (``plot_6061T6_a_anisotropy_data_analysis.py``)
      - 00:00.000

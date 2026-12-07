@@ -8,14 +8,9 @@ are calibration studies that use Dakota's optimization
 algorithms :cite:p:`dakota`. We also support some of Dakota's 
 other algorithms. Our :class:`~matcal.dakota.sensitivity_studies.LhsSensitivityStudy` is our interface 
 to their LHS sensitivity analysis algorithm and our 
-:class:`~matcal.dakota.uncertainty_quantification_studies.AdaptiveMetropolisBayesianCalibrationStudy` 
-and 
-:class:`~matcal.dakota.uncertainty_quantification_studies.DramBayesianCalibrationStudy` are our interfaces 
-to two of their
-Bayesian calibration methods. 
-
-.. warning:: The :class:`~matcal.dakota.uncertainty_quantification_studies.AdaptiveMetropolisBayesianCalibrationStudy`
-    is still being developed and not quite ready for production calibrations.
+:func:`~matcal.dakota.uncertainty_quantification_studies.DramBayesianCalibrationStudy`
+is our interface to their delayed rejection adaptive Metropolis (DRAM)
+Bayesian calibration method. See :ref:`Uncertainty Quantification`.
 
 In addition to our interfaces to Dakota algorithms, we have a few pure MatCal studies 
 that use our own algorithms. Currently, we have 
