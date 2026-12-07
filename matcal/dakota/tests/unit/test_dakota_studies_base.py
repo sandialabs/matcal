@@ -1,6 +1,8 @@
 import io
 import os
-import threading
+import subprocess
+import sys
+import textwrap
 from collections import OrderedDict
 from unittest import mock
 
@@ -12,17 +14,15 @@ from matcal.core.restart_file import BatchRestartNone
 from matcal.core.study_base import StudyResults
 from matcal.core.tests.MatcalUnitTest import MatcalUnitTest
 from matcal.core.tests.unit.test_study_base import StudyBaseUnitTests
-from matcal.dakota import dakota_studies
+from matcal.dakota import _stream_copy, dakota_studies
+from matcal.dakota._stream_copy import close_quietly, copy_stream, write_all
 from matcal.dakota.dakota_studies import (
-    _close_quietly,
-    _copy_stream,
     _flush_library,
     _move_aside,
     _parameters_match,
     _read_text_if_exists,
     _restore_stdout,
     _tee_process_stdout,
-    _write_all,
 )
 from matcal.dakota.local_calibration_studies import (
     CobylaCalibrationStudy,
@@ -173,6 +173,23 @@ class TestTeeProcessStdout(MatcalUnitTest):
             raise ValueError("inside")
         self.assertEqual(os.fstat(1).st_ino, original_fd_target.st_ino)
 
+    def test_output_written_while_holding_the_interpreter_lock_does_not_block(self):
+        # Compiled solvers write while holding Python's interpreter lock, as
+        # ctypes.PyDLL calls do. More than a pipe holds must not block them.
+        script = textwrap.dedent(f"""
+            import ctypes, ctypes.util, sys
+            sys.path[:0] = {sys.path!r}
+            from matcal.dakota.dakota_studies import _tee_process_stdout
+            libc = ctypes.PyDLL(ctypes.util.find_library("c"))
+            data = b"x" * 200000
+            with _tee_process_stdout("captured.log"):
+                libc.write(1, data, len(data))
+            """)
+        completed = subprocess.run([sys.executable, "-c", script], timeout=120,
+                                   stdout=subprocess.DEVNULL, check=False)
+        self.assertEqual(completed.returncode, 0)
+        self.assertEqual(os.path.getsize("captured.log"), 200000)
+
 
 class TestBestParameterHelpers(MatcalUnitTest):
     def setUp(self):
@@ -243,21 +260,21 @@ class TestCopyStream(MatcalUnitTest):
         def one_byte_write(fd, data):
             written.append(data[:1])
             return 1
-        with mock.patch.object(dakota_studies.os, "write", one_byte_write):
-            _write_all(5, b"abc")
+        with mock.patch.object(_stream_copy.os, "write", one_byte_write):
+            write_all(5, b"abc")
         self.assertEqual(b"".join(written), b"abc")
 
     def test_copies_to_output_and_log(self):
         output_read, output_write = os.pipe()
         log = io.BytesIO()
-        _copy_stream(self._pipe_with(b"solver text"), output_write, log)
+        copy_stream(self._pipe_with(b"solver text"), output_write, log)
         self.assertEqual(log.getvalue(), b"solver text")
         self.assertEqual(os.read(output_read, 100), b"solver text")
         os.close(output_read)
 
     def test_closes_output_when_done(self):
         output_read, output_write = os.pipe()
-        _copy_stream(self._pipe_with(b"x"), output_write, io.BytesIO())
+        copy_stream(self._pipe_with(b"x"), output_write, io.BytesIO())
         with self.assertRaises(OSError):
             os.fstat(output_write)
         os.close(output_read)
@@ -266,20 +283,20 @@ class TestCopyStream(MatcalUnitTest):
         output_read, output_write = os.pipe()
         os.close(output_read)
         log = io.BytesIO()
-        _copy_stream(self._pipe_with(b"still logged"), output_write, log)
+        copy_stream(self._pipe_with(b"still logged"), output_write, log)
         self.assertEqual(log.getvalue(), b"still logged")
 
     def test_close_quietly_ignores_closed_descriptor(self):
         read_fd, write_fd = os.pipe()
         os.close(read_fd)
         os.close(write_fd)
-        _close_quietly(write_fd)
+        close_quietly(write_fd)
 
     def test_keeps_draining_after_log_fails(self):
         output_read, output_write = os.pipe()
         log = io.BytesIO()
         log.close()
-        _copy_stream(self._pipe_with(b"to terminal"), output_write, log)
+        copy_stream(self._pipe_with(b"to terminal"), output_write, log)
         self.assertEqual(os.read(output_read, 100), b"to terminal")
         os.close(output_read)
 
@@ -288,17 +305,17 @@ class TestRestoreStdout(MatcalUnitTest):
     def setUp(self):
         super().setUp(__file__)
 
-    def test_saved_descriptor_left_to_live_reader(self):
-        release = threading.Event()
-        reader = threading.Thread(target=release.wait, daemon=True)
-        reader.start()
+    def test_warns_when_the_copier_outlives_the_timeout(self):
+        reader = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
         saved_fd = os.dup(1)
-        with mock.patch.object(dakota_studies, "_TEE_JOIN_TIMEOUT_SECONDS", 0.05), \
-             mock.patch.object(dakota_studies.logger, "warning"):
-            _restore_stdout(saved_fd, reader)
-        os.fstat(saved_fd)
-        release.set()
-        os.close(saved_fd)
+        try:
+            with mock.patch.object(dakota_studies, "_TEE_JOIN_TIMEOUT_SECONDS", 0.05), \
+                 mock.patch.object(dakota_studies.logger, "warning") as warning:
+                _restore_stdout(saved_fd, reader)
+            warning.assert_called_once()
+        finally:
+            reader.kill()
+            reader.wait()
 
 
 class TestNativeFlush(MatcalUnitTest):
