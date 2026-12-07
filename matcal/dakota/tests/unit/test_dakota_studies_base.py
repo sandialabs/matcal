@@ -309,7 +309,7 @@ class TestRestoreStdout(MatcalUnitTest):
         reader = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
         saved_fd = os.dup(1)
         try:
-            with mock.patch.object(dakota_studies, "_TEE_JOIN_TIMEOUT_SECONDS", 0.05), \
+            with mock.patch.object(dakota_studies, "_TEE_WAIT_TIMEOUT_SECONDS", 0.05), \
                  mock.patch.object(dakota_studies.logger, "warning") as warning:
                 _restore_stdout(saved_fd, reader)
             warning.assert_called_once()
@@ -337,7 +337,7 @@ class TestTeeChildHoldsStdout(MatcalUnitTest):
         super().setUp(__file__)
 
     def test_warns_when_output_is_still_held(self):
-        with mock.patch.object(dakota_studies, "_TEE_JOIN_TIMEOUT_SECONDS", 0.1), \
+        with mock.patch.object(dakota_studies, "_TEE_WAIT_TIMEOUT_SECONDS", 0.1), \
              mock.patch.object(dakota_studies.logger, "warning") as warning:
             with _tee_process_stdout("captured.log"):
                 held_fd = os.dup(1)
