@@ -1,175 +1,273 @@
-In general a model :math:`\mathbf{m}` has parameters :math:`\boldsymbol{\theta}` and produces outputs :math:`\mathbf{y}` as a function of inputs :math:`\mathbf{x}`:
+The theory in this section follows :cite:t:`jones2026laplace`. It starts from
+the least squares calibration that MatCal users already perform, connects it
+to Bayesian calibration, and then develops the classic and embedded Laplace
+approximations of the parameter posterior.
 
-.. math::
-   \mathbf{y} = \mathbf{m}(\mathbf{x}; \boldsymbol{\theta}) \ .
-
-Observed data :math:`\mathsf{D}` = ( :math:`\mathbf{x}`, :math:`\mathbf{y}` ) can be related to the model by adding mechanisms for discrepancies, for instance:
-
-.. math::
-   \mathbf{y} = \mathbf{m}(\mathbf{x}; \boldsymbol{\theta}^*) + \boldsymbol{\epsilon}
-
-where the last term accounts for discrepancies between the model and the data, or 
-
-.. math::
-   \mathbf{y} = \mathbf{m}(\mathbf{x}; \bar{\boldsymbol{\theta}} + \boldsymbol{\xi}) + \boldsymbol{\eta}
-
-where we split the potential discrepancies into two sources: one internal to the model and the other external to the model.
-The first form will be called the classic uncertainty formulation and the second the embedded formulation.
-
-The classic form has the benefit of simplicity, while the embedded form allows for the uncertainty to be ascribed to external, uncorrelated noise and variations that may have parametric trends.
-The classic form is easily interpretable: :math:`\boldsymbol{\theta}^*` are the uncertain best fit parameters and :math:`\boldsymbol{\epsilon}` are the discrepancies between the data and model that due to aleatoric (irreducible, stochastic) and epistemic (reducible with additional data) aspects of the data. 
-For this form, typically :math:`\boldsymbol{\theta}^*` will converge with increasing (self-consistent) data.
-
-The embedded form is motivated by the fact that we usually have experimental data that displays (small) measurement noise :math:`\boldsymbol{\eta}` and (larger) model inconsistencies which we associate with :math:`\boldsymbol{\xi}`.
-Both :math:`\boldsymbol{\eta}` and :math:`\boldsymbol{\xi}` are considered random variables; :math:`\boldsymbol{\eta}` is an aleatoric (irreducible, stochastic) source of discrepancy and :math:`\boldsymbol{\xi}` is an epistemic (reducible with additional data) error.
-The variable :math:`\boldsymbol{\theta}` is the mean of the random variable  :math:`\boldsymbol{\theta} + \boldsymbol{\xi}` and can be considered the best estimate of parameters :math:`\bar{\boldsymbol{\theta}}`.
-We associate :math:`\boldsymbol{\eta}` with uncorrelated measurement noise and :math:`\boldsymbol{\xi}` with parameter uncertainty due to limited data.
-In the simplest case we assume that both :math:`\boldsymbol{\eta}` and :math:`\boldsymbol{\xi}` are normally distributed so we just need to determine their mean and variance.
-
-In both cases, we make the common, simplifying assumption that the external  noise is mean-zero, independent, identically distributed (IID) and normal  :math:`\boldsymbol{\epsilon}` or  :math:`\boldsymbol{\eta} \sim \mathcal{N}(\mathbf{0},\sigma^2 \mathbf{I})`, :math:`\sigma^2` is the variance of the measurement noise.
-Furthermore we will take the hyperparameter :math:`\sigma` as known, either from prior knowledge of the testing machine or extracted from the high-frequency variation in the data :math:`\mathbf{y}` that is uncorrelated with its mean trends.
-
-=========================================================================
-Uncertainty quantification
-=========================================================================
-Bayes rule is a basis for determining the uncertainties in the parameters as reprsented by the random variables in the discrepancy terms:
-
-.. math::
-  p(\boldsymbol{\theta} | \mathsf{D}) =
-  \frac{p(\mathsf{D} | \boldsymbol{\theta})} 
-       {p(\mathsf{D})}  p(\boldsymbol{\theta})
-
-where :math:`p(\boldsymbol{\theta} | \mathsf{D} )` is the posterior distribution of the parameters, :math:`p(\boldsymbol{\theta} | \mathsf{D})` is the parameter likelihood given the data, :math:`p(\boldsymbol{\theta} | \mathsf{D})` is the prior distribution of the parameters, and the evidence :math:`p(\mathsf{D})` is a normalizing factor.
-
-If both the likelihood and the prior are Gaussian then the posterior is also Gaussian. likewise for the likelihood being Gaussian and the prior being an improper uniform (i.e. a constant).
-With these assumption the parameter posterior is characterized by a mean and a variance.
-In general, obtaining the moments of the posterior in a Bayesian calibration is difficult because the model is non-linear in its parameters.
-Here we use an estimation method derived from the Hessian-based Laplace approximation. 
-
--------------------------------------------------------------------------
-Classic case
--------------------------------------------------------------------------
-
-If we make the assumption that we have an uniformative prior and focus on the classic case, it sufficies to examine the likelihood:
-
-.. math::
-  L(\boldsymbol{\theta}, \mathsf{D}) \equiv p( \mathsf{D} | \boldsymbol{\theta} ) = \mathcal{N}( \mathbf{y}; \mathbf{m}(\mathbf{x};\boldsymbol{\theta}) , \sigma^2 \mathbf{I})
-
-since it is equal the posterior in this case; it is normal from the previous assumption:
-
-.. math::
-  \boldsymbol{\epsilon} = \mathbf{y} - \mathbf{m}(\mathbf{x};\boldsymbol{\theta}) \sim \mathcal{N}(\boldsymbol{\epsilon}; \mathbf{0}, \sigma^2 \mathbf{I})
-
-The log likelihood:
-
-.. math::
-  -\log L = \frac{1}{2 \sigma^2} \| \underbrace{ \mathbf{y} - \mathbf{m}(\mathbf{x};\boldsymbol{\theta}) }_{\mathbf{R}} \|^2 + n_{\boldsymbol{\theta}} \log( \sigma \sqrt{2\pi} )
-
-has a term that is a variance-weighted mean squared error between the data and the model predictions plus a term that penalizes parameter complexity (:math:`n_{\boldsymbol{\theta}}` is the number of parameters) and variance.
-Here :math:`\mathbf{R}` are the residuals.
-
-The mean can be taken to be the maximum likelihood estimate :math:`\boldsymbol{\theta}^*` which is determined by the optimum of the weighted mean squared error.
-
-Laplace's method approximates the log likelihood by a truncated Taylor series:
-
-.. math::
-  -\log L \approx 
-  - \underbrace{\log L |_{\boldsymbol{\theta} = {\boldsymbol{\theta}}^*} }_\text{constant} 
-  - \underbrace{\partial_{\boldsymbol{\theta}} \log L |_{\boldsymbol{\theta} = {\boldsymbol{\theta}}^*} }_{\mathbf{g}=\mathbf{0}} \Delta \boldsymbol{\theta} 
-  - \frac{1}{2} \underbrace{\partial_{\boldsymbol{\theta}} \partial_{\boldsymbol{\theta}} \log L |_{\boldsymbol{\theta} = {\boldsymbol{\theta}}^*} }_{\mathbf{H}} \Delta \boldsymbol{\theta} \otimes \Delta \boldsymbol{\theta} 
-
-where the gradient is zero since :math:`{\boldsymbol{\theta}}^*` is an optimum and :math:`\mathbf{H}` is the Hessian.
-
-The gradient of the likelihood:
-
-.. math::
-  \mathbf{g} \equiv \partial_{\boldsymbol{\theta}} \log L 
-  = - \frac{1}{\sigma^2}  \mathbf{R} \cdot \underbrace{\partial_{\boldsymbol{\theta}} \mathbf{m}(\mathbf{x},\boldsymbol{\theta})}_{\mathsf{G}}
-
-and the Hessian 
-
-.. math::
-  \mathbf{H} \equiv \partial_{\boldsymbol{\theta}} \partial_{\boldsymbol{\theta}} \log L 
-  = \frac{1}{\sigma^2} \left(  \mathsf{G} \otimes \mathsf{G} + \mathsf{R} \cdot \partial_{\boldsymbol{\theta}}  \partial_{\boldsymbol{\theta}}  \mathbf{m}(\mathbf{x}; \boldsymbol{\theta}) \right)
-  \approx \frac{1}{\sigma^2} \left(  \mathsf{G} \otimes \mathsf{G} \right)
-
-involve the model sensitivities :math:`\mathsf{G} \equiv \boldsymbol{\partial}_{\boldsymbol{\theta}} \mathbf{m}`.
-The last approximation is valid when the residuals are close to zero :math:`\mathsf{R}`.
-Finally the Hessian can be used as the precision/inverse covariance matrix to obtain an approximate parameter posterior distribution:
-
-.. math::
-  p( \boldsymbol{\theta} | \mathsf{D} ) = \mathcal{N}\left( \boldsymbol{\theta} ; \boldsymbol{\theta}^*, \mathsf{H}^{-1} \right)
-
-Note the scaling of the covariance depends on the user provided :math:`\sigma^2`.
-Also an extension to a Gaussian prior is straightforward.
-
-
--------------------------------------------------------------------------
-Embedded case
--------------------------------------------------------------------------
-
-With the embedded case, for the random variable :math:`\boldsymbol{\theta} + \boldsymbol{\xi}`, we take its mean :math:`\bar{\boldsymbol{\theta}}` to be the least squares solution :math:`\boldsymbol{\theta}^*`
-due to its connection with the maximum likelihood estimate.
-To obtain the variance of :math:`\boldsymbol{\theta} + \boldsymbol{\xi}`, we linearize the model 
+Data and least squares calibration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+A model :math:`\mathbf{m}` with parameters :math:`\boldsymbol{\theta}`
+produces outputs :math:`\tilde{\mathbf{y}}` as a function of inputs
+:math:`\mathbf{x}`:
 
 .. math::
 
-   \mathbf{m}(\mathbf{x}; \boldsymbol{\theta}) \approx 
-   \mathbf{m}(\mathbf{x}; \boldsymbol{\theta}^*) + \underbrace{\mathsf{G}(\mathbf{x})}_{\boldsymbol{\partial}_{\boldsymbol{\theta}} \mathbf{m}} \, \Delta \boldsymbol{\theta}
+   \tilde{\mathbf{y}} = \mathbf{m}(\mathbf{x}; \boldsymbol{\theta}) .
 
-at the optimum :math:`\boldsymbol{\theta}^*`, so that 
+The experimental data :math:`\mathsf{D} = (\mathsf{X}, \mathsf{Y})` are
+input-output pairs. When an experiment is repeated on :math:`n_r` specimens,
+:math:`\mathsf{Y}` has dimensions :math:`n_y \times n_r`, where :math:`n_y` is
+the number of outputs per repeat. The least squares calibration
+
+.. math::
+   :label: eq_laplace_least_squares
+
+   \boldsymbol{\theta}^* = \operatorname{argmin}_{\boldsymbol{\theta}}
+   \Phi(\boldsymbol{\theta}) \equiv
+   \operatorname{argmin}_{\boldsymbol{\theta}}
+   \frac{1}{2} \operatorname{tr}\left(\mathsf{R}^T \mathsf{W} \mathsf{R}\right),
+   \qquad
+   \mathsf{R} = \mathbf{m}(\mathsf{X}; \boldsymbol{\theta}) - \mathsf{Y},
+
+finds the best fit parameters :math:`\boldsymbol{\theta}^*` from the
+residuals :math:`\mathsf{R}`, whose columns are the residuals of the
+:math:`n_r` repeats. MatCal defines the residual as the model minus
+the data. :cite:t:`jones2026laplace` use the opposite sign, which changes
+none of the covariances below. The weight :math:`\mathsf{W} =
+\boldsymbol{\Sigma}_{\mathbf{y}}^{-1}` is the precision of the outputs, as in
+generalized least squares.
+
+Bayesian calibration and the embedded error model
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The data are related to the model through two sources of discrepancy:
+
+.. math::
+   :label: eq_laplace_embedded_model
+
+   \mathbf{y} \approx \mathbf{m}(\mathbf{x}; \bar{\boldsymbol{\theta}} +
+   \boldsymbol{\xi}) + \boldsymbol{\eta} .
+
+Here :math:`\boldsymbol{\eta}` is uncorrelated, irreducible measurement
+noise and :math:`\boldsymbol{\xi}` is a correlated variation of the
+parameters, for example from specimen-to-specimen material variability. We
+assume the noise is mean-zero, independent, identically distributed and
+normal, :math:`\boldsymbol{\eta} \sim \mathcal{N}(\mathbf{0}, \sigma^2
+\mathbf{I})`, and in the simplest case that :math:`\boldsymbol{\xi}` is also
+normal, so that
 
 .. math::
 
-   \mathbf{y} - \mathbf{m}(\mathbf{x}; \boldsymbol{\theta}^*) = 
-   \mathsf{G}(\mathbf{x}) \boldsymbol{\xi} + \boldsymbol{\eta} .
+   \boldsymbol{\theta} \equiv \bar{\boldsymbol{\theta}} + \boldsymbol{\xi}
+   \sim \mathcal{N}(\bar{\boldsymbol{\theta}}, \boldsymbol{\Sigma}_{\boldsymbol{\theta}}) .
 
-Since we assume both :math:`\boldsymbol{\xi}` and :math:`\boldsymbol{\eta}` are normal and independent, the variances are related by
+The mean :math:`\bar{\boldsymbol{\theta}}` and covariance
+:math:`\boldsymbol{\Sigma}_{\boldsymbol{\theta}}` converge as data are
+added, while the distribution itself keeps a finite width. This embedded
+error formulation :cite:p:`sargsyan2015statistical,sargsyan2019embedded`
+differs from the additive Kennedy and O'Hagan discrepancy
+:cite:p:`kennedy2001bayesian`, which places all of the discrepancy outside
+the model as in
+:math:`\mathbf{y} = \mathbf{m}(\mathbf{x}; \boldsymbol{\theta}^*) +
+\boldsymbol{\epsilon}`. In the additive form the parameter uncertainty
+shrinks to zero as more data are collected.
+
+Bayes' rule relates the posterior distribution of the parameters to the
+likelihood :math:`p(\mathsf{D}|\boldsymbol{\theta})`, the prior
+:math:`p(\boldsymbol{\theta})` and the evidence :math:`p(\mathsf{D})`:
+
+.. math::
+
+   p(\boldsymbol{\theta} | \mathsf{D}) =
+   \frac{p(\mathsf{D} | \boldsymbol{\theta})}{p(\mathsf{D})}
+   p(\boldsymbol{\theta}) .
+
+With an uninformative (constant) prior, the posterior is proportional to the
+likelihood. The Gaussian likelihood that corresponds to the least squares
+objective is
+
+.. math::
+   :label: eq_laplace_likelihood
+
+   L_{\mathsf{D}}(\boldsymbol{\theta}) =
+   \frac{1}{\sqrt{(2\pi)^{n_y n_r} (\det \boldsymbol{\Sigma}_{\mathbf{y}})^{n_r}}}
+   \exp\left(-\frac{1}{2} \operatorname{tr}\left(\mathsf{R}^T
+   \boldsymbol{\Sigma}_{\mathbf{y}}^{-1} \mathsf{R}\right)\right) ,
+
+so that
 
 .. math::
 
-   \boldsymbol{\Sigma}_{\mathbf{y}} = \mathsf{G} \boldsymbol{\Sigma}_{\boldsymbol{\theta}} \mathsf{G}^T + \sigma^2 \mathbf{I} ,
+   -2 \log L_{\mathsf{D}} = n_y n_r \log(2\pi) + n_r \log \det
+   \boldsymbol{\Sigma}_{\mathbf{y}} + \operatorname{tr}\left(\mathsf{R}^T
+   \boldsymbol{\Sigma}_{\mathbf{y}}^{-1} \mathsf{R}\right) .
 
-due to the independence of the two Gaussian random variables and the linearity of the transform from the parameters to the observable output.
+The first two terms do not depend on :math:`\boldsymbol{\theta}` and the last
+is twice the weighted sum of squared errors :math:`\Phi`. Maximizing the
+likelihood is therefore the same as the least squares calibration.
 
-We can solve for the covariance of the parameters :math:`\boldsymbol{\Sigma}_{\boldsymbol{\theta}}` using linear algebra.
-First, move the characterized measurement noise
+Classic Laplace approximation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Obtaining the moments of the posterior analytically is difficult because the
+model is nonlinear in its parameters. The Laplace approximation
+:cite:p:`tierney1986accurate` expands :math:`\Phi` in a Taylor series about
+the optimum,
+
+.. math::
+
+   \Phi \approx \Phi(\boldsymbol{\theta}^*) +
+   \underbrace{\partial_{\boldsymbol{\theta}} \Phi(\boldsymbol{\theta}^*)}_{\mathbf{0}}
+   \Delta \boldsymbol{\theta} + \frac{1}{2}
+   \Delta \boldsymbol{\theta}^T \mathsf{H} \Delta \boldsymbol{\theta},
+   \qquad \Delta \boldsymbol{\theta} = \boldsymbol{\theta} - \boldsymbol{\theta}^* ,
+
+where the gradient vanishes at the optimum. The Hessian is
+
+.. math::
+   :label: eq_laplace_hessian
+
+   \mathsf{H} \equiv \partial_{\boldsymbol{\theta}} \partial_{\boldsymbol{\theta}} \Phi
+   = n_r \mathsf{A}^T \mathsf{W} \mathsf{A} +
+   \partial^2_{\boldsymbol{\theta}} \mathbf{m} \cdot \mathsf{W} \sum_{k=1}^{n_r} \mathsf{R}_k
+   \approx n_r \mathsf{A}^T \mathsf{W} \mathsf{A},
+   \qquad \mathsf{A} \equiv \partial_{\boldsymbol{\theta}} \mathbf{m}(\mathsf{X}_0;
+   \boldsymbol{\theta}^*) ,
+
+with the parameter sensitivities :math:`\mathsf{A}` evaluated for the first
+repeat :math:`\mathsf{X}_0`, which all repeats share, and :math:`\mathsf{R}_k`
+the residuals of repeat :math:`k`. :cite:t:`jones2026laplace` define the
+Hessian with an extra factor of :math:`1/2`; here :math:`\mathsf{H}` is the
+precision of the Gaussian approximation directly. The second term can be dropped when the
+residuals are small or the model is linear in its parameters; the result is
+the Gauss-Newton approximation. Using the Hessian as a precision gives the
+Gaussian approximation of the posterior
+
+.. math::
+   :label: eq_laplace_classic_posterior
+
+   p(\boldsymbol{\theta} | \mathsf{D}) \approx
+   \mathcal{N}\left(\boldsymbol{\theta}; \boldsymbol{\theta}^*, \mathsf{H}^{-1}\right) .
+
+For uncorrelated noise, :math:`\mathsf{W} = \mathbf{I}/\sigma^2` and the
+covariance is :math:`\sigma^2 (\mathsf{A}^T \mathsf{A})^{-1}/n_r`. This classic
+form describes the uncertainty in the best fit parameters due to noise and
+limited data, and it shrinks as data are added.
+
+Embedded Laplace approximation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The embedded Laplace method treats the parameters as random variables,
+:math:`\boldsymbol{\theta} = \bar{\boldsymbol{\theta}} + \boldsymbol{\xi}`,
+and estimates their distribution from repeat data. The mean is taken as the
+least squares solution, :math:`\bar{\boldsymbol{\theta}} =
+\boldsymbol{\theta}^*`. Linearizing the model about it gives
 
 .. math::
 
-   \underbrace{\boldsymbol{\Sigma}_{\mathbf{y}} - \sigma^2 \mathbf{I}}_{\mathsf{A}} = \mathsf{G} \boldsymbol{\Sigma}_{\boldsymbol{\theta}} \mathsf{G}^T 
-   = \mathsf{L} \mathsf{L}^T  
+   \mathsf{R} \equiv \mathbf{m}(\mathsf{X}; \boldsymbol{\theta}^*) - \mathsf{Y}
+   \approx -\left(\mathsf{A} \boldsymbol{\xi} + \boldsymbol{\eta}\right) ,
 
-then substitute Cholesky factorization of :math:`\mathsf{A} = \mathsf{L} \mathsf{L}^T` to obtain
-
-.. math::
-   \mathbf{I}  = \mathsf{L}^{-1} \mathsf{G} \boldsymbol{\Sigma}_{\boldsymbol{\theta}} \mathsf{G}^T \mathsf{L}^{-T} .
-
-Finally, use the singular value decomposition of :math:`\mathsf{L}^{-1} \mathsf{G} = \mathsf{U} \mathsf{S} \mathsf{V}^T` so that
+and, because :math:`\boldsymbol{\xi}` and :math:`\boldsymbol{\eta}` are
+independent Gaussians, the output covariance is
 
 .. math::
-   \mathbf{I}  = \mathsf{U} \mathsf{S} \mathsf{V}^T \boldsymbol{\Sigma}_{\boldsymbol{\theta}} \mathsf{V} \mathsf{S} \mathsf{U}^T 
-    = \mathsf{S} \mathsf{V}^T \boldsymbol{\Sigma}_{\boldsymbol{\theta}} \mathsf{V} \mathsf{S}  
-    \Rightarrow
+   :label: eq_laplace_output_covariance
+
+   \boldsymbol{\Sigma}_{\mathbf{y}} \approx \mathsf{A}
+   \boldsymbol{\Sigma}_{\boldsymbol{\theta}} \mathsf{A}^T + \sigma^2 \mathbf{I} .
+
+The term :math:`\mathsf{A} \boldsymbol{\Sigma}_{\boldsymbol{\theta}}
+\mathsf{A}^T` has rank at most :math:`n_\theta`, the number of parameters,
+which is usually much smaller than :math:`n_y`. The output covariance
+therefore splits into an :math:`n_\theta`-dimensional subspace that holds
+the parameter variation and its complement, which holds only noise. With
+the eigendecomposition :math:`\boldsymbol{\Sigma}_{\mathbf{y}} = \mathsf{U}
+\mathsf{D} \mathsf{U}^T`, the paper estimates :math:`\sigma^2` from the
+smallest eigenvalues and solves for the parameter covariance from the
+largest :math:`n_\theta` eigenpairs,
+
+.. math::
+   :label: eq_laplace_initial_covariance
+
    \boldsymbol{\Sigma}_{\boldsymbol{\theta}} =
-   \mathsf{V} \mathsf{S}^{-2} \mathsf{V}^T .
+   (\check{\mathsf{U}}^T \mathsf{A})^{-1} \check{\mathsf{D}}
+   (\check{\mathsf{U}}^T \mathsf{A})^{-T},
+   \qquad
+   \check{\mathsf{U}} = \mathsf{U}_{:, 1:n_\theta},
+   \quad
+   \check{\mathsf{D}} = \mathsf{D}_{1:n_\theta, 1:n_\theta} - \sigma^2 \mathbf{I},
 
-This provides a guess for the needed parameter convariance :math:`\boldsymbol{\Sigma}_{\boldsymbol{\theta}}`, given the assumptions, that is usually sufficient for uncertainty quantification, i.e. an ensemble of push-forwards of the parameter distribution through the model 
+where the output covariance is estimated by the sample covariance of the
+repeat residuals, :math:`\boldsymbol{\Sigma}_{\mathbf{y}} \approx
+\frac{1}{n_r - 1} (\mathsf{R} - \bar{\mathsf{R}}) (\mathsf{R} - \bar{\mathsf{R}})^T`
+with :math:`\bar{\mathsf{R}}` the mean over the repeats, and a pseudoinverse of
+:math:`\check{\mathsf{U}}^T \mathsf{A}` is used for numerical conditioning.
+
+This linear algebra estimate can then be refined by maximizing the
+posterior predictive density of the linearized model over the covariance,
 
 .. math::
-  \{ \mathbf{y}_a = \mathbf{m}(\mathbf{x} ; \boldsymbol{\theta}_a )  \ \ | \ \
-  \boldsymbol{\theta}_a \sim \mathcal{N}(\bar{\boldsymbol{\theta}}, \boldsymbol{\Sigma}_{\boldsymbol{\theta}} )
-  \}_{a=1}^{n}
+   :label: eq_laplace_fit
 
-that usually covers the calibration data.
+   \boldsymbol{\Sigma}_{\boldsymbol{\theta}}, \sigma =
+   \operatorname{argmin}_{\boldsymbol{\Sigma}_{\boldsymbol{\theta}} \succeq 0, \sigma \ge 0}
+   \left( n_r \log \det \boldsymbol{\Sigma}_{\mathbf{y}} +
+   \operatorname{tr}\left(\mathsf{R}^T \boldsymbol{\Sigma}_{\mathbf{y}}^{-1}
+   \mathsf{R}\right) \right),
+   \qquad
+   \boldsymbol{\Sigma}_{\mathbf{y}} = \mathsf{A}
+   \boldsymbol{\Sigma}_{\boldsymbol{\theta}} \mathsf{A}^T + \sigma^2 \mathbf{I} ,
 
-To accommodate more of the potential deviations from the assumptions, we can take the linear algebra solution as a initial guess for the optimization of the log posterior
+with :math:`\boldsymbol{\theta} = \boldsymbol{\theta}^*` held fixed. (MatCal
+also holds :math:`\sigma` fixed and optimizes only
+:math:`\boldsymbol{\Sigma}_{\boldsymbol{\theta}}`; see the implementation
+details.) The second term is the weighted sum of squared errors and the first regularizes
+it against overly broad distributions. To keep the optimization well
+conditioned, the covariance is decomposed into variances
+:math:`\varsigma_i^2` and a correlation matrix
+:math:`\boldsymbol{\Xi}` with off-diagonal coefficients
+:math:`\rho_{ij}`,
 
 .. math::
-   \boldsymbol{\Sigma}_{\boldsymbol{\theta}}= \text{argmin}_{\boldsymbol{\Sigma}_{\boldsymbol{\theta}}} \left( -\log p(\boldsymbol{\theta} | \mathsf{D}) \right)  = \text{argmin}{\boldsymbol{\Sigma}_{\boldsymbol{\theta}}} \left( n_r \log( \det \boldsymbol{\Sigma}_{\boldsymbol{\theta}}) + \text{tr} ( \mathsf{R}  \boldsymbol{\Sigma}_{\boldsymbol{\theta}}^{-1} \mathsf{R}) \right)
 
-given :math:`\boldsymbol{\theta} = \boldsymbol{\theta}^*`.
-This optimization minimizes the mean squared error (the second term) with respect to :math:`\boldsymbol{\Sigma}_{\boldsymbol{\theta}}`, regularized by first term which penalizes overly broad uncertainty and complexity.
-Here :math:`n_r` is the number of realizations of the data.
+   \left[\boldsymbol{\Sigma}_{\boldsymbol{\theta}}\right]_{ij} =
+   \varsigma_i \left[\boldsymbol{\Xi}\right]_{ij} \varsigma_j ,
 
+and the optimization variables are :math:`\log \varsigma_i^2` and
+:math:`\operatorname{arctanh} \rho_{ij}`, which are unconstrained.
 
+Samples :math:`\boldsymbol{\theta}_a \sim \mathcal{N}(\boldsymbol{\theta}^*,
+\boldsymbol{\Sigma}_{\boldsymbol{\theta}})` pushed forward through the model
+produce an ensemble of predictions that covers the variation seen in the
+calibration data, which is the main goal of the method.
+
+Exactness for linear models
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+For a model that is linear in its parameters, :math:`\mathbf{m}(\mathsf{X})
+= \mathsf{A}(\mathsf{X}) \boldsymbol{\theta}`, the linearization is exact.
+The least squares solution is the mean parameter,
+:math:`\boldsymbol{\theta}^* = \bar{\boldsymbol{\theta}}`, the expected
+residual is zero, and, if the noise and parameter variations are
+uncorrelated,
+
+.. math::
+
+   \boldsymbol{\Sigma}_{\mathbf{y}} = \mathsf{A}
+   \boldsymbol{\Sigma}_{\boldsymbol{\theta}} \mathsf{A}^T + \sigma^2
+   \mathbf{I}
+
+holds without approximation. The embedded Laplace method then recovers
+:math:`\boldsymbol{\Sigma}_{\boldsymbol{\theta}}` up to the sampling error of
+the finite number of repeats, as shown in
+:ref:`Embedded Laplace Verification: Multivariate Normal Parameter Scatter`.
+Likewise, the classic Laplace approximation is the exact posterior of a
+linear model with Gaussian noise and a flat prior, as shown in
+:ref:`Gaussian Posterior Verification: Linear Model`.
+
+Limitations
+^^^^^^^^^^^
+The Laplace approximation is a Gaussian. It cannot represent skewed,
+curved or multimodal posteriors, and it can place probability outside the
+parameter bounds or in physically inadmissible regions. Its accuracy
+depends on how well a quadratic represents the log posterior over the
+region that holds most of the probability. The embedded method also
+requires repeat data to separate the parameter variation from the noise,
+and the paper reports it to be fairly robust to moderate model form error,
+although that robustness has limits.

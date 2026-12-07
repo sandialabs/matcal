@@ -21,7 +21,7 @@ on:
         type: boolean
         default: false
       run-full-matrix:
-        description: "Run the full Python 3.11-3.13 OS matrix (false = py3.13 only)"
+        description: "Run the full Python 3.12-3.13 OS matrix (false = py3.13 only)"
         required: false
         type: boolean
         default: false
@@ -170,7 +170,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.12", "3.13"]
         exclude:
           - os: ubuntu-latest
             python-version: "3.13"

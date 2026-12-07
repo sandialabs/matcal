@@ -23,7 +23,7 @@
 In this example, we will use MatCal's :class:`~matcal.core.parameter_studies.ParameterStudy`
 to validate the estimated parameter uncertainty for the calibration. 
 We do this by generating samples from the fitted covariance from 
-:ref:`6061T6 aluminum calibration with anisotropic yield` and 
+:ref:`6061T6 aluminum calibration uncertainty quantification` and 
 running the calibrated models with these samples. Then the 
 model results are compared to the data to see how well the sampled parameter 
 sets allow the models to represent the data uncertainty. 
@@ -39,7 +39,7 @@ sets allow the models to represent the data uncertainty.
 To begin, we import the tools we need for this study and setup the 
 data and model as we did in :ref:`6061T6 aluminum calibration with anisotropic yield`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-157
+.. GENERATED FROM PYTHON SOURCE LINES 23-129
 
 .. code-block:: Python
 
@@ -116,7 +116,7 @@ data and model as we did in :ref:`6061T6 aluminum calibration with anisotropic y
         for index, data in enumerate(state_data_list):
             max_load_arg = np.argmax(data["load"])
             data = data[data["time"] < data["time"][max_load_arg]]
-            data = data[data["load"] > 0.005]
+            data = data[data["displacement"] > 0.005]
             top_hat_data_collection[state][index] = data[data["displacement"] < 0.02]
     top_hat_data_collection.remove_field("time")
 
@@ -149,23 +149,32 @@ data and model as we did in :ref:`6061T6 aluminum calibration with anisotropic y
     top_hat_objective = CurveBasedInterpolatedObjective("displacement", "load")
     top_hat_objective.set_name("load_displacement_obj")
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 130-135
+
+The push-forward study only evaluates the models at the sampled
+parameters, so its parameter bounds do not need to match the calibration
+bounds. We use wide, physically admissible bounds so that every sample
+from the Gaussian parameter distribution can be evaluated. The anisotropy
+ratios stay at their calibrated values as model constants.
+
+.. GENERATED FROM PYTHON SOURCE LINES 135-153
+
+.. code-block:: Python
+
     RT_calibrated_params = matcal_load("anisotropy_parameters.serialized")
-    yield_stress = Parameter("yield_stress", 15, 50, 
+    yield_stress = Parameter("yield_stress", 1, 200, 
             RT_calibrated_params.pop("yield_stress"))
-    hardening = Parameter("hardening", 0, 60, 
+    hardening = Parameter("hardening", 0, 500, 
             RT_calibrated_params.pop("hardening"))
-    b = Parameter("b", 10, 40,
+    b = Parameter("b", 1e-3, 500,
             RT_calibrated_params.pop("b"))
-    R22 = Parameter("R22", 0.8, 1.15, 
-            RT_calibrated_params["R22"])
-    R33 = Parameter("R33", 0.8, 1.15, 
-            RT_calibrated_params["R33"])
-    R12 = Parameter("R12", 0.8, 1.15, 
-            RT_calibrated_params["R12"])
-    R23 = Parameter("R23", 0.8, 1.15, 
-            RT_calibrated_params["R23"])
-    R31 = Parameter("R31", 0.8, 1.15,
-            RT_calibrated_params["R31"])
 
     pc = ParameterCollection("uncertain_params", yield_stress, hardening, b)
 
@@ -184,17 +193,17 @@ data and model as we did in :ref:`6061T6 aluminum calibration with anisotropic y
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 158-161
+.. GENERATED FROM PYTHON SOURCE LINES 154-157
 
 After importing laplace study results, we can 
 sample parameters sets from the estimated parameter
 uncertainties using :func:`~matcal.core.parameter_studies.sample_multivariate_normal`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 161-168
+.. GENERATED FROM PYTHON SOURCE LINES 157-164
 
 .. code-block:: Python
 
-    num_samples = 50
+    num_samples = 100
     uncertain_parameter_sets = sample_multivariate_normal(num_samples, 
                                                           results.mean.to_list(),
                                                           results.fitted_parameter_covariance, 
@@ -208,20 +217,20 @@ uncertainties using :func:`~matcal.core.parameter_studies.sample_multivariate_no
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-172
+.. GENERATED FROM PYTHON SOURCE LINES 165-168
 
 Now we set up a study so we can 
 visualize the results by pushing the samples back through the models.
 We do so using a MatCal :class:`~matcal.core.parameter_studies.ParameterStudy`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 172-181
+.. GENERATED FROM PYTHON SOURCE LINES 168-177
 
 .. code-block:: Python
 
     param_study = ParameterStudy(pc)
     param_study.add_evaluation_set(tension_model, tension_objective, down_selected_tension_data)
     param_study.add_evaluation_set(top_hat_model, top_hat_objective, top_hat_data_collection)
-    param_study.set_core_limit(250)
+    param_study.set_core_limit(500)
     param_study.set_working_directory("UQ_sampling_study", remove_existing=True)
     params_to_evaluate = zip(uncertain_parameter_sets["yield_stress"],
                              uncertain_parameter_sets["hardening"],
@@ -234,39 +243,28 @@ We do so using a MatCal :class:`~matcal.core.parameter_studies.ParameterStudy`.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 182-195
+.. GENERATED FROM PYTHON SOURCE LINES 178-182
 
-Next, we add parameter evaluations for each of the samples. 
-We do so by organizing the data using Python's
-``zip`` function and then loop over the result
-to add each parameter set sample to the study.
+Next, we add a parameter evaluation for each sample. A sample can only be
+skipped if it lies outside the wide bounds above, for example a negative
+:math:`b`, which is physically inadmissible. The number of skipped samples
+is reported.
 
-.. Warning::
-   We add error catching to the addition of each parameter 
-   evaluation. There is a chance that parameters could be 
-   generated outside of our original bounds and we want the study to complete.
-   If this error is caught, we will see it in the MatCal output 
-   and know changes are needed. However, some results will still be output
-   and can be of use.
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 195-209
+.. GENERATED FROM PYTHON SOURCE LINES 182-194
 
 .. code-block:: Python
 
-    valid_runs = 0
-    for params in params_to_evaluate:
-        y_eval    = params[0]
-        A_eval    = params[1]
-        b_eval    = params[2]
- 
+    skipped_samples = 0
+    for y_eval, A_eval, b_eval in params_to_evaluate:
+        sample = {"yield_stress": y_eval, "hardening": A_eval, "b": b_eval}
         try:
-          param_study.add_parameter_evaluation(yield_stress=y_eval, hardening=A_eval,b=b_eval)
-          print(f"Running evaluation {params}")
-          valid_runs +=1                         
+            param_study.add_parameter_evaluation(**sample)
         except ValueError:
-           print(f"Skipping evaluation with {params}. Parameters out of range. ")
-
+            skipped_samples += 1
+            print(f"Skipping physically inadmissible sample {sample}.")
+    print(f"Evaluating {num_samples - skipped_samples} of {num_samples} samples.")
+    if skipped_samples == num_samples:
+        raise RuntimeError("No parameter samples are within the parameter bounds.")
 
 
 
@@ -276,97 +274,113 @@ to add each parameter set sample to the study.
 
  .. code-block:: none
 
-    Running evaluation (43.836544515535245, 12.421365384596546, 10.238511169113849)
-    Running evaluation (44.328273566700105, 11.590965803134338, 12.719473179594779)
-    Running evaluation (43.61344762599625, 11.652888762511072, 10.137506667436046)
-    Running evaluation (43.5319635766722, 11.772382513668328, 13.011505236252784)
-    Running evaluation (43.48216605943101, 11.572279894618786, 11.060182910197321)
-    Skipping evaluation with (44.228159273538026, 12.707723451492589, 9.511309770482557). Parameters out of range. 
-    Running evaluation (43.13486194995968, 11.707751570483682, 13.227724210838923)
-    Running evaluation (43.52433534752829, 10.533949331828076, 13.22566678527395)
-    Running evaluation (43.491172829250786, 11.061465803507499, 13.301684954410058)
-    Running evaluation (43.118958560598216, 11.696960122354563, 12.432944803955774)
-    Running evaluation (43.29167951006937, 10.714710867411812, 14.148285907766931)
-    Skipping evaluation with (43.38335750058085, 13.021519294650814, 9.03086421205211). Parameters out of range. 
-    Running evaluation (43.3622286743222, 12.805382215375264, 10.833680494143469)
-    Running evaluation (42.67264051160577, 12.10111300052721, 12.13285859535066)
-    Running evaluation (43.557705953701394, 11.033524531174098, 11.746591010610652)
-    Running evaluation (42.76551694376237, 10.679717340648418, 14.492171962677517)
-    Running evaluation (43.827109634792606, 10.710680431433342, 12.920314168799907)
-    Running evaluation (43.284044045716634, 11.341817256656034, 13.310011952518556)
-    Running evaluation (43.30980328969766, 10.197195427301025, 14.48457798864095)
-    Running evaluation (42.97026720391453, 10.683728148093756, 16.395415137608722)
-    Running evaluation (43.42200250044003, 11.36053182462539, 13.09424318952576)
-    Running evaluation (43.61395991442168, 11.19500801433712, 12.021095786853769)
-    Running evaluation (44.12228954285013, 12.20857641145007, 10.856671148696373)
-    Running evaluation (44.0200412119028, 10.95000389412072, 12.011516788274253)
-    Running evaluation (43.699055991662746, 10.492061290894682, 14.456546742237917)
-    Running evaluation (43.102817478688806, 11.41364180287661, 13.768728038536386)
-    Running evaluation (43.270301846220086, 13.131522975712421, 10.494980071065639)
-    Running evaluation (43.84002457766084, 11.254534563739249, 12.085499249710097)
-    Running evaluation (44.78495001037038, 11.038556557053361, 11.12016567725922)
-    Running evaluation (43.79405060613452, 11.705401444903776, 12.742431678194295)
-    Running evaluation (44.137013362338806, 11.223939554801985, 11.831780549384312)
-    Running evaluation (44.100009857824155, 12.083570751781055, 10.579835992765563)
-    Running evaluation (43.99716488557089, 11.120926670884701, 13.134660863345367)
-    Running evaluation (44.293255760368055, 10.954413677976545, 11.485080233162918)
-    Running evaluation (43.06138854564817, 11.887562109917834, 13.774195259222084)
-    Running evaluation (43.33128152401365, 11.514110721494259, 13.489824470481691)
-    Running evaluation (43.87905161108155, 11.024864763879032, 13.025686983304093)
-    Running evaluation (43.20510373446959, 11.530780356237523, 11.497084145347035)
-    Running evaluation (43.517799231762424, 11.892627742882441, 12.55151449924527)
-    Running evaluation (43.13319731904888, 10.351836375564675, 14.02163114612598)
-    Running evaluation (43.13619359319747, 11.77255461092058, 13.252394647024621)
-    Running evaluation (42.824243333212934, 11.673193029223183, 12.624176235185171)
-    Running evaluation (44.04449502866375, 10.318486067364432, 13.305839185171557)
-    Running evaluation (43.19531832625137, 11.547893802410679, 12.872906377988631)
-    Running evaluation (43.737986584107574, 12.362866329539717, 10.101348587662796)
-    Running evaluation (43.467480882271, 11.597789691701248, 11.927796180860236)
-    Running evaluation (43.33500804402277, 10.954006988530404, 14.247869944767398)
-    Running evaluation (43.496214962367816, 11.060033477018427, 13.713779730725959)
-    Running evaluation (44.00276469201895, 12.830779432503743, 10.05525713149366)
-    Running evaluation (43.83408273481307, 11.022786232634795, 12.84223093466772)
+    Evaluating 100 of 100 samples.
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 210-212
+.. GENERATED FROM PYTHON SOURCE LINES 195-196
 
-Next, we launch the study and plot the results.
-We use functions to simplify the plotting processes.
+Next, we launch the study.
 
-.. GENERATED FROM PYTHON SOURCE LINES 212-241
+.. GENERATED FROM PYTHON SOURCE LINES 196-198
 
 .. code-block:: Python
 
-    if valid_runs > 0:
-        param_study_results = param_study.launch()
-    else:
-        exit()
+    param_study_results = param_study.launch()
 
-    def compare_data_and_model(data, model_responses, indep_var, dep_var, 
-                               plt_func=plt.plot, fig_label=None):
-        if fig_label is not None:
-            fig = plt.figure(fig_label)
-        else:
-            fig = None
-        data.plot(indep_var, dep_var, plot_function=plt_func, ms=3, labels="data", 
-                figure=fig, marker='o', linestyle='-', color="#bdbdbd", show=False)
-        model_responses.plot(indep_var, dep_var, plot_function=plt_func,labels="models", 
-                          figure=fig, linestyle='-', alpha=0.5)
 
-    all_tension_data = tension_data_collection
-    all_tension_data = scale_data_collection(all_tension_data, 
-                                                      "engineering_stress", 1000)
-    all_sim_tension_data = param_study_results.simulation_history[tension_model.name]
-    compare_data_and_model(all_tension_data, 
-                           all_sim_tension_data, 
-                           "engineering_strain", "engineering_stress")
 
-    all_top_hat_sim_data =param_study_results.simulation_history[top_hat_model.name]
-    compare_data_and_model(top_hat_data_collection, 
-                           all_top_hat_sim_data, 
-                           "displacement", "load")
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 199-207
+
+We summarize the push-forward predictions by their mean and the curves two
+standard deviations above and below it, computed point by point for each
+test direction and drawn on top of the data.
+The simulated curves end at different values of the independent variable,
+so they are first interpolated to a common grid that ends where the
+shortest curve ends. The band represents the parameter uncertainty only.
+We also report the fraction of the calibration data, the down-selected
+data used in the Laplace study, inside the band.
+
+.. GENERATED FROM PYTHON SOURCE LINES 207-278
+
+.. code-block:: Python
+
+    def interpolate_to_common_grid(simulations, independent, dependent,
+                                   number_of_points=200):
+        grid_end = min(np.max(simulation[independent]) for simulation in simulations)
+        grid = np.linspace(0.0, grid_end, number_of_points)
+        values = np.array([np.interp(grid, simulation[independent], simulation[dependent])
+                           for simulation in simulations])
+        return grid, values
+
+
+    def plot_mean_and_two_sigma_band(data, simulations, independent, dependent,
+                                     xlabel, ylabel):
+        bands = {}
+        for state in simulations:
+            grid, values = interpolate_to_common_grid(simulations[state], independent,
+                                                      dependent)
+            mean, deviation = values.mean(axis=0), values.std(axis=0)
+            bands[state] = (grid, mean, deviation)
+            plt.figure(constrained_layout=True, figsize=figsize)
+            for index, state_data in enumerate(data[state]):
+                plt.plot(state_data[independent], state_data[dependent], color="#bdbdbd",
+                         zorder=1, label="data" if index == 0 else None)
+            plt.fill_between(grid, mean - 2*deviation, mean + 2*deviation,
+                             color="tab:blue", alpha=0.2, linewidth=0, zorder=2)
+            plt.plot(grid, mean, color="tab:blue", zorder=3, label="model mean")
+            plt.plot(grid, mean + 2*deviation, color="tab:blue", linestyle="--",
+                     zorder=3, label=r"model mean $\pm 2\sigma$")
+            plt.plot(grid, mean - 2*deviation, color="tab:blue", linestyle="--", zorder=3)
+            title = (f"direction {state['direction']}" if "direction" in state.params
+                     else state.name)
+            plt.title(title)
+            plt.xlabel(xlabel)
+            plt.ylabel(ylabel)
+            plt.legend()
+        return bands
+
+
+    def report_band_coverage(data, bands, independent, dependent):
+        for state, (grid, mean, deviation) in bands.items():
+            inside = []
+            beyond_grid = 0
+            for state_data in data[state]:
+                in_grid = state_data[independent] <= grid[-1]
+                beyond_grid += int(np.sum(~in_grid))
+                x_values = state_data[independent][in_grid]
+                lower = np.interp(x_values, grid, mean - 2*deviation)
+                upper = np.interp(x_values, grid, mean + 2*deviation)
+                y_values = state_data[dependent][in_grid]
+                inside.append((y_values >= lower) & (y_values <= upper))
+            print(f"{state.name}: fraction of calibration data inside the band = "
+                  f"{np.mean(np.concatenate(inside)):.3f} ({beyond_grid} points beyond "
+                  "the end of the shortest simulation are not counted)")
+
+
+    all_tension_data = scale_data_collection(tension_data_collection,
+                                             "engineering_stress", 1000)
+    tension_simulations = param_study_results.simulation_history[tension_model.name]
+    tension_bands = plot_mean_and_two_sigma_band(all_tension_data, tension_simulations,
+                                                 "engineering_strain",
+                                                 "engineering_stress",
+                                                 "engineering strain",
+                                                 "engineering stress (psi)")
+    report_band_coverage(down_selected_tension_data, tension_bands,
+                         "engineering_strain", "engineering_stress")
+
+    top_hat_simulations = param_study_results.simulation_history[top_hat_model.name]
+    top_hat_bands = plot_mean_and_two_sigma_band(top_hat_data_collection,
+                                                 top_hat_simulations,
+                                                 "displacement", "load",
+                                                 "displacement (in)", "load (lbf)")
+    report_band_coverage(top_hat_data_collection, top_hat_bands, "displacement", "load")
 
 
 
@@ -377,42 +391,42 @@ We use functions to simplify the plotting processes.
     *
 
       .. image-sg:: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_001.png
-         :alt: temperature_5.330700e+02_direction_R11
+         :alt: direction R22
          :srcset: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_001.png
          :class: sphx-glr-multi-img
 
     *
 
       .. image-sg:: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_002.png
-         :alt: temperature_5.330700e+02_direction_R22
+         :alt: direction R11
          :srcset: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_002.png
          :class: sphx-glr-multi-img
 
     *
 
       .. image-sg:: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_003.png
-         :alt: temperature_5.330700e+02_direction_R33
+         :alt: direction R33
          :srcset: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_003.png
          :class: sphx-glr-multi-img
 
     *
 
       .. image-sg:: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_004.png
-         :alt: direction_R23
+         :alt: direction R31
          :srcset: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_004.png
          :class: sphx-glr-multi-img
 
     *
 
       .. image-sg:: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_005.png
-         :alt: direction_R12
+         :alt: direction R23
          :srcset: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_005.png
          :class: sphx-glr-multi-img
 
     *
 
       .. image-sg:: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_006.png
-         :alt: direction_R31
+         :alt: direction R12
          :srcset: /advanced_examples/6061T6_anisotropic_calibration/images/sphx_glr_plot_6061T6_i_uq_validation_parameter_study_006.png
          :class: sphx-glr-multi-img
 
@@ -421,35 +435,38 @@ We use functions to simplify the plotting processes.
 
  .. code-block:: none
 
-    No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
-    No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
-    No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
-    No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
-    No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
-    No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+    temperature_5.330700e+02_direction_R22: fraction of calibration data inside the band = 0.620 (0 points beyond the end of the shortest simulation are not counted)
+    temperature_5.330700e+02_direction_R11: fraction of calibration data inside the band = 0.757 (0 points beyond the end of the shortest simulation are not counted)
+    temperature_5.330700e+02_direction_R33: fraction of calibration data inside the band = 0.393 (0 points beyond the end of the shortest simulation are not counted)
+    direction_R31: fraction of calibration data inside the band = 0.396 (0 points beyond the end of the shortest simulation are not counted)
+    direction_R23: fraction of calibration data inside the band = 0.589 (0 points beyond the end of the shortest simulation are not counted)
+    direction_R12: fraction of calibration data inside the band = 0.664 (0 points beyond the end of the shortest simulation are not counted)
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 242-254
+.. GENERATED FROM PYTHON SOURCE LINES 279-294
 
-In the plots, the simulation results for the simulated samples
-does not match the variation in the 
-data sets in the areas where the data were used for calibration, and 
-seem to be a poor representation of the uncertainty. Also,
-many of the parameter samples were rejected due to being out of bounds indicating
-an unacceptable results.
-A potential alternative uncertainty quantification option, 
-that is more computationally expensive, is to do data resampling. With data resampling, 
-random data sets for each model are chosen and the models are calibrated to this
-random selection. This is repeated for many sample selections. After many calibrations
-are completed, a population of valid parameter sets are obtained and can be used 
-as the uncertain parameter distributions for the parameters.  
+The model mean follows the data in each direction, but the two standard
+deviation band covers only 39 % to 76 % of the calibration data,
+depending on the direction. The band is narrower than the scatter of the
+data, most visibly for the R33 tension tests and the R31 top hat tests,
+where some specimens differ systematically from the others. This is the
+expected consequence of treating only the yield stress and hardening
+parameters as uncertain: every direction receives the same relative
+scatter, while the data show direction-specific scatter. Outside the
+calibration windows the model also departs from the data because it has
+no failure model, so its tension curves continue after the specimens fail.
+
+If the parameter variability does not represent the data, a more
+expensive alternative is data resampling: calibrate the models to many
+random selections of the test data and use the population of calibrated
+parameter sets as the parameter distribution.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (73 minutes 28.622 seconds)
+   **Total running time of the script:** (327 minutes 15.405 seconds)
 
 
 .. _sphx_glr_download_advanced_examples_6061T6_anisotropic_calibration_plot_6061T6_i_uq_validation_parameter_study.py:

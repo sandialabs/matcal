@@ -489,6 +489,53 @@ def _raise_unidentifiable_parameters_error(residual_sensitivities: np.ndarray,
         "estimate.")
 
 
+def _estimate_noise_variance(residuals: np.ndarray,
+                             sensitivities: np.ndarray) -> float:
+    """Estimate the measurement noise variance from repeat residuals.
+
+    Under the linearized embedded-error model the repeat residuals are
+    ``R = m - y = -(A xi + eta)``.
+    Removing the repeat mean and projecting out the column space of the
+    sensitivities leaves only noise, so the variance estimate is the mean
+    square of that remainder corrected for the lost degrees of freedom.
+
+    :param residuals: center residuals, one row per repeat.
+    :param sensitivities: residual sensitivities with one column per
+        parameter.
+    :return: the estimated noise variance.
+    :raises ValueError: if there are fewer than two repeats or not more
+        residuals than identifiable parameter directions.
+    """
+    residuals = np.atleast_2d(residuals)
+    number_of_repeats, number_of_residuals = residuals.shape
+    centered_residuals = residuals - np.mean(residuals, axis=0)
+    coefficients, _, rank, _ = np.linalg.lstsq(sensitivities, centered_residuals.T,
+                                               rcond=None)
+    _check_noise_variance_is_determined(number_of_repeats, number_of_residuals, rank)
+    noise_residuals = centered_residuals.T - sensitivities @ coefficients
+    degrees_of_freedom = (number_of_residuals - rank) * (number_of_repeats - 1)
+    return float(np.sum(noise_residuals**2) / degrees_of_freedom)
+
+
+def _check_noise_variance_is_determined(number_of_repeats: int,
+                                        number_of_residuals: int,
+                                        sensitivity_rank: int) -> None:
+    """Raise if the residuals cannot separate noise from parameter scatter.
+
+    :param number_of_repeats: number of repeat data sets.
+    :param number_of_residuals: number of residuals per repeat.
+    :param sensitivity_rank: rank of the residual sensitivity matrix.
+    :raises ValueError: if the noise variance cannot be estimated.
+    """
+    if number_of_repeats < 2:
+        raise ValueError("Estimating the noise requires at least two repeat data "
+                         f"sets, but {number_of_repeats} were provided.")
+    if number_of_residuals <= sensitivity_rank:
+        raise ValueError("Estimating the noise requires more residuals per repeat "
+                         f"({number_of_residuals}) than identifiable parameter "
+                         f"directions ({sensitivity_rank}).")
+
+
 def _get_residual_covariance(residuals):
     Sigma_y = np.cov(residuals.T) 
     return np.atleast_2d(Sigma_y)
@@ -797,6 +844,7 @@ class _MinimizeCallbackWithCounter:
 def _fit_posterior(residuals, residual_sensitivities, sigma_estimate, 
                   noise_variance, method='nelder-mead'):
     nparameters = residual_sensitivities.shape[1]
+    sigma_estimate = _make_admissible_initial_covariance(sigma_estimate)
     init_variances, init_correlation_coefficients = _decompose_covariance(sigma_estimate)
     init_theta = _to_theta(init_variances, init_correlation_coefficients)
     init_theta = [x for x in init_theta]
@@ -819,10 +867,39 @@ def _fit_posterior(residuals, residual_sensitivities, sigma_estimate,
     return optimized_sigma
 
 
+def _make_admissible_initial_covariance(covariance: np.ndarray) -> np.ndarray:
+    """Return a positive definite starting covariance for the fit.
+
+    The fit rejects covariances that are not positive definite, so an
+    indefinite linear algebra estimate is projected first by raising its
+    eigenvalues to a small fraction of the largest one.
+
+    :param covariance: the initial parameter covariance estimate.
+    :return: the estimate, or its positive definite projection.
+    """
+    eigenvalues = np.linalg.eigvalsh(_symmetrize_matrix(covariance))
+    minimum_eigenvalue = 1e-10 * np.max(np.abs(eigenvalues))
+    if np.min(eigenvalues) > minimum_eigenvalue:
+        return covariance
+    logger.warning("The initial parameter covariance estimate is not positive "
+                   "definite; projecting it before the covariance fit.")
+    return _project_symmetric_matrix_to_psd(covariance, minimum_eigenvalue)
+
+
+_REJECTED_CANDIDATE_OBJECTIVE = 1.0e300
+
+
 def _fitted_posterior_objective(theta, residuals, 
                                 residual_sensitivities, noise_estimate):
+    """Return the negative log posterior predictive for the covariance fit.
+
+    Rejected candidates get a large finite value instead of infinity, so
+    the Nelder-Mead simplex never subtracts infinities from each other.
+    """
     obj = -_log_posterior_predictive(theta, residual_sensitivities, 
                                               residuals, noise_estimate)
+    if not np.isfinite(obj):
+        return _REJECTED_CANDIDATE_OBJECTIVE
     return obj
 
 
@@ -863,6 +940,9 @@ def _log_posterior_predictive(theta, residual_sensitivities, residuals, noise_va
     if noise_variance == 0.0:
         noise_variance = _small
     variances, correlation_coefficients = _from_theta(theta, residual_sensitivities.shape[1])
+    if not _correlation_is_positive_definite(correlation_coefficients, len(variances)):
+        # Reject this candidate: it is not a valid parameter covariance.
+        return -np.inf
     Sigma_y = _pushed_forward_variances(variances,correlation_coefficients,residual_sensitivities)
     Sigma_y = Sigma_y + noise_variance*np.eye(Sigma_y.shape[0])
     logdetSigma_y = _get_log_determinant_of_positive_definite_matrix(Sigma_y)
@@ -902,6 +982,23 @@ def _get_log_determinant_of_positive_definite_matrix(
     if sign <= 0 or not np.isfinite(log_determinant):
         return None
     return float(log_determinant)
+
+
+def _correlation_is_positive_definite(correlation_coefficients: np.ndarray,
+                                      number_of_parameters: int) -> bool:
+    """Return True if the correlation coefficients form a positive definite matrix.
+
+    :param correlation_coefficients: the upper-triangle correlation coefficients
+        in row order.
+    :param number_of_parameters: the size of the correlation matrix.
+    """
+    correlation = _assemble_covariance_matrix(np.ones(number_of_parameters),
+                                              correlation_coefficients)
+    try:
+        np.linalg.cholesky(correlation)
+    except np.linalg.LinAlgError:
+        return False
+    return True
 
 
 def _from_theta(theta, nparameters, clip=True):
@@ -1458,6 +1555,30 @@ class LaplaceStudy(_LaplaceStudyBase):
         """
         check_value_is_nonnegative_real(noise_estimate, "noise_estimate")
         self._noise_variance = noise_estimate**2
+        self._estimate_noise = False
+
+    def set_estimate_noise(self, estimate_noise: bool = True) -> None:
+        """
+        Estimate the noise standard deviation from the repeat residuals
+        instead of using a value from
+        :meth:`~matcal.core.parameter_studies.LaplaceStudy.set_noise_estimate`.
+
+        The residuals are centered over the repeats and the part that the
+        parameter sensitivities can explain is removed. What remains is
+        attributed to uncorrelated measurement noise. The estimate is
+        returned in the results as ``estimated_noise_standard_deviation``.
+        Calling
+        :meth:`~matcal.core.parameter_studies.LaplaceStudy.set_noise_estimate`
+        afterwards turns the estimate off again.
+
+        This requires at least two repeat data sets and more residuals per
+        repeat than parameters; otherwise the study raises a ``ValueError``
+        after the evaluations complete.
+
+        :param estimate_noise: whether to estimate the noise from the residuals
+        """
+        check_value_is_bool(estimate_noise, "estimate_noise")
+        self._estimate_noise = estimate_noise
 
     def set_calibrate_covariance(self, calibrate_covariance=True):
         """
@@ -1527,12 +1648,15 @@ class LaplaceStudy(_LaplaceStudyBase):
             residual_gradients
         )
 
+        noise_results = self._update_noise_variance(center_resids, residual_gradients)
+
         covariance_estimates = self._calculate_covariance(
             center_resids,
             residual_gradients
         )
 
         output = self._get_parameter_specific_results("residuals_gradient")
+        output.update(noise_results)
         output.update({"residuals": center_resids})
         output.update({"objective_hessian": objective_hessian})
         output.update({
@@ -1544,6 +1668,18 @@ class LaplaceStudy(_LaplaceStudyBase):
 
         self._results._set_outcome(output)
         self._log_total_sensitivity_information()
+
+    def _update_noise_variance(self, center_resids: np.ndarray,
+                               residual_sensitivities: np.ndarray) -> OrderedDict:
+        """Estimate the noise variance if requested and return its result."""
+        noise_results = OrderedDict()
+        if self._estimate_noise:
+            self._noise_variance = _estimate_noise_variance(center_resids,
+                                                            residual_sensitivities)
+            noise_standard_deviation = np.sqrt(self._noise_variance)
+            noise_results["estimated_noise_standard_deviation"] = noise_standard_deviation
+            logger.info(f"Estimated noise standard deviation: {noise_standard_deviation}\n")
+        return noise_results
 
     def _get_overall_results(self, covariance_estimates):
         results = OrderedDict()

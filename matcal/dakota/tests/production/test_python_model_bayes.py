@@ -176,7 +176,11 @@ class BayesCalibration(MatcalUnitTest):
         my_noiseless_data = _generate_data(goal_mean, goal_sd, hifi_fun, 0)[0]
         my_data_stats = my_noisy_data.report_statistics('time')
 
-        weight_lookup = {'qoi': np.mean(my_data_stats['matcal_default_state']['qoi']['std dev'])}
+        # The signal repeats one observation at every time, so the noise of
+        # the single independent observation is spread over its points.
+        duplicate_factor = np.sqrt(len(my_noiseless_data['time']))
+        weight_lookup = {'qoi': duplicate_factor * np.mean(
+            my_data_stats['matcal_default_state']['qoi']['std dev'])}
         
 
 
@@ -227,8 +231,12 @@ class BayesCalibration(MatcalUnitTest):
         my_noiseless_data = _generate_data(goal_mean, goal_sd, hifi_fun, 0)[0]
         my_data_stats = my_noisy_data.report_statistics('time')
 
-        weight_lookup = {'qoi_a': np.mean(my_data_stats['matcal_default_state']['qoi_a']['std dev']), 
-                         'qoi_b': np.mean(my_data_stats['matcal_default_state']['qoi_b']['std dev'])}
+        # Each signal repeats one observation at every time, so the noise of
+        # the single independent observation is spread over its points.
+        duplicate_factor = np.sqrt(len(my_noiseless_data['time']))
+        stats = my_data_stats['matcal_default_state']
+        weight_lookup = {'qoi_a': duplicate_factor * np.mean(stats['qoi_a']['std dev']),
+                         'qoi_b': duplicate_factor * np.mean(stats['qoi_b']['std dev'])}
         
         # my_objective = mc.DirectCurveBasedInterpolatedObjective("time", "qoi_a", "qoi_b")
         # my_objective.use_log_residual()
