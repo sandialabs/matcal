@@ -27,7 +27,9 @@ matcal.sierra.tests.unit.models.model_tests_base,
 MatCalStandardModelIntegrationTestBase in 
 matcal.sierra.tests.integration.test_models, 
 and MatcalGeneratedModelProductionTestsBase in 
-matcal.sierra.tests.production.test_models.
+matcal.sierra.tests.production.models.model_production_tests_base.
+The production tests for each model module are in 
+matcal/sierra/tests/production/models/test_<module>.py.
 
 The main requirements for what is needed to run the MatCal generated model 
 tests are that it provides a list of data collections to run the tests with. 
