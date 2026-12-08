@@ -49,7 +49,7 @@ class OneParameterPythonWaveletCalibrationTest(MatcalUnitTest):
         my_objective = PolynomialHWDObjective(None, "T", max_depth=max_depth, polynomial_order=poly_order)
 
         L = Parameter("L", 1e-4, 1)
-        calibration = GradientCalibrationStudy(L)
+        calibration = ScipyLeastSquaresStudy(L)
         calibration.add_evaluation_set(model, my_objective, field_data)
         calibration.set_core_limit(8)
         
@@ -59,7 +59,7 @@ class OneParameterPythonWaveletCalibrationTest(MatcalUnitTest):
 
         self.assertAlmostEqual(L_cal, L_goal, delta = self._error_tol * L_goal)
 
-    def test_characteristic_length_calibration_pattern_search(self):
+    def test_characteristic_length_calibration_nelder_mead(self):
         L_goal = .1
         test_params = {'num_axial_points':20, "num_time_steps":5, "L":L_goal}
         goal_results = gauss_decay_fuction(**test_params)
@@ -76,7 +76,7 @@ class OneParameterPythonWaveletCalibrationTest(MatcalUnitTest):
 
         L = Parameter("L", 1e-4, 1)
 
-        calibration = PatternSearchCalibrationStudy(L)
+        calibration = ScipyMinimizeStudy(L, method="nelder-mead")
         calibration.add_evaluation_set(model, my_objective, field_data)
         calibration.set_core_limit(8)
         
@@ -136,7 +136,7 @@ class TwoParameterPythonWaveletCalibrationTest(MatcalUnitTest):
         super().setUp(__file__)
         self._error_tol = 1.0e-3
 
-    def test_characteristic_length_and_time_gradient_calibration(self):
+    def test_characteristic_length_and_time_minimize_calibration(self):
         Lc_goal = .5
         tc_goal = 5
         test_params = {'num_axial_points':20, "num_time_steps":5, "Lc":Lc_goal, 'tc':tc_goal}
@@ -150,11 +150,11 @@ class TwoParameterPythonWaveletCalibrationTest(MatcalUnitTest):
 
         poly_order = 4
         max_depth = 4
-        my_objective = ScipyLeastSquaresStudy(None, "T", max_depth=max_depth, polynomial_order=poly_order)
+        my_objective = PolynomialHWDObjective(None, "T", max_depth=max_depth, polynomial_order=poly_order)
 
         Lc = Parameter("Lc", .1, 1)
         tc = Parameter('tc', 1, 10)
-        calibration = GradientCalibrationStudy(Lc, tc)
+        calibration = ScipyMinimizeStudy(Lc, tc)
 
         calibration.add_evaluation_set(model, my_objective, field_data)
         calibration.set_core_limit(8)
@@ -167,7 +167,7 @@ class TwoParameterPythonWaveletCalibrationTest(MatcalUnitTest):
         self.assertAlmostEqual(L_cal, Lc_goal, delta = self._error_tol * Lc_goal)
         self.assertAlmostEqual(tc_cal, tc_goal, delta = self._error_tol * tc_cal)
 
-    def test_characteristic_length_and_time_gradient_calibration(self):
+    def test_characteristic_length_and_time_least_squares_calibration(self):
         Lc_goal = .5
         tc_goal = 5
         test_params = {'num_axial_points':20, "num_time_steps":5, "Lc":Lc_goal, 'tc':tc_goal}
