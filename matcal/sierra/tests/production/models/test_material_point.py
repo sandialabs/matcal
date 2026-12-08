@@ -1,35 +1,52 @@
 """Production tests for matcal/sierra/models/material_point.py: model runs and
 studies that use the material point models."""
 ## the study tests should look like an input a user would write
-from abc import ABC, abstractmethod
-from copy import deepcopy
-import numpy as np
 import os
 import time
+from abc import ABC, abstractmethod
+from copy import deepcopy
+
+import numpy as np
+import pytest
 
 from matcal.core.calibration_studies import ScipyLeastSquaresStudy, ScipyMinimizeStudy
-from matcal.core.constants import (MATCAL_TEMPLATE_DIRECTORY, IN_PROGRESS_RESULTS_FILENAME,
-                                   EVALUATION_EXTENSION)
-from matcal.core.data import DataCollection, convert_dictionary_to_data, scale_data_collection
+from matcal.core.constants import (
+    EVALUATION_EXTENSION,
+    IN_PROGRESS_RESULTS_FILENAME,
+    MATCAL_TEMPLATE_DIRECTORY,
+)
+from matcal.core.data import (
+    DataCollection,
+    convert_dictionary_to_data,
+    scale_data_collection,
+)
 from matcal.core.data_importer import FileData
 from matcal.core.logger import matcal_print_message
 from matcal.core.models import PythonModel
-from matcal.core.objective import (CurveBasedInterpolatedObjective, Objective,
-                                   SimulationResultsSynchronizer)
+from matcal.core.objective import (
+    CurveBasedInterpolatedObjective,
+    Objective,
+    SimulationResultsSynchronizer,
+)
 from matcal.core.parameters import Parameter, UserDefinedParameterPreprocessor
 from matcal.core.qoi_extractor import MaxExtractor
 from matcal.core.tests.MatcalUnitTest import MatcalUnitTest
-
 from matcal.dakota.local_calibration_studies import GradientCalibrationStudy
 from matcal.dakota.sensitivity_studies import LhsSensitivityStudy
-
 from matcal.sierra.tests.production.models.model_production_tests_base import (
-    MatcalGeneratedModelProductionTestsBase, SET_PLATFORM_OPTIONS)
+    SET_PLATFORM_OPTIONS,
+    MatcalGeneratedModelProductionTestsBase,
+)
 from matcal.sierra.tests.sierra_sm_models_for_tests import (
-    MatcalGeneratedModelForTestsBase, SimpleShearMaterialPointModelForTests,
-    UniaxialStrainMaterialPointModelForTests, UniaxialStressMaterialPointModelForTests)
-from matcal.sierra.tests.utilities import (create_goal_model_simulation_results,
-    GENERATED_TEST_DATA_FOLDER)
+    MatcalGeneratedModelForTestsBase,
+    SimpleShearMaterialPointModelForTests,
+    UniaxialStrainMaterialPointModelForTests,
+    UniaxialStressMaterialPointModelForTests,
+)
+from matcal.sierra.tests.utilities import (
+    GENERATED_TEST_DATA_FOLDER,
+    create_goal_model_simulation_results,
+)
 
 
 class UniaxialMaterialPointModelProductionTestsBase(ABC):
@@ -58,6 +75,7 @@ class UniaxialMaterialPointModelProductionTestsBase(ABC):
         def test_basic_composite_tet(self):
             """"""
 
+        @pytest.mark.platform_smoke
         def test_compression(self):
             model, results_data = self._run_first_state(direction=-1)
             self._check_loading_direction(results_data, direction=-1)
@@ -216,6 +234,7 @@ class SimpleShearMaterialPointModelProductionTests(
     def test_basic_composite_tet(self):
         """Simple shear doesn't support composite tet elements."""
 
+    @pytest.mark.platform_smoke
     def test_shear_reversal(self):
         """Test simple shear with reversed loading (negative shear)."""
         model = self.setup_model()
@@ -340,6 +359,7 @@ class MaterialPointModelStudyTests(MatcalUnitTest):
         super().setUp(__file__)
         self.error_tol = 1e-6
 
+    @pytest.mark.platform_smoke
     def test_gradient_calibration_simple_set_working_dir(self):
         goal_data, model = create_simple_mat_point_model_and_results_1()
 
