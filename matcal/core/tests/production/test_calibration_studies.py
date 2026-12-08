@@ -85,7 +85,7 @@ class RunStudiesInSerialTest(MatcalUnitTest):
         super().setUp(__file__)
         self.error_tol = 1e-6
     
-    def test_default_minimize_calibration(self):
+    def test_default_least_squares_calibration(self):
         run_serial_study_for_method(self, study=ScipyLeastSquaresStudy)
 
     def test_default_minimize_calibration(self):

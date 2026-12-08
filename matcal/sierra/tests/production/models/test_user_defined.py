@@ -125,7 +125,9 @@ class TestUserModels(MatcalUnitTest):
 
         results = study.launch()
 
-        self.assertAlmostEqual(results.outcome["best:K"], 1, delta=1e6)
+        goal_conductivity = 1.0
+        self.assertAlmostEqual(results.outcome["best:K"], goal_conductivity,
+                               delta=goal_conductivity * 1e-4)
 
     def redundant_consider_removing_test_adagio_user_model_calibration(self):
         model_generator = UniaxialStressMaterialPointModelForTests()
