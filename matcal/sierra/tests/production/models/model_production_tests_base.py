@@ -4,16 +4,22 @@ The base test case is nested in a holder class so that test discovery does not
 collect it. Concrete test classes live in ``test_<model module>.py`` next to
 this file, mirroring ``matcal/sierra/models``.
 """
-from abc import ABC, abstractmethod, abstractproperty
 import inspect
 import os
+from abc import ABC, abstractmethod, abstractproperty
+
+import pytest
 
 from matcal.core.data import DataCollection
-from matcal.core.objective import CurveBasedInterpolatedObjective, ObjectiveCollection, ObjectiveSet
+from matcal.core.objective import (
+    CurveBasedInterpolatedObjective,
+    ObjectiveCollection,
+    ObjectiveSet,
+)
 from matcal.core.tests.MatcalUnitTest import MatcalUnitTest
-
-from matcal.sierra.tests.platform_options import matcal_test_platform_options_function_identifier
-
+from matcal.sierra.tests.platform_options import (
+    matcal_test_platform_options_function_identifier,
+)
 
 SET_PLATFORM_OPTIONS = matcal_test_platform_options_function_identifier.identify()
 
@@ -140,6 +146,7 @@ class MatcalGeneratedModelProductionTestsBase(ABC):
                 self._run_model_check_input(model, state)
                 break
 
+        @pytest.mark.platform_smoke
         def test_coupled_under_integrated_element(self):
             model = self.setup_model(coupled=True)
             bc_dc = self.boundary_condition_data_sets[0]

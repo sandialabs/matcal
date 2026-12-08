@@ -1,23 +1,30 @@
 """Production tests for UserDefinedSierraModel (matcal/sierra/models/base.py):
 user-supplied aria and adagio models and studies that use them."""
-import matcal as mc
-import numpy as np
 import os
 import shutil
 
+import numpy as np
+import pytest
+
+import matcal as mc
 from matcal.core.data_importer import FileData
 from matcal.core.objective import CurveBasedInterpolatedObjective
 from matcal.core.parameter_studies import ParameterStudy
 from matcal.core.parameters import Parameter, ParameterCollection
 from matcal.core.state import SolitaryState
 from matcal.core.tests.MatcalUnitTest import MatcalUnitTest
-
 from matcal.sierra.models import UserDefinedSierraModel
-from matcal.sierra.tests.production.models.model_production_tests_base import SET_PLATFORM_OPTIONS
+from matcal.sierra.tests.production.models.model_production_tests_base import (
+    SET_PLATFORM_OPTIONS,
+)
 from matcal.sierra.tests.sierra_sm_models_for_tests import (
-    UniaxialStressMaterialPointModelForTests, UserDefinedSierraModelForTests)
-from matcal.sierra.tests.utilities import (TEST_SUPPORT_FILES_FOLDER,
-     replace_string_in_file)
+    UniaxialStressMaterialPointModelForTests,
+    UserDefinedSierraModelForTests,
+)
+from matcal.sierra.tests.utilities import (
+    TEST_SUPPORT_FILES_FOLDER,
+    replace_string_in_file,
+)
 
 
 class TestUserDefinedSierraModel(MatcalUnitTest, UserDefinedSierraModelForTests):
@@ -25,6 +32,7 @@ class TestUserDefinedSierraModel(MatcalUnitTest, UserDefinedSierraModelForTests)
     def setUp(self):
         super().setUp(__file__)
     
+    @pytest.mark.platform_smoke
     def test_aria_user_model(self):
         test_support_dir= os.path.join(TEST_SUPPORT_FILES_FOLDER,
                                      "user_defined_model_tests")
