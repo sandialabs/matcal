@@ -48,6 +48,9 @@ include = ["matcal*"]
 pythonpath = ["."]
 testpaths = ["matcal"]
 addopts = "-ra"
+markers = [
+    "platform_smoke: small production subset that checks each SIERRA standard model and a study run on a computing platform (e.g. a cluster); select with -m platform_smoke",
+]
 
 [flake8]
 max-line-length = 160
