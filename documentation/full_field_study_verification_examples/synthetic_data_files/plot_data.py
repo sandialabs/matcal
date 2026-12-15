@@ -28,14 +28,14 @@ plt.rcParams.update({'font.size': 12})
 
 
 state_0_degree = State("0_degree", angle=0)
-synthetic_data_0 = FieldSeriesData("synthetic_surf_results_0_degree.e", 
+synthetic_data_0 = FieldSeriesData("../../../../docs_support_files/synthetic_surf_results_0_degree.e", 
                                    state=state_0_degree)
 synthetic_data_0.set_name("0_degree")
 synthetic_data_0["displacement"] *= 1000
 synthetic_data_0["load"] /= 1000
 
 state_90_degree = State("90_degree", angle=90)
-synthetic_data_90 = FieldSeriesData("synthetic_surf_results_90_degree.e",
+synthetic_data_90 = FieldSeriesData("../../../../docs_support_files/synthetic_surf_results_90_degree.e",
                                     state=state_90_degree)
 synthetic_data_90.set_name("90_degree")
 synthetic_data_90["displacement"] *= 1000
