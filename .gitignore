@@ -41,3 +41,18 @@ documentation/source/pretrained_surrogates_includes.rst
 documentation/source/pretrained_surrogates_api_includes.rst
 documentation/source/pretrained_surrogates.rst
 documentation/source/Running MatCal at Sandia.rst
+# Sphinx-gallery output rewritten on every build. The per-example caches
+# (.py, .md5, .rst, .ipynb, .zip, .codeobj.json, .cost.json, images/) stay
+# tracked so builds can skip examples that need SIERRA or HPC.
+documentation/source/*/*_python.zip
+documentation/source/*/*_jupyter.zip
+documentation/source/**/sg_execution_times.rst
+documentation/source/advanced_examples/index.rst
+documentation/source/full_field_study_verification_examples/index.rst
+documentation/source/full_field_verification_examples/index.rst
+documentation/source/introduction_examples/index.rst
+documentation/source/matcal_model_v_and_v/index.rst
+documentation/source/surrogate_examples/index.rst
+documentation/source/surrogate_verification/index.rst
+documentation/source/uq_validation_examples/index.rst
+documentation/source/uq_verification_examples/index.rst
