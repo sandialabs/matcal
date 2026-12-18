@@ -21,7 +21,7 @@
 Parameter uncertainty example - external noise and internal variability
 =======================================================================
 Once again, for this example, the data comes from the same model as the one we are calibrating. 
-It is similar to the :ref:`Data Noise Issue - Low and High Noise Example`, 
+It is similar to the :ref:`introduction_examples/plot_issue_example-noise:Data Noise Issue - Low and High Noise Example`, 
 but demonstrates the two different Laplace approximation methods 
 available in MatCal.
 

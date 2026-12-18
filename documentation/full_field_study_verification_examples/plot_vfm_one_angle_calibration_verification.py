@@ -4,7 +4,7 @@ Virtual Fields Calibration Verification
 In this example, we use MatCal's VFM 
 tools to calibrate to the ``0_degree``
 synthetic data described 
-in :ref:`Full-field Study Verification`.
+in :ref:`Full-field Data Tools:Full-field Study Verification`.
 Due to the numerical methods 
 used in optimization process and the 
 errors introduced by the plane stress
@@ -124,7 +124,7 @@ with open("modular_plasticity.inc", 'w') as fn:
 # includes the displacements the model will use as its boundary 
 # conditions. The model constants
 # passed to the model are the uncalibrated parameters
-# described in :ref:`Full-field Verification Problem Material Model`.
+# described in :ref:`Full-field Data Tools:Full-field Verification Problem Material Model`.
 material = Material("test_material", "modular_plasticity.inc", "hill_plasticity")
 vfm_model = VFMUniaxialTensionHexModel(material, 
                                        "synthetic_data_files/test_mesh_surf.g", 
@@ -238,7 +238,7 @@ for param in goal_results.keys():
 # values used to generate the synthetic data.
 # We believe that adding data to constrain this drift 
 # will alleviate this issue. We do so in the next  
-# example :ref:`Virtual Fields Calibration Verification - Three Data Sets` where 
+# example :ref:`full_field_study_verification_examples/plot_vfm_u_three_angles_calibration_verification:Virtual Fields Calibration Verification - Three Data Sets` where 
 # we see improved results.
 import os
 init_dir = os.getcwd()

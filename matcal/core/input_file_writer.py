@@ -679,6 +679,7 @@ class _BaseTypedInputFileBlock(InputFileBlock, ABC):
 
 
 class InputFileTable:
+    """A table of values written inside an input file block."""
 
     class NonstringLabelError(RuntimeError):
         pass

@@ -45,7 +45,7 @@ MatCal provides three surrogate-modeling workflows:
   chapter.
 
 Fixed-Sample Surrogates
-=====================
+=======================
 
 Fixed-sample surrogates are built from a fixed set of completed model evaluations.
 The user first runs a sampling study, such as a Halton study, Latin-hypercube
@@ -66,8 +66,8 @@ the sampling design is determined by external requirements.
 Response Dimensionality Reduction with PCA
 ------------------------------------------
 
-Theory
-^^^^^^
+PCA Theory
+^^^^^^^^^^
 
 Many MatCal model responses are vectors rather than single scalar values. For
 example, a model may return displacement at many spatial locations, temperature
@@ -165,8 +165,8 @@ For users not familiar with this notation, the main interpretation is:
 This is useful when the response vector is large but most of its variation can
 be described by a small number of dominant patterns.
 
-Implementation Details
-^^^^^^^^^^^^^^^^^^^^^^
+PCA Implementation Details
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In MatCal's implementation, PCA is used automatically only when the number of
 quantities of interest, or response features, is greater than 15. If the
@@ -277,8 +277,8 @@ parameters, a parameter dictionary, or a batch array. For batch arrays, use
 Gaussian Process Surrogates
 ---------------------------
 
-Theory
-^^^^^^
+Gaussian Process Theory
+^^^^^^^^^^^^^^^^^^^^^^^
 
 A Gaussian process (GP) surrogate treats the unknown model response as a random
 function. Instead of assuming a fixed polynomial or neural-network form, a GP
@@ -396,8 +396,8 @@ The variance is small near well-sampled regions and larger in regions far from
 training data. This uncertainty estimate is one reason GP models are commonly
 used in adaptive sampling.
 
-Implementation Details
-^^^^^^^^^^^^^^^^^^^^^^
+Gaussian Process Implementation Details
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 MatCal's Gaussian-process fixed-sample surrogates use
 ``sklearn.gaussian_process.GaussianProcessRegressor``.
@@ -441,8 +441,8 @@ operations on the dense covariance matrix.
 Radial Basis Function Surrogates
 --------------------------------
 
-Theory
-^^^^^^
+Radial Basis Function Theory
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A radial basis function (RBF) surrogate approximates a response using functions
 that depend on distance from training points. The basic scalar RBF interpolant
@@ -490,8 +490,8 @@ distance-weighted influence functions centered at the known training points.
 Nearby points generally influence the prediction more strongly than distant
 points.
 
-Implementation Details
-^^^^^^^^^^^^^^^^^^^^^^
+Radial Basis Function Implementation Details
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 MatCal implements RBF fixed-sample surrogates with
 ``scipy.interpolate.RBFInterpolator`` through a scikit-learn-like wrapper.
@@ -531,8 +531,8 @@ meaningful for RBF surrogates.
 Random Forest Surrogates
 ------------------------
 
-Theory
-^^^^^^
+Random Forest Theory
+^^^^^^^^^^^^^^^^^^^^
 
 A random forest surrogate is an ensemble of decision trees. A single decision
 tree partitions the parameter space into regions and assigns a simple prediction
@@ -585,8 +585,8 @@ they are not smooth interpolants. Their predictions are often piecewise constant
 or only weakly smooth, so they may not be ideal when a smooth response surface
 is required.
 
-Implementation Details
-^^^^^^^^^^^^^^^^^^^^^^
+Random Forest Implementation Details
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 MatCal's random forest fixed-sample surrogates use
 ``sklearn.ensemble.RandomForestRegressor``.
@@ -711,8 +711,8 @@ controlled with:
 Voronoi Adaptive Surrogates
 ---------------------------
 
-Theory
-^^^^^^
+Voronoi Adaptive Theory
+^^^^^^^^^^^^^^^^^^^^^^^
 
 Voronoi adaptive sampling divides the parameter space into cells around the
 current training samples. MatCal's Voronoi adaptive surrogate capability is
@@ -805,8 +805,8 @@ This means that the new point is the point in the selected Voronoi cell that is
 farthest from the existing sample :math:`s_i`. This encourages the new sample to
 add information that is different from what is already known.
 
-Implementation Details
-^^^^^^^^^^^^^^^^^^^^^^
+Voronoi Adaptive Implementation Details
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Voronoi adaptive surrogates are implemented by
 :class:`matcal.core.adaptive_surrogates.VoronoiAdaptiveSurrogateStudy`.
@@ -938,8 +938,8 @@ effectively than selecting all points from the original tessellation.
 Sparse-Grid Adaptive Surrogates
 -------------------------------
 
-Theory
-^^^^^^
+Sparse-Grid Theory
+^^^^^^^^^^^^^^^^^^
 
 Sparse-grid adaptive surrogates approximate a response using a structured set of
 basis functions over the parameter space. They are based on the idea that many
@@ -1019,8 +1019,8 @@ Sparse grids are often effective for smooth functions. For discontinuous or
 highly localized responses, local piecewise bases can be more stable than global
 polynomial-like bases.
 
-Implementation Details
-^^^^^^^^^^^^^^^^^^^^^^
+Sparse-Grid Implementation Details
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Sparse-grid adaptive surrogates are implemented by
 :class:`matcal.core.adaptive_surrogates.SparseGridAdaptiveSurrogateStudy`.

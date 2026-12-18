@@ -206,7 +206,7 @@ Covariance fit
     covariance. When :math:`\sigma^2` is small compared with the parameter
     scatter, it is smaller than the sample covariance used by the initial
     estimate by about :math:`(n_r - 1)/n_r`, which is visible in
-    :ref:`Embedded Laplace Verification: Multivariate Normal Parameter Scatter`.
+    :ref:`uq_verification_examples/plot_b_embedded_laplace_normal_scatter_verification:Embedded Laplace Verification: Multivariate Normal Parameter Scatter`.
     The optimizer's convergence status is not checked, and a zero noise
     level is replaced by :math:`10^{-12}` to keep the predictive covariance
     invertible.

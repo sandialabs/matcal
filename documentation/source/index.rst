@@ -8,7 +8,7 @@ MatCal Users Guide
 ******************
 
 Welcome to the MatCal Users' Guide. If this is your
-first time using MatCal, start at :ref:`Introduction` to learn 
+first time using MatCal, start at :ref:`Introduction:Introduction` to learn 
 what MatCal is and what it can do for material model calibrations. 
 The remaining chapters provide details on the tools 
 available within MatCal including general overviews on what they can be used for, 

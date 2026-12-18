@@ -23,7 +23,7 @@
 In this example, we will use MatCal's :class:`~matcal.core.parameter_studies.ParameterStudy`
 to validate the estimated parameter uncertainty for the calibration. 
 We do this by generating samples from the fitted covariance from 
-:ref:`6061T6 aluminum calibration uncertainty quantification` and 
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_h_laplace_study:6061T6 aluminum calibration uncertainty quantification` and 
 running the calibrated models with these samples. Then the 
 model results are compared to the data to see how well the sampled parameter 
 sets allow the models to represent the data uncertainty. 
@@ -31,13 +31,13 @@ sets allow the models to represent the data uncertainty.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
-    #. :ref:`Top Hat Shear Model`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
+    #. :ref:`TopHatShearModel:Top Hat Shear Model`
     #. :class:`~matcal.core.parameter_studies.ParameterStudy`
     #. :func:`~matcal.core.parameter_studies.sample_multivariate_normal`
             
 To begin, we import the tools we need for this study and setup the 
-data and model as we did in :ref:`6061T6 aluminum calibration with anisotropic yield`.
+data and model as we did in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 23-129
 

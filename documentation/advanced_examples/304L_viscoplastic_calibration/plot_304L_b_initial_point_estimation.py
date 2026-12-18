@@ -6,12 +6,12 @@ model calibration to data
 from :cite:p:`laser_weld_paper`. 
 We will use MatFit on the ASTME8 tension data to provide the initial point for the 
 next example, 
-:ref:`304L stainless steel viscoplastic calibration`.
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_c_tension_calibration_cluster:304L stainless steel viscoplastic calibration`.
 
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Running MatFit`
+    #. :ref:`Running MatCal at Sandia:Running MatFit`
 
 First, import all needed tools. 
 We will be using tools from NumPy, 

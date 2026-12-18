@@ -1194,7 +1194,7 @@ class StudyResults:
         :type obj: str, :class:`~matcal.core.objective.Objective`
         
         :return: The summed state objectives
-        :rtype: np.ndarray
+        :rtype: numpy.ndarray
         :raises DisabledHistoryError: if ``objectives`` recording was disabled.
         """
         self._require_recorded("_record_objectives", "get_evaluation_set_objectives")

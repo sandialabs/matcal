@@ -174,7 +174,7 @@ class ObjectiveQOI(ObjectiveContainerBase):
             be on the order of 0-1. The same conditioning
             that is derived from and then applied to the experimental 
             data is applied to the corresponding 
-            simulation data by state. See :ref:`MatCal Objective Calculations`.
+            simulation data by state. See :ref:`MatCal Features and Objects:MatCal Objective Calculations`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """
@@ -191,7 +191,7 @@ class ObjectiveQOI(ObjectiveContainerBase):
             be on the order of 0-1. The same conditioning
             that is derived from and then applied to the experimental data 
             is applied to the corresponding 
-            simulation data by state. See :ref:`MatCal Objective Calculations`.
+            simulation data by state. See :ref:`MatCal Features and Objects:MatCal Objective Calculations`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """
@@ -207,7 +207,7 @@ class ObjectiveQOI(ObjectiveContainerBase):
             in an attempt to normalize all provided 
             experimental data to be on the order of 0-1 and 
             the weighting is what was specified by MatCal 
-            defaults and the user. See :ref:`MatCal Objective Calculations`.
+            defaults and the user. See :ref:`MatCal Features and Objects:MatCal Objective Calculations`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """
@@ -223,7 +223,7 @@ class ObjectiveQOI(ObjectiveContainerBase):
             in an attempt to normalize all provided experimental 
             data to be on the order of 0-1 and 
             the weighting is what was specified by MatCal defaults 
-            and the user. See :ref:`MatCal Objective Calculations`.
+            and the user. See :ref:`MatCal Features and Objects:MatCal Objective Calculations`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """
@@ -240,7 +240,7 @@ class ObjectiveQOI(ObjectiveContainerBase):
             data to be on the order of 0-1. The same conditioning
             that is derived from and then applied to the 
             experimental data is applied to the corresponding 
-            simulation data by state. See :ref:`MatCal Objective Calculations`.
+            simulation data by state. See :ref:`MatCal Features and Objects:MatCal Objective Calculations`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """
@@ -257,7 +257,7 @@ class ObjectiveQOI(ObjectiveContainerBase):
             data to be on the order of 0-1. The same conditioning
             that is derived from and then applied to 
             the experimental data is applied to the corresponding 
-            simulation data by state. See :ref:`MatCal Objective Calculations`.
+            simulation data by state. See :ref:`MatCal Features and Objects:MatCal Objective Calculations`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """
@@ -375,7 +375,7 @@ class ObjectiveResults(ObjectiveContainerBase):
             state that was evaluated for the objective. 
             Conditioning is done automatically by MatCal 
             to normalize all provided experimental data to 
-            be on the order of 0-1. See :ref:`Conditioning`.
+            be on the order of 0-1. See :ref:`MatCal Features and Objects:Conditioning`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """
@@ -401,7 +401,7 @@ class ObjectiveResults(ObjectiveContainerBase):
             in an attempt to normalize all provided experimental data 
             to be on the order of 0-1 and 
             the weighting is what was specified by MatCal defaults 
-            and the user. See :ref:`MatCal Objective Calculations`.
+            and the user. See :ref:`MatCal Features and Objects:MatCal Objective Calculations`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """
@@ -417,7 +417,7 @@ class ObjectiveResults(ObjectiveContainerBase):
             in an attempt to normalize all provided experimental data 
             to be on the order of 0-1 and 
             the weighting is what was specified by MatCal defaults 
-            and the user. See :ref:`MatCal Objective Calculations`.
+            and the user. See :ref:`MatCal Features and Objects:MatCal Objective Calculations`.
 
         :rtype: :class:`~matcal.core.data.DataCollection`
         """

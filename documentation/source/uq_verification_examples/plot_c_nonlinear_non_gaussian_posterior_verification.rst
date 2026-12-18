@@ -78,7 +78,7 @@ The example compares:
 
 Saturating problem setup
 ------------------------
-As in :ref:`Gaussian Posterior Verification: Linear Model`, we first confirm
+As in :ref:`uq_verification_examples/plot_a_linear_gaussian_posterior_verification:Gaussian Posterior Verification: Linear Model`, we first confirm
 that the weighted residuals sent to Dakota are :math:`(m - y)/\sigma`, as
 in the likelihood of the grid reference.
 

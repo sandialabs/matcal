@@ -24,7 +24,7 @@
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.core.objective_results.ObjectiveResults`
     #. :class:`~matcal.core.parameter_studies.ParameterStudy`
@@ -42,7 +42,7 @@ may play a role in the structural response of the specimen. Here we assess
 the change in the objective based on these two features. We run three version of the  
 :class:`~matcal.sierra.models.RoundUniaxialTensionModel` with 
 the calibrated parameters from 
-:ref:`304L stainless steel viscoplastic calibration` example.
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_c_tension_calibration_cluster:304L stainless steel viscoplastic calibration` example.
 The first model is the original model to use as a reference, the second model 
 uses idealized boundary conditions and the third model has thermomechanical 
 coupling active to assess whether significant heating was present causing thermal softening. 

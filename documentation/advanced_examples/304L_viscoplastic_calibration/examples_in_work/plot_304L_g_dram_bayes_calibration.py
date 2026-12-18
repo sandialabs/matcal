@@ -9,7 +9,7 @@ get a best fit to the available data.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.core.models.PythonModel`
     #. :class:`~matcal.dakota.local_calibration_studies.GradientCalibrationStudy`
@@ -48,7 +48,7 @@ rate_data_collection = scale_data_collection(rate_data_collection, "yield", 1000
 # We then manipulate the data to fit our needs and modeling choices. First, 
 # we scale the data from ksi to psi units. Then we remove the time field 
 # as this has consequences for the finite element model boundary conditions. 
-# See :ref:`Uniaxial tension solid mechanics boundary conditions`.
+# See :ref:`UniaxialTensionModels:Uniaxial tension solid mechanics boundary conditions`.
 tension_data = scale_data_collection(tension_data, "engineering_stress", 1000)
 tension_data.remove_field("time")
 

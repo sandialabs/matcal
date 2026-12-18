@@ -22,7 +22,7 @@ Virtual Fields Calibration Verification
 In this example, we use MatCal's VFM 
 tools to calibrate to the ``0_degree``
 synthetic data described 
-in :ref:`Full-field Study Verification`.
+in :ref:`Full-field Data Tools:Full-field Study Verification`.
 Due to the numerical methods 
 used in optimization process and the 
 errors introduced by the plane stress
@@ -212,7 +212,7 @@ model constants to it and pass the field data to it that
 includes the displacements the model will use as its boundary 
 conditions. The model constants
 passed to the model are the uncalibrated parameters
-described in :ref:`Full-field Verification Problem Material Model`.
+described in :ref:`Full-field Data Tools:Full-field Verification Problem Material Model`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 128-145
 
@@ -437,7 +437,7 @@ by moving the parameters away from the
 values used to generate the synthetic data.
 We believe that adding data to constrain this drift 
 will alleviate this issue. We do so in the next  
-example :ref:`Virtual Fields Calibration Verification - Three Data Sets` where 
+example :ref:`full_field_study_verification_examples/plot_vfm_u_three_angles_calibration_verification:Virtual Fields Calibration Verification - Three Data Sets` where 
 we see improved results.
 
 .. GENERATED FROM PYTHON SOURCE LINES 243-250

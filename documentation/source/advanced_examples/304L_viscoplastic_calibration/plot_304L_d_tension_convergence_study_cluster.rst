@@ -24,7 +24,7 @@
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.core.objective_results.ObjectiveResults`
     #. :class:`~matcal.core.parameter_studies.ParameterStudy`
@@ -40,7 +40,7 @@ MatCal has tools
 to help perform these mesh and time step discretization studies. 
 
 This example is a continuation of the 
-:ref:`304L stainless steel viscoplastic calibration` example. 
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_c_tension_calibration_cluster:304L stainless steel viscoplastic calibration` example. 
 Here we perform mesh and time step convergence on the tension model used for that study, 
 and decide if a recalibration is necessary based on 
 the discretization error present in the tension model used for the calibration. 

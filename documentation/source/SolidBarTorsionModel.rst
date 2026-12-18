@@ -6,7 +6,7 @@ is meant to be used in calibrations requiring the simulation of the
 Sandia developed solid bar torsion test where lower stress triaxialities are 
 required for parameter calibration (See :cite:p:`torsion_experiment`). 
 This model has all the MatCal standard 
-model features as described in :ref:`MatCal SIERRA Solid Mechanics Standard Models`. 
+model features as described in :ref:`MatCal Generated SIERRA Standard Models:MatCal SIERRA Solid Mechanics Standard Models`. 
 In this section, we will provide more information about how the geometry is generated, 
 specifics on simulation boundary conditions, 
 and what is output from this model.
@@ -22,7 +22,7 @@ The solid bar torsion geometry uses the same
 mesh generation script as is used by the 
 :class:`~matcal.sierra.models.RoundUniaxialTensionModel` 
 and requires the input for that model specified in 
-:ref:`Uniaxial Tension Models`. All inputs and behavior for 
+:ref:`UniaxialTensionModels:Uniaxial Tension Models`. All inputs and behavior for 
 meshing are the same except that the geometry produced is 
 half of the model.  The model is split at the specimen center 
 along the specimen axis with a plane that has its normal 
@@ -107,7 +107,7 @@ only the grip contact boundary condition is
 described here. The boundary condition for the 
 grip-to-specimen interface
 includes the nodes in the side grip node set. 
-As described in :ref:`Staggered and iterative coupling`, 
+As described in :ref:`MatCal Generated SIERRA Standard Models:Staggered and iterative coupling`, 
 the temperature at these nodes is fixed to the value of the :class:`~matcal.core.state.State` parameter 
 "temperature". The entire body 
 of the model is prescribed an initial temperature of  
@@ -150,7 +150,7 @@ the exodus output, you must call the
 method and then add them to output using the 
 :meth:`~matcal.sierra.models.SolidBarTorsionModel.add_nodal_output_variable`
 method. These variables are transformed to the *cylindrical_coordinate_system* 
-described in :ref:`Simulation Coordinate Systems Available to the Material Model`.
+described in :ref:`MatCal Generated SIERRA Standard Models:Simulation Coordinate Systems Available to the Material Model`.
 As a result, these nodal variables are defined in a local 
 Cartesian coordinate system defined at each node
 in the model's deformed configuration. As an 

@@ -25,7 +25,7 @@ the field.
 Once again, we will generate two instances
 of our full-field data with noise and strive to have their difference be as 
 small as possible. The same procedure is used here a was used
-in :ref:`Polynomial HWD Verification - Analytical Function`.
+in :ref:`full_field_verification_examples/plot_hwd_methods_verification_not_collocated:Polynomial HWD Verification - Analytical Function`.
 
 To begin we import the libraries and tools we will be using to perform this study.
 '''
@@ -297,7 +297,7 @@ plt.show()
 # are measured at the same points after interpolation, 
 # this is an expected result.  We have shown the 
 # GMLS interpolation works well as implemented
-# in :ref:`Full-field Interpolation Verification`
+# in :ref:`full_field_verification_examples/plot_a_interpolation_methods_verification:Full-field Interpolation Verification`
 # Since the data is well interpolated, 
 # this is highlighting that we are essentially performing the 
 # same transform twice. Therefore, the error in the weights 

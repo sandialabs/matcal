@@ -35,7 +35,7 @@ of precedence from a model perspective they are:
    constants and study parameters. They are useful for parameters that should remain
    constant across all states in a study.
   
-#. State parameters - As covered in :ref:`Data Object Creation and Storage`
+#. State parameters - As covered in :ref:`MatCal Features and Objects:Data Object Creation and Storage`
    state parameters are meant to represent experimental conditions that 
    may vary over a given test type, but are held constant 
    for a given experiment for that test type. These parameters may or may not be
@@ -46,8 +46,8 @@ of precedence from a model perspective they are:
 .. note:: Although study parameters will take precedent over model constants, some 
    model parameters cannot be affected in a study for MatCal 
    generated SIERRA models by design for model and solution robustness.
-   See :ref:`Overriding model parameters during a study` 
-   in :ref:`MatCal Generated SIERRA Standard Models`. 
+   See :ref:`MatCal Generated SIERRA Standard Models:Overriding model parameters during a study` 
+   in :ref:`MatCal Features and Objects:MatCal Generated SIERRA Standard Models`. 
 
 These three parameter types are meant to provide 
 flexibility to the user in the studies they perform and the 
@@ -58,13 +58,13 @@ showing the different types of parameters in use for
 different study types are:
 
 #. State and study parameters for calibration:
-   :ref:`304L stainless steel viscoplastic calibration`
+   :ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_c_tension_calibration_cluster:304L stainless steel viscoplastic calibration`
 #. State parameters, model constants and study parameters for 
    a mesh convergence study:
-   :ref:`304L stainless steel mesh and time step convergence`
+   :ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_d_tension_convergence_study_cluster:304L stainless steel mesh and time step convergence`
 #. State parameter, model constants and study parameters 
    for verification of our SIERRA/SM thermal modeling options:
-   :ref:`Comparing iterative, staggered and adiabatic coupling solutions`
+   :ref:`matcal_model_v_and_v/plot_coupling_verification:Comparing iterative, staggered and adiabatic coupling solutions`
 
 Model Constants and State Parameters
 ------------------------------------
@@ -95,7 +95,7 @@ the :meth:`~matcal.core.state.State.update` and
 :meth:`~matcal.core.state.State.update_state_variable` methods. 
 Finally, they can be assigned based on information inside files 
 from which data are imported as discussed in 
-:ref:`CSV file data importing details`. Sets of state 
+:ref:`MatCal Features and Objects:CSV file data importing details`. Sets of state 
 classes and their associated parameters can be stored in a :class:`~matcal.core.state.StateCollection`.
 A state collection can be used to select a subset of valid data states for 
 comparison in a study when calling 

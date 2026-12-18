@@ -169,7 +169,7 @@ field_data = convert_dictionary_to_field_data(data_dict,
 # MatCal has a simple tool
 # for creating rectangular volumes
 # that we will use, the 
-# :func:`~matcal.full_field.TwoDimensionalFieldGrid.auto_generate_two_dimensional_field_grid`
+# ``auto_generate_two_dimensional_field_grid()``
 # function. It requires the number of X and Y discretization points and the field data 
 # that the mesh is intended to encapsulate as inputs. 
 # It will return MatCal's two dimensional mesh class that can be

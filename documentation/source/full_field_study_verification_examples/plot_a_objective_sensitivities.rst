@@ -80,7 +80,7 @@ SierraSM, but then some visualization
 software would not automatically load
 the deformed configuration. Renaming fields
 and importing the data twice is simple
-with MatCal's :ref:`Data Importing and Manipulation`
+with MatCal's :ref:`MatCal Features and Objects:Data Importing and Manipulation`
 Tools. 
 
 .. GENERATED FROM PYTHON SOURCE LINES 55-62

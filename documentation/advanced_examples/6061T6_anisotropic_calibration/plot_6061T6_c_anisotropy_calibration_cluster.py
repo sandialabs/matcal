@@ -1,9 +1,9 @@
 """
 6061T6 aluminum calibration with anisotropic yield
 --------------------------------------------------
-With the material model choice justified (See :ref:`6061T6 aluminum data analysis`)
+With the material model choice justified (See :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_a_anisotropy_data_analysis:6061T6 aluminum data analysis`)
 and an initial point determined 
-(See :ref:`6061T6 aluminum anisotropy calibration initial point estimation`), 
+(See :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_b_anisotropy_initial_point_estimation:6061T6 aluminum anisotropy calibration initial point estimation`), 
 we can set up the calibration for this material. 
 The items needed for the calibration include the data, the 
 models for the tests, the objectives for the calibration, and the MatCal
@@ -12,7 +12,7 @@ calibration study object with the parameters that will be calibrated.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.dakota.local_calibration_studies.GradientCalibrationStudy`
     #. :class:`~matcal.core.residuals.UserFunctionWeighting`
@@ -40,8 +40,8 @@ figsize = (4,3)
 # Like in the preceding examples, we
 # use MatCal's :class:`~matcal.core.data_importer.BatchDataImporter`
 # to perform the import and categorize the data according to states.
-# See :ref:`Data Importing and Manipulation` and 
-# :ref:`6061T6 aluminum data analysis` for more information 
+# See :ref:`MatCal Features and Objects:Data Importing and Manipulation` and 
+# :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_a_anisotropy_data_analysis:6061T6 aluminum data analysis` for more information 
 # about how these data files were setup to be imported 
 # correctly by the data importer.
 tension_data_collection = BatchDataImporter("aluminum_6061_data/" 
@@ -358,7 +358,7 @@ top_hat_objective.set_field_weights(top_hat_residual_weights)
 # reasonable bounds and assign their 
 # current value to be the initial point
 # that we determined in :ref:`6061T6 aluminum anisotropy 
-# calibration initial point estimation`.
+# calibration initial point estimation <advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_b_anisotropy_initial_point_estimation:6061T6 aluminum anisotropy calibration initial point estimation>`.
 yield_stress = Parameter("yield_stress", 15, 50, 42)
 hardening = Parameter("hardening", 0, 60, 10.1)
 b = Parameter("b", 10, 40, 35.5)

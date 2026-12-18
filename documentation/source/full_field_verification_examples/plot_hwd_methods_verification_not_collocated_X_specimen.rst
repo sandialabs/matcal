@@ -41,7 +41,7 @@ function.
 .. note:: 
     We are operating on actual data so an analytical solution is unavailable.
     However, our previous verification example 
-    :ref:`Full-field Interpolation Verification`
+    :ref:`full_field_verification_examples/plot_a_interpolation_methods_verification:Full-field Interpolation Verification`
     indicated the error in mapped data should 
     be on the order of measured noise or less. Since the noise 
     in this data is low relative to the field of interest, 
@@ -799,7 +799,7 @@ support.
 
 Since domains of different sizes are common 
 for field data comparisons, MatCal uses our 
-:ref:`Full-field Interpolation and Extrapolation`
+:ref:`Full-field Data Tools:Full-field Interpolation and Extrapolation`
 methods to move data to a common domain before using 
 HWD methods to operate on the data. By default, we map 
 to the simulation domain because this usually

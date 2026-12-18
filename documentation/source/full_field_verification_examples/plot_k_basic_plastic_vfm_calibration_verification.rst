@@ -288,7 +288,7 @@ runtime.
 .. GENERATED FROM PYTHON SOURCE LINES 207-211
 
 With the gold results file generated, we load it as a 
-:class:`~matcal.full_field.data.FieldSeriesData` object 
+:class:`~matcal.full_field.data_importer.FieldSeriesData` object 
 and rename the displacement fields to the names expected 
 by the VFM model boundary condition interface.
 
@@ -631,7 +631,7 @@ by the VFM model boundary condition interface.
 .. GENERATED FROM PYTHON SOURCE LINES 217-222
 
 Next, we create the VFM model skeleton mesh.
-:func:`~matcal.full_field.TwoDimensionalFieldGrid.auto_generate_two_dimensional_field_grid`
+``auto_generate_two_dimensional_field_grid()``
 generates a rectangular grid that spans the spatial 
 extent of the field data. We use 5 nodes in X and 
 10 nodes in Y.
@@ -888,7 +888,7 @@ The calibrated parameters recover the goal values to
 within the expected tolerance, confirming that MatCal's 
 VFM tools correctly implement the virtual fields method 
 for plastic material calibration on a rectangular specimen.
-The :ref:`VFM Complex Shape Plastic Calibration Verification`
+The :ref:`full_field_verification_examples/plot_l_complex_shape_plastic_vfm_calibration_verification:VFM Plastic Calibration Verification - Complex Shape Specimen`
 example extends this verification to a non-rectangular 
 specimen geometry.
 

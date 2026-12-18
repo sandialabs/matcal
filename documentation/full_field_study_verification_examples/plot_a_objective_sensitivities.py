@@ -50,7 +50,7 @@ import numpy as np
 # software would not automatically load
 # the deformed configuration. Renaming fields
 # and importing the data twice is simple
-# with MatCal's :ref:`Data Importing and Manipulation`
+# with MatCal's :ref:`MatCal Features and Objects:Data Importing and Manipulation`
 # Tools. 
 synthetic_data = FieldSeriesData("../../../docs_support_files/synthetic_surf_results_0_degree.e")
 synthetic_data.rename_field("U", "displacement_x")

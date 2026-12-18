@@ -24,7 +24,7 @@ In this example, we will use MatCal's :class:`~matcal.core.parameter_studies.Lap
 to estimate the parameter uncertainty for the calibration. 
 
 This uncertainty quantification study differs from 
-the one in :ref:`304L stainless steel viscoplastic calibration uncertainty quantification`
+the one in :ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_f_tension_laplace_study_cluster:304L stainless steel viscoplastic calibration uncertainty quantification`
 because many of the parameters are directly correlated to other parameters in the 
 model. Specifically, the temperature and anisotropy parameters are 
 multipliers of the yield stress and Voce hardening parameters. As a result,
@@ -49,7 +49,7 @@ We do not treat the anisotropy ratios as uncertain for three reasons:
 As a consequence, every test direction has the same relative scatter in
 the push-forward predictions. Direction-specific variability would require
 a separate study per direction or data resampling, as described in
-:ref:`6061T6 aluminum uncertainty quantification validation`.
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_i_uq_validation_parameter_study:6061T6 aluminum uncertainty quantification validation`.
 
 We want the uncertainty 
 in these three parameters to account for all uncertainty in the room temperature experiments, 
@@ -57,13 +57,13 @@ so we include both room temperature models in the uncertainty study.
 
 .. note::
     The embedded Laplace method, its assumptions and its verification are
-    described in :ref:`Uncertainty Quantification`.
+    described in :ref:`Uncertainty Quantification:Uncertainty Quantification`.
 
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
-    #. :ref:`Top Hat Shear Model`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
+    #. :ref:`TopHatShearModel:Top Hat Shear Model`
     #. :class:`~matcal.core.parameter_studies.LaplaceStudy`
             
 To begin, we import the tools we need for this study.
@@ -155,7 +155,7 @@ to match what was included in the objective for the calibration.
 
 With the down-selected tension data created, 
 we create the :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
-as we did in :ref:`6061T6 aluminum calibration with anisotropic yield`, 
+as we did in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`, 
 and add the :class:`~matcal.core.data.DataCollection` that we created
 as the model boundary condition data.   
 
@@ -239,7 +239,7 @@ down select the data of interest for the residuals.
 
 With the data prepared, 
 we can build the model as we did 
-in the previous example :ref:`6061T6 aluminum calibration with anisotropic yield`.
+in the previous example :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 160-179
 
@@ -341,7 +341,7 @@ and the top hat specimen is calibrated to the load-displacement data.
 We now create our parameters for the
 study. The study parameters are the ``yield_stress``, ``hardening`` and 
 ``b`` parameters from 
-:ref:`6061T6 aluminum calibration with anisotropic yield` with 
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield` with 
 their current value set to their calibration values.
 
 .. GENERATED FROM PYTHON SOURCE LINES 211-218
@@ -384,7 +384,7 @@ we put all the parameters in a :class:`~matcal.core.parameters.ParameterCollecti
 .. GENERATED FROM PYTHON SOURCE LINES 225-230
 
 The anisotropy parameters and temperature dependence parameters from 
-:ref:`6061T6 aluminum temperature dependent calibration`
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_f_temperature_dependent_calibration_cluster:6061T6 aluminum temperature dependent calibration`
 will be added as model constants because they are 
 being treated as deterministic and are still required for the models.        
 They are added for the two models for this study.
@@ -495,7 +495,7 @@ After the study completes, there are two results of concern:
    with respect to the parameters.
 #. The fitted parameter covariance, the covariance that maximizes the
    likelihood of the repeat residuals for the linearized model, starting
-   from the estimated covariance. See :ref:`Embedded Laplace approximation`.
+   from the estimated covariance. See :ref:`Uncertainty Quantification:Embedded Laplace approximation`.
 
 We print both of these values below and save the results to be used in the next 
 step of this example.
@@ -673,7 +673,7 @@ The yield stress varies least, about one percent, while the hardening
 parameters vary by about 5 % and 10 % and are negatively correlated: a larger
 saturation stress with a slower saturation rate produces a similar
 hardening curve. Whether this variability represents the test data is
-checked in :ref:`6061T6 aluminum uncertainty quantification validation`.
+checked in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_i_uq_validation_parameter_study:6061T6 aluminum uncertainty quantification validation`.
 
 
 .. rst-class:: sphx-glr-timing

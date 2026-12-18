@@ -276,7 +276,7 @@ Here we call :func:`~matcal.full_field.field_mappers.meshless_remapping`
 with ``backend="scipy"`` to ensure the built-in numpy/scipy GMLS
 implementation is used, even when pycompadre is installed.  We also
 demonstrate using the low-level
-:func:`~matcal.full_field.field_mappers._build_gmls_weight_matrix`
+``_build_gmls_weight_matrix()``
 helper at the end of this example to show the sparse weight matrix
 directly.
 
@@ -514,7 +514,7 @@ Direct sparse weight matrix demonstration
 -------------------------------------------
 For users interested in the low-level mechanics, we demonstrate
 building the sparse weight matrix directly using
-:func:`~matcal.full_field.field_mappers._build_gmls_weight_matrix`.
+``_build_gmls_weight_matrix()``.
 This shows the sparse structure of the interpolation operator.
 
 .. GENERATED FROM PYTHON SOURCE LINES 343-367

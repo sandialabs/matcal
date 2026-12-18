@@ -9,7 +9,7 @@ functions.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.dakota.local_calibration_studies.GradientCalibrationStudy`
     #. :class:`~matcal.core.residuals.UserFunctionWeighting`
@@ -41,7 +41,7 @@ figsize = (6,4)
 # after it is imported so that the stress units are in psi 
 # and remove the ``time`` field as it is not required
 # for the boundary condition determination for this calibration. 
-# See :ref:`Uniaxial tension solid mechanics boundary conditions`.
+# See :ref:`UniaxialTensionModels:Uniaxial tension solid mechanics boundary conditions`.
 high_temp_data_collection = BatchDataImporter("aluminum_6061_data/"
                                               "uniaxial_tension/processed_data/*6061*.csv",).batch
 high_temp_data_collection = scale_data_collection(high_temp_data_collection, 
@@ -57,7 +57,7 @@ all_states = high_temp_data_collection.states
 #%%
 # Next, we plot the data to verify the data imported as expected.
 # See
-# :class:`~matcal.core.data.DataCollection` and :ref:`Data Importing and Manipulation` 
+# :class:`~matcal.core.data.DataCollection` and :ref:`MatCal Features and Objects:Data Importing and Manipulation` 
 # for more information on importing, manipulating and storing data in MatCal.
 #
 # Because MatCal is a Python library, you can still use all the existing Python tools and features
@@ -141,7 +141,7 @@ poissons_ratio=0.33
 # With the constants defined above, we can 
 # create the material model input deck 
 # string. This is a modified version of the file 
-# from :ref:`6061T6 aluminum calibration with anisotropic yield`
+# from :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`
 # with the addition of temperature 
 # dependent functions for the yield and Voce hardening 
 # parameters.
@@ -241,7 +241,7 @@ sierra_material = Material(material_name, material_filename, material_model)
 # that will be calibrated for the material 
 # model setup above. We use the 
 # estimates for the parameters from 
-# :ref:`6061T6 aluminum temperature calibration initial point estimation`
+# :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_e_temperature_dependent_initial_point_estimation:6061T6 aluminum temperature calibration initial point estimation`
 # as the initial points for the calibration. We define 
 # them as variable below.
 temp_param_ips = matcal_load("temperature_parameters_initial.serialized")
@@ -343,7 +343,7 @@ else:
 # We finish the model by adding model constants 
 # to the model. For this calibration, the model 
 # constants are the calibrated material parameters 
-# from :ref:`6061T6 aluminum calibration with anisotropic yield`
+# from :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`
 RT_calibrated_params = matcal_load("anisotropy_parameters.serialized")
 model.add_constants(**RT_calibrated_params)
 
@@ -512,7 +512,7 @@ b_temp_dependence_ip = [1, b_scale_factor_672_ip, b_scale_factor_852_ip,
 
 #%%
 # Now, we plot the functions as we did 
-# in :ref:`6061T6 aluminum temperature calibration initial point estimation`.
+# in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_e_temperature_dependent_initial_point_estimation:6061T6 aluminum temperature calibration initial point estimation`.
 temperatures = [533, 672, 852, 1032]
 plt.figure()
 plt.plot(temperatures, y_temp_dependence, label='yield stress', color="tab:blue")
@@ -556,7 +556,7 @@ plt.show()
 # and does not monotonically increase or 
 # decrease as the temperature changes. In the 
 # next example
-# :ref:`6061T6 aluminum temperature dependence verification`,
+# :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_g_temperature_dependent_verification_cluster:6061T6 aluminum temperature dependence verification`,
 # we will investigate whether this causes any 
 # issues for temperatures between the temperatures to which 
 # the model was calibrated. 

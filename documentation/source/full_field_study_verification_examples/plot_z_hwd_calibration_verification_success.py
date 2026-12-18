@@ -2,7 +2,7 @@
 Polynomial HWD with Point Colocation Calibration Verification - 2nd Attempt
 ===========================================================================
 This example is a repeat of the 
-:ref:`Polynomial HWD with Point Colocation Calibration Verification`
+:ref:`full_field_study_verification_examples/plot_x_hwd_calibration_verification:Polynomial HWD with Point Colocation Calibration Verification`
 with a simplification of the full-field interpolating objective.
 
 There are two differences in this calibration that allows

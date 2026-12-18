@@ -20,14 +20,14 @@ execute one evaluation of the model.
     in use when these models are run. The user is expected to control how the models are run in parallel
     through their use provided functions or files. 
 
-For :ref:`MatCal Generated SIERRA Standard Models`, 
+For :ref:`MatCal Features and Objects:MatCal Generated SIERRA Standard Models`, 
 MatCal passes the number of cores to SIERRA which runs the model on that many processes. This
 number should be strictly enforced.
 
 Study `set_core_limit` method
 -----------------------------
-The ``set_core_limit`` method for :ref:`MatCal Studies` sets a hard limit to how many 
-cores can be used by models run by the study. Since many :ref:`MatCal Studies` 
+The ``set_core_limit`` method for :ref:`MatCal Features and Objects:MatCal Studies` sets a hard limit to how many 
+cores can be used by models run by the study. Since many :ref:`MatCal Features and Objects:MatCal Studies` 
 can evaluate objectives for different parameter sets concurrently and a single parameter
 evaluation may require the execution of several models, this is used to ensure
 that the available processes or cores on a machine is not oversubscribed. 

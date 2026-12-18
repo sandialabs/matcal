@@ -20,7 +20,7 @@
 Full-field Interpolation Calibration Verification
 =================================================
 This example is a repeat of the 
-:ref:`Load Displacement Calibration Verification -  First Attempt`
+:ref:`full_field_study_verification_examples/plot_b_standard_calibration_verification:Load Displacement Calibration Verification - First Attempt`
 with the addition of a full-field interpolating objective.
 
 There are only two differences between this calibration and the 

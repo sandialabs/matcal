@@ -40,7 +40,7 @@ Dakota evaluates the likelihood of Eq. :eq:`eq_bayes_log_likelihood` with
 the residuals that MatCal sends, assuming unit variance. For a Bayesian
 study, MatCal sends each objective's residuals after its field weights are
 applied, but before the normalization of the objective's metric function
-(see :ref:`MatCal Objective Calculations`). By default it also does not
+(see :ref:`MatCal Features and Objects:MatCal Objective Calculations`). By default it also does not
 condition the data. A residual weighted by its noise level is therefore
 :math:`(m_i - y_i)/\sigma_i`, so weight every objective by the noise in its
 data:
@@ -116,9 +116,9 @@ For example, use ``results.mean.Y`` and
 ``results.outcome["covariance:Y:A"]``. The saved chain can be loaded with
 :func:`~matcal.core.serializer_wrapper.matcal_load` for further processing,
 such as push-forward sampling, trace plots or pair plots. See
-:ref:`Bayesian Calibration Template: Saturating Hardening Model`.
+:ref:`uq_validation_examples/plot_b_bayesian_calibration_validation_template:Bayesian Calibration Template: Saturating Hardening Model`.
 
 Default library
 ^^^^^^^^^^^^^^^
 QUESO is the current default DRAM library, based on the verification testing
-in :ref:`UQ Verification Results`.
+in :ref:`Uncertainty Quantification:UQ Verification Results`.

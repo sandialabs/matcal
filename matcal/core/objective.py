@@ -745,7 +745,7 @@ class SimulationResultsSynchronizer(DirectCurveBasedInterpolatedObjective):
         :type independent_field: str
 
         :param independent_field_values: the values of the independent field.
-        :type independent_field_values: ArrayLike
+        :type independent_field_values: numpy.typing.ArrayLike
 
         :param dependent_fields: the dependent fields for the objective.
         :type dependent_fields: list(str)

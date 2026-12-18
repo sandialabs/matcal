@@ -23,14 +23,14 @@
 
 In this example, we use MatFit and engineering judgement to estimate the 
 initial point for our calibration in 
-:ref:`6061T6 aluminum calibration with anisotropic yield`.
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`.
 See that example for more detail on material model 
 choice and experimental data review for the material.
 
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Running MatFit`
+    #. :ref:`Running MatCal at Sandia:Running MatFit`
     #. :class:`~matcal.core.data_importer.FileData`    
 
 First import all needed tools. 
@@ -74,7 +74,7 @@ ultimate stress and the failure strain.
 We estimated these values by manipulating the 
 the raw engineering stress-strain data,
 and saving the quantities in CSV files.
-See the :ref:`6061T6 aluminum data analysis`
+See the :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_a_anisotropy_data_analysis:6061T6 aluminum data analysis`
 example to see how we extracted these data 
 from the engineering stress strain curves. 
 
@@ -382,7 +382,7 @@ is the reference stress for the Hill
 ratios, we can set :math:`R_{11}=1.0` 
 and can estimate :math:`R_{22}` and :math:`R_{33}` from 
 the yield stress values in the RD and ST directions, respectively. 
-See :ref:`6061T6 aluminum data analysis` for more information 
+See :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_a_anisotropy_data_analysis:6061T6 aluminum data analysis` for more information 
 on the chosen material coordinate system.
 
 .. GENERATED FROM PYTHON SOURCE LINES 156-164
@@ -649,7 +649,7 @@ for our calibration using the finite element
 models that MatCal provides for a uniaxial 
 tension test and shear top hat test. We will 
 perform this calibration in the next example. 
-See :ref:`6061T6 aluminum calibration with anisotropic yield`
+See :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`
 
 
 .. rst-class:: sphx-glr-timing

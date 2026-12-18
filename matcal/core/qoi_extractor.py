@@ -112,7 +112,7 @@ class ReferenceKeyedExtractorWrapper(_MulticomponentExtractorWrapperBase):
 
     Unlike :class:`DataSpecificExtractorWrapper` which looks up the
     sub-extractor using the *working_data* argument, this wrapper keys
-    on the *reference_data* argument passed to :meth:`calculate`.  This
+    on the *reference_data* argument passed to ``calculate``.  This
     is useful when the simulation extractor needs a different GMLS mapper
     for each experiment data item (e.g. deferred interpolation mode).
     """

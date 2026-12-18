@@ -9,7 +9,7 @@ This can be a valid model for experiments with simple shear loading conditions
 where the deformation 
 is dominated by shear and localization effects are not being characterized.
 The :class:`~matcal.sierra.models.SimpleShearMaterialPointModel` model has most of the MatCal standard 
-model features as described in :ref:`MatCal SIERRA Solid Mechanics Standard Models`. Due to 
+model features as described in :ref:`MatCal Generated SIERRA Standard Models:MatCal SIERRA Solid Mechanics Standard Models`. Due to 
 the local nature of the model, only adiabatic thermomechanical loading is supported, 
 and implicit dynamics is not supported. 
 In this section, we will provide more information about how the geometry is generated, 
@@ -17,8 +17,8 @@ specifics on simulation boundary conditions, and what is output from the model.
 
 .. note::
    This model follows the same patterns and examples as the
-   :ref:`Uniaxial Stress Material Point Model`. Additional examples can be found at
-   :ref:`SIERRA/SM Material Point Model Practical Examples`
+   :ref:`UniaxialStressMaterialPointModel:Uniaxial Stress Material Point Model`. Additional examples can be found at
+   :ref:`introduction_examples/index:SIERRA/SM Material Point Model Practical Examples`
 
 Simple shear kinematics
 ========================
@@ -182,7 +182,7 @@ In summary, they include:
     preventing motion perpendicular to the shear direction.
 #.  An applied displacement function in the X direction that varies with time to the nodes on the 
     top surface of the element. The function is determined based on the information in 
-    :ref:`Simple shear displacement function determination`.
+    :ref:`SimpleShearMaterialPointModel:Simple shear displacement function determination`.
 
 The resulting deformation imposes a simple shear state where the top surface displaces in the 
 X direction while the bottom surface remains fixed, creating a shear deformation in the XZ plane.

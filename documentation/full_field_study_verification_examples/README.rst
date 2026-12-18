@@ -344,7 +344,7 @@ parameter values used for the synthetic data generation.
 Ideally, the objective will be lowest at the values
 specified in :numref:`chosen_mat_params` and smoothly 
 increase away from them. As can be seen in 
-:ref:`Objective Sensitivity Study`, the objectives
+:ref:`full_field_study_verification_examples/plot_a_objective_sensitivities:Objective Sensitivity Study`, the objectives
 are all sensitive to the input parameters and 
 return the lowest objective at, or in the case of 
 VFM near, the parameters used for data generation.

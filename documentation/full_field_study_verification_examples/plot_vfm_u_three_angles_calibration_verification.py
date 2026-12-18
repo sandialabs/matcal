@@ -2,9 +2,9 @@
 Virtual Fields Calibration Verification - Three Data Sets
 =========================================================
 In this example, we repeat the study performed 
-in :ref:`Virtual Fields Calibration Verification` one more time
+in :ref:`full_field_study_verification_examples/plot_vfm_one_angle_calibration_verification:Virtual Fields Calibration Verification` one more time
 but now include two additional data sets. We include the ``90_degree``
-data set as described in :ref:`Full-field Verification Problem Results`, 
+data set as described in :ref:`Full-field Data Tools:Full-field Verification Problem Results`, 
 and include a ``45_degree`` data set. The ``45_degree``
 data set was generated with 
 the material direction rotated 45 degrees away from 
@@ -13,7 +13,7 @@ data set will constrain the objective such that the best parameters
 possible using the VFM method are found.
 
 Since the problem setup and data manipulation is 
-nearly identical to :ref:`Virtual Fields Calibration Verification`, 
+nearly identical to :ref:`full_field_study_verification_examples/plot_vfm_one_angle_calibration_verification:Virtual Fields Calibration Verification`, 
 we only add additional commentary and discussion on the 
 study results at the end.
 '''

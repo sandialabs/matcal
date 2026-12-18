@@ -136,7 +136,7 @@ These states
 are predetermined and assigned with a data preprocessing tool (not shown here).
 The assignment is made by writing the state 
 information as the first line in each data 
-file according to :ref:`CSV file data importing details`.
+file according to :ref:`MatCal Features and Objects:CSV file data importing details`.
 This allows us to easily import the data using 
 the :class:`~matcal.core.data_importer.BatchDataImporter`
 with the correct states already assigned. 

@@ -6,7 +6,7 @@ using MatCal's VFM
 tools will reproduce the 
 parameters used in the test model 
 to generate the synthetic data described 
-in :ref:`Full-field Study Verification`.
+in :ref:`Full-field Data Tools:Full-field Study Verification`.
 Due to the numerical methods 
 used in optimization process and the 
 errors introduced by the plane stress

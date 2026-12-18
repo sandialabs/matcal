@@ -67,20 +67,16 @@ class InterpolatedFullFieldObjective(Objective):
     ) -> None:
         """Initialise the interpolated full-field objective.
 
-        Parameters
-        ----------
-        fem_mesh_file : str or None
-            Path to the mesh JSON file used for simulation, or ``None``
-            to defer initialisation until the first simulation result is
-            available.
-        *dependent_fields : str
-            Names of the dependent field(s) of interest (e.g. ``"T"``).
-        time_variable : str
-            Name of the time field parameterising frames of data.
-        fem_surface : str or None
-            Surface name to extract from the mesh when the simulation
-            returns more than just the required surface.  Only used in
-            mesh-file mode.
+        :param fem_mesh_file: Path to the mesh JSON file used for simulation,
+            or ``None`` to defer initialisation until the first simulation
+            result is available.
+        :param dependent_fields: Names of the dependent field(s) of interest
+            (e.g. ``"T"``).
+        :param time_variable: Name of the time field parameterising frames of
+            data.
+        :param fem_surface: Surface name to extract from the mesh when the
+            simulation returns more than just the required surface.  Only used
+            in mesh-file mode.
         """
         super().__init__(*dependent_fields)
         self._mesh_file = fem_mesh_file
@@ -113,14 +109,10 @@ class InterpolatedFullFieldObjective(Objective):
         It is recommended that if much extrapolation is expected, the
         polynomial order be kept low (<=2).
 
-        Parameters
-        ----------
-        polynomial_order : int
-            Polynomial order used by GMLS.
-        search_radius_multiplier : float
-            Multiplier past the minimum required neighbours.  Must be
-            greater than 1.  Larger values smooth the interpolation;
-            smaller values allow sharper changes.
+        :param polynomial_order: Polynomial order used by GMLS.
+        :param search_radius_multiplier: Multiplier past the minimum required
+            neighbours.  Must be greater than 1.  Larger values smooth the
+            interpolation; smaller values allow sharper changes.
         """
         self._polynomial_order = polynomial_order
         self._search_radius_multiplier = search_radius_multiplier
@@ -132,14 +124,13 @@ class InterpolatedFullFieldObjective(Objective):
         interpolate experiment data onto the simulation mesh.
 
         In deferred mode (no mesh file) this creates a
-        :class:`~matcal.full_field.qoi_extractor.MeshlessSimToExpInterpolatorExtractor`
+        ``MeshlessSimToExpInterpolatorExtractor``
         as the simulation extractor and a simple flatten extractor for
         the experiment side.
 
-        Parameters
-        ----------
-        exp_data_collection : DataCollection
-            Experimental data that this objective will evaluate.
+        :param exp_data_collection: Experimental data that this objective will
+            evaluate.
+        :type exp_data_collection: :class:`~matcal.core.data.DataCollection`
         """
         if self._deferred:
             self._init_deferred_extractors(exp_data_collection)
@@ -398,7 +389,7 @@ class MechanicalVFMObjective(Objective):
     """
     The MechanicalVFMObjective class handles the calculation of
     the residual vector and merit functions when
-    calibrating a material model using the :ref:`Virtual Fields Method`
+    calibrating a material model using the :ref:`Full-field Data Tools:Virtual Fields Method`
     and full-field displacement data from
     an experiment. It must be combined with one of MatCal's
     VFM models which require a :class:`~matcal.full_field.data.FieldData` class

@@ -28,7 +28,7 @@ get a best fit to the available data.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.core.models.PythonModel`
     #. :class:`~matcal.dakota.local_calibration_studies.GradientCalibrationStudy`
@@ -88,7 +88,7 @@ state variables to the data using
 We then manipulate the data to fit our needs and modeling choices. First, 
 we scale the data from ksi to psi units. Then we remove the time field 
 as this has consequences for the finite element model boundary conditions. 
-See :ref:`Uniaxial tension solid mechanics boundary conditions`.
+See :ref:`UniaxialTensionModels:Uniaxial tension solid mechanics boundary conditions`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 48-51
 
@@ -120,7 +120,7 @@ See :ref:`Uniaxial tension solid mechanics boundary conditions`.
     provided boundary condition data to remove any noise, 
     but not necessary for this mesh convergence study. 
     As shown in :ref:`304L calibrated round tension model - effect 
-    of different model options`,
+    of different model options <advanced_examples/304L_viscoplastic_calibration/plot_304L_e_tension_model_option_effects_cluster:304L calibrated round tension model - effect of different model options>`,
     modeling the as-measured boundary condition has little effect on the 
     calibration objective for this problem, 
     so we will use the ideal boundary condition for all further models.
@@ -272,7 +272,7 @@ which will be passed into the models, parameter bounds and
 the parameter current value. 
 For this calibration the parameter bounds were based on previous experience with the model
 and inspection of the data. The initial values come from 
-:ref:`304L bar data analysis` and :ref:`304L bar calibration initial point estimation`.
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_a_data_analysis:304L bar data analysis` and :ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_b_initial_point_estimation:304L bar calibration initial point estimation`.
 First, we read in the results from those examples and then 
 create the parameters with the appropriate initial points.
 
@@ -361,8 +361,8 @@ The primary inputs to create the model are:
 the geometry for the specimen, a material model input file, 
 and data for boundary condition generation. 
 For more details on the model and its features see 
-:ref:`MatCal Generated SIERRA Standard Models`
-and :ref:`Uniaxial Tension Models`. 
+:ref:`MatCal Features and Objects:MatCal Generated SIERRA Standard Models`
+and :ref:`UniaxialTensionModels:Uniaxial Tension Models`. 
 
 First, we create the :class:`~matcal.sierra.material.Material` object. 
 We write the material file that will be used to create the 
@@ -512,7 +512,7 @@ data collection no longer has the test displacement-time history, the model will
 deform the specimen to the maximum displacement in the data over 
 the correct time to achieve the desired engineering strain rate. 
 We study the effects of boundary condition choice in more detail in 
-:ref:`304L calibrated round tension model - effect of different model options`.
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_e_tension_model_option_effects_cluster:304L calibrated round tension model - effect of different model options`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 337-352
 

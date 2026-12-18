@@ -472,7 +472,7 @@ data to see how the results are affected.
 .. GENERATED FROM PYTHON SOURCE LINES 232-236
 
 The results from this calibration reproduce the results from the 
-:ref:`Successful Calibration` and match the data well. Generally, 
+:ref:`introduction_examples/sierra_material_point_examples/plot_sierra_material_point_calibration:Successful Calibration` and match the data well. Generally, 
 calibrations will require some data clean up and manipulation to 
 work well and provide the desired results. 
 

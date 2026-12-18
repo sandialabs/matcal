@@ -24,7 +24,7 @@
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.core.models.PythonModel`
     #. :class:`~matcal.core.parameter_studies.LaplaceStudy`
     
@@ -33,7 +33,7 @@ to estimate how much the parameters vary from specimen to specimen.
 
 .. note::
     The embedded Laplace method, its assumptions and its verification are
-    described in :ref:`Uncertainty Quantification`. It treats each repeat
+    described in :ref:`Uncertainty Quantification:Uncertainty Quantification`. It treats each repeat
     test as a specimen with its own parameters, so the estimated covariance
     describes the variability of the material, not the uncertainty of the
     best fit parameters.
@@ -72,7 +72,7 @@ models from the original calibration.
 We then manipulate the data to fit our needs and modeling choices. First, 
 we scale the data from ksi to psi units. Then we remove the time field 
 as this has consequences for the finite element model boundary conditions. 
-See :ref:`Uniaxial tension solid mechanics boundary conditions`.
+See :ref:`UniaxialTensionModels:Uniaxial tension solid mechanics boundary conditions`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 45-54
 
@@ -406,7 +406,7 @@ maximizes a likelihood that corresponds to the population covariance, which
 is smaller by about :math:`(n_r - 1)/n_r = 7/8` when the noise is small
 compared with the parameter scatter. That factor is only approximate when
 the noise is not small, so the individual variances change by different
-amounts. See the covariance fit in :ref:`Uncertainty Quantification`.
+amounts. See the covariance fit in :ref:`Uncertainty Quantification:Uncertainty Quantification`.
 
 The correlation matrix shows that :math:`A` and :math:`b` are almost
 perfectly anticorrelated. The tension data determine the hardening curve,
@@ -415,7 +415,7 @@ can reproduce nearly as well as the reverse, so only a combination of the
 two is well determined. Their individual relative standard deviations are
 therefore larger than those of :math:`Y_0` and :math:`C`, but samples from the joint distribution still produce consistent
 hardening curves, as the push-forward in
-:ref:`304L stainless steel viscoplastic uncertainty quantification validation`
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_g_uq_validation:304L stainless steel viscoplastic uncertainty quantification validation`
 shows. Similarly, :math:`Y_0` and :math:`C` are strongly anticorrelated:
 the tension tests are all at one strain rate, where a higher rate
 sensitivity :math:`C` can be offset by a lower reference yield stress

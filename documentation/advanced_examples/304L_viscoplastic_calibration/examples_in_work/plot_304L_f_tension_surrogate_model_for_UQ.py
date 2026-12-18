@@ -9,7 +9,7 @@ get a best fit to the available data.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.core.models.PythonModel`
     #. :class:`~matcal.dakota.local_calibration_studies.GradientCalibrationStudy`
@@ -45,7 +45,7 @@ tension_data = tension_data.batch
 # We then manipulate the data to fit our needs and modeling choices. First, 
 # we scale the data from ksi to psi units. Then we remove the time field 
 # as this has consequences for the finite element model boundary conditions. 
-# See :ref:`Uniaxial tension solid mechanics boundary conditions`.
+# See :ref:`UniaxialTensionModels:Uniaxial tension solid mechanics boundary conditions`.
 tension_data = scale_data_collection(tension_data, "engineering_stress", 1000)
 tension_data.remove_field("time")
 
@@ -95,8 +95,8 @@ def JC_rate_dependence_model(Y_0, C, X, ref_strain_rate, **unused):
 # the geometry for the specimen, a material model input file, 
 # and data for boundary condition generation. 
 # For more details on the model and its features see 
-# :ref:`MatCal Generated SIERRA Standard Models`
-# and :ref:`Uniaxial Tension Models`. 
+# :ref:`MatCal Features and Objects:MatCal Generated SIERRA Standard Models`
+# and :ref:`UniaxialTensionModels:Uniaxial Tension Models`. 
 #
 # First, we create the :class:`~matcal.sierra.material.Material` object. 
 # We write the material file that will be used to create the 
@@ -118,7 +118,7 @@ sierra_material = Material(material_name, material_filename,
 # deform the specimen to the maximum displacement in the data over 
 # the correct time to achieve the desired engineering strain rate. 
 # We study the effects of boundary condition choice in more detail in 
-# :ref:`304L calibrated round tension model - effect of different model options`.
+# :ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_e_tension_model_option_effects_cluster:304L calibrated round tension model - effect of different model options`.
 geo_params = {"extensometer_length": 0.75,
                "gauge_length": 1.25, 
                "gauge_radius": 0.125, 

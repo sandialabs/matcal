@@ -60,8 +60,8 @@ MatCal provides the following tools:
 Laplace Approximation
 =====================
 
-Overview
---------
+Laplace Approximation Overview
+------------------------------
 The Laplace approximation replaces the parameter posterior with a Gaussian
 centered at the calibrated parameters. In its classic form the covariance is
 the inverse of the objective Hessian. MatCal's
@@ -74,19 +74,19 @@ model sensitivities, and it can be refined by an inexpensive optimization
 that needs no further model evaluations. The method is exact for models that
 are linear in their parameters and is an approximation otherwise.
 
-Theory
-------
+Laplace Approximation Theory
+----------------------------
 .. include:: Laplace_Approximation_Theory.inc
 
-Implementation
---------------
+Laplace Approximation Implementation
+------------------------------------
 .. include:: Laplace_Approximation_Implementation.inc
 
 Bayesian Calibration
 ====================
 
-Overview
---------
+Bayesian Calibration Overview
+-----------------------------
 Bayesian calibration samples the posterior distribution of the parameters
 with Markov chain Monte Carlo. MatCal uses Dakota's delayed rejection
 adaptive Metropolis (DRAM) samplers from the QUESO and MUQ libraries. The
@@ -98,12 +98,12 @@ inexpensive models and surrogates. A Laplace
 study at the calibrated parameters provides a good starting proposal
 covariance.
 
-Theory
-------
+Bayesian Calibration Theory
+---------------------------
 .. include:: Bayesian_Calibration_Theory.inc
 
-Implementation
---------------
+Bayesian Calibration Implementation
+-----------------------------------
 .. include:: Bayesian_Calibration_Implementation.inc
 
 Uncertainty Quantification Verification
@@ -135,7 +135,7 @@ table of the number of samples, model evaluations and effective sample
 sizes of their chains.
 
 **Gaussian posterior.** For the linear model of
-:ref:`Gaussian Posterior Verification: Linear Model`, the classic Laplace
+:ref:`uq_verification_examples/plot_a_linear_gaussian_posterior_verification:Gaussian Posterior Verification: Linear Model`, the classic Laplace
 covariance rescaled to the known noise level equals the analytic posterior
 covariance. Both match the grid reference to within the sampling error of
 the comparison. The covariance returned by the classic Laplace study is
@@ -145,7 +145,7 @@ only 20 noisy points. The DRAM chains match the reference to within the
 Monte Carlo error expected from their effective sample sizes.
 
 **Embedded parameter scatter.** For the repeat data of
-:ref:`Embedded Laplace Verification: Multivariate Normal Parameter Scatter`,
+:ref:`uq_verification_examples/plot_b_embedded_laplace_normal_scatter_verification:Embedded Laplace Verification: Multivariate Normal Parameter Scatter`,
 the noise estimate recovers :math:`\sigma = 0.01` to within 1 %. The linear
 algebra covariance estimate matches the sample covariance of the 32
 parameter draws to within 0.3 %, with the noise both known and estimated.
@@ -154,7 +154,7 @@ The fitted covariance is 3 % smaller, which matches the
 estimators described in the implementation details.
 
 **Non-Gaussian posterior.** For the saturating model of
-:ref:`Non-Gaussian Posterior Verification: Saturating Model`, the Laplace
+:ref:`uq_verification_examples/plot_c_nonlinear_non_gaussian_posterior_verification:Non-Gaussian Posterior Verification: Saturating Model`, the Laplace
 approximation errs by 13 % in the posterior mean and 70 % in the
 covariance. The posterior standard deviation of :math:`a` is 0.94, about
 twice the Laplace estimate, because of the long tail toward large
@@ -199,7 +199,7 @@ Issues to be aware of:
 #. The Laplace approximations are Gaussians. Samples from them are not
    limited to the parameter bounds or to physically admissible values, and
    they cannot represent skewed or curved posteriors, as seen in
-   :ref:`Non-Gaussian Posterior Verification: Saturating Model`.
+   :ref:`uq_verification_examples/plot_c_nonlinear_non_gaussian_posterior_verification:Non-Gaussian Posterior Verification: Saturating Model`.
 #. Both Laplace studies assume the center is the objective minimum.
    Calibrate to convergence first, and check that the finite-difference
    stencil fits inside the parameter bounds.

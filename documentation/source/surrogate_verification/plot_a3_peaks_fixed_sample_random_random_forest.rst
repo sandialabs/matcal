@@ -19,7 +19,7 @@
 
 
 Paper Peaks Verification: Fixed-sample Random-Sampling Random Forest Surrogate
-===========================================================================
+==============================================================================
 
 This example verifies a fixed-sample random forest surrogate on the 2D Peaks
 benchmark function used by :cite:`voronoi_adaptive_surrogates`. This example is 
@@ -322,7 +322,7 @@ Generate nested random training samples.
 .. GENERATED FROM PYTHON SOURCE LINES 188-190
 
 Train and score fixed-sample random forest surrogates.
-----------------------------------------------------
+------------------------------------------------------
 
 .. GENERATED FROM PYTHON SOURCE LINES 190-230
 

@@ -5,7 +5,7 @@ MatCal's :class:`~matcal.sierra.models.RoundNotchedTensionModel`
 is meant to be used in calibrations requiring the simulation of a 
 round notched tension test where higher stress triaxialities are 
 required for parameter calibration. This model has all the MatCal standard 
-model features as described in :ref:`MatCal SIERRA Solid Mechanics Standard Models`. 
+model features as described in :ref:`MatCal Generated SIERRA Standard Models:MatCal SIERRA Solid Mechanics Standard Models`. 
 In this section, we will provide more information about how the geometry is generated, 
 specifics on simulation boundary conditions, 
 and what is output from the model.
@@ -189,7 +189,7 @@ described here. As discussed in the previous section,
 the boundary condition for the grip-to-specimen interface
 includes the nodes between the ends of the model geometry
 and *grip_contact_length* away from the ends of the specimen. 
-As described in :ref:`Staggered and iterative coupling`, 
+As described in :ref:`MatCal Generated SIERRA Standard Models:Staggered and iterative coupling`, 
 the temperature at the nodes is fixed to the value of the :class:`~matcal.core.state.State` parameter 
 "temperature". The entire body 
 of the model is prescribed an initial temperate of  

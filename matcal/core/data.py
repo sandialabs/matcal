@@ -66,10 +66,10 @@ class Data(np.ndarray):
 
     def __new__(cls, data, state=None, name=None):
         """
-        :param data: data to be added to the MatCal data object. Must be either:
+        :param data: data to be added to the MatCal data object. Must be either
             (1) a NumPy structured/record array, or
             (2) a dict/OrderedDict of field_name -> array-like, which will be converted
-                using :func:`~matcal.core.data.convert_dictionary_to_data`.
+            using :func:`~matcal.core.data.convert_dictionary_to_data`.
         :type data: numpy.ndarray | numpy.record | dict | OrderedDict
 
         :param state: the state associated with the data. If none is passed it
@@ -156,7 +156,7 @@ class Data(np.ndarray):
         :type field_name: str
 
         :param data: the data to be added.
-        :type data: ArrayLike
+        :type data: numpy.typing.ArrayLike
 
         :return: the data with newly added field
         :rtype: `~matcal.core.data.Data`
@@ -559,10 +559,10 @@ class DataCollection(ContainerCollectionBase):
         :type dependent_field: str
 
         :param plot_function: a valid matplotlib plot function such as plot, semilogx, etc
-        :type plot_function: matplotlib plot function
+        :type plot_function: collections.abc.Callable
 
         :param figure: a valid matplotlib Figure for the data collection to be plotted on.
-        :type figure: matplotlib Figure
+        :type figure: matplotlib.figure.Figure
 
         :param show: option to show or not show plot
         :type show: bool
@@ -847,6 +847,7 @@ class DataCollection(ContainerCollectionBase):
 
 
 class DataCollectionStatistics:
+    """Calculate statistics of a data collection by state and field."""
 
     def __init__(
         self,
@@ -883,12 +884,12 @@ class DataCollectionStatistics:
             that takes the independent values and dependent values with optional
             keyword arguments on initialize. The callable object created will return
             interpolation values for passed independent variable values
-        :type interpolation_tool: func or class
+        :type interpolation_tool: collections.abc.Callable or type
 
-        :interp_keyword_arguments: optional keyword arguments that are valid
+        :param interp_keyword_arguments: optional keyword arguments that are valid
             for the given interpolation tool. If an interpolation tool
             is not passed, these must be valid keyword arguments for NumPy.interp.
-        :interp_keyword_arguments: dict(str,(float,str))
+        :type interp_keyword_arguments: dict(str, float or str)
         """
         self._analysis_to_perform = OrderedDict()
         self._analysis_to_perform["mean"] = _mean
@@ -917,12 +918,12 @@ class DataCollectionStatistics:
             that takes the independent values and dependent values with optional
             keyword arguments on initialize. The callable object created will return
             interpolation values for passed independent variable values
-        :type interpolation_tool: func or class
+        :type interpolation_tool: collections.abc.Callable or type
 
-        :interp_keyword_arguments: optional keyword arguments that are valid
+        :param interp_keyword_arguments: optional keyword arguments that are valid
             for the given interpolation tool. If an interpolation tool
             is not passed, these must be valid keyword arguments for NumPy.interp.
-        :interp_keyword_arguments: dict(str,(float,str))
+        :type interp_keyword_arguments: dict(str, float or str)
         """
         self._interpolation_tool = interpolation_tool
         self._interpolation_kwargs = interp_keyword_arguments
@@ -979,7 +980,7 @@ class DataCollectionStatistics:
 
         :param data_collection: the data collection that includes the data
             for the statistics calculations.
-        :type data_collection::class:`~matcal.core.data.DataCollection`
+        :type data_collection: :class:`~matcal.core.data.DataCollection`
 
         :param state: the state of interest for the current calculation
         :type state: :class:`~matcal.core.state.State`
@@ -987,7 +988,7 @@ class DataCollectionStatistics:
         :return: A nested dictionary of the statistics results. The first key is the
             name of the fields for which the statistics were evaluated. The second key is the
             statistic that was calculated. These include "mean", "std dev", and "percentile_#".
-        :rtype: dict(str, Array-Like[float])
+        :rtype: dict(str, numpy.typing.ArrayLike[float])
         """
         self._verify_generate_stats_inputs(data_collection, indep_field, state)
         interped_data = self._interpolate_state_data_to_common_independent_variable(
@@ -1463,7 +1464,7 @@ class DataConditionerBase(ABC):
 
         :param field_data: all data for a specific field from a single state of
             a data collection used to calculate an objective in an evaluation set.
-        :type field_data: ArrayLike
+        :type field_data: numpy.typing.ArrayLike
         """
 
     @abstractmethod
@@ -1476,7 +1477,7 @@ class DataConditionerBase(ABC):
 
         :param field_data: all data for a specific field from a single state of
             a data collection used to calculate an objective in an evaluation set.
-        :type field_data: ArrayLike
+        :type field_data: numpy.typing.ArrayLike
         """
 
 

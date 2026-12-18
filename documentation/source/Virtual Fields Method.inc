@@ -119,7 +119,7 @@ we implemented VFM tools that could be easily distributed,
 easily modified and used 
 for research and applied engineering problems.
 Specifically, we address the issues discussed at the end of 
-:ref:`Virtual Fields Method`, addressing data importing (see :ref:`Full-field Data Specific Features`), 
+:ref:`Full-field Data Tools:Virtual Fields Method`, addressing data importing (see :ref:`MatCal Features and Objects:Full-field Data Specific Features`), 
 full-field data mapping, the finite element kinematics, 
 material modeling and interfacing with an optimization algorithm.
 We do this through the development of our own tools and relying 
@@ -141,8 +141,8 @@ point cloud and mesh, the VFM model will map
 the in-plane displacements and, if necessary, full-field 
 temperatures onto the VFM model mesh.
 
-See :ref:`Full-field Interpolation and Extrapolation`
-and :ref:`Full-field Interpolation Verification`
+See :ref:`Full-field Data Tools:Full-field Interpolation and Extrapolation`
+and :ref:`full_field_verification_examples/plot_a_interpolation_methods_verification:Full-field Interpolation Verification`
 for more details on the GMLS interpolation methods.
 
 Element Kinematics and Material Modeling
@@ -217,7 +217,7 @@ As a result, this model effectively has two elements through the
 thickness of the thin specimen being simulated.
 
 For more information about these models and their specific features, 
-see :ref:`Virtual Fields Method Uniaxial Tension Models`.
+see :ref:`VFMUniaxialTensionModels:Virtual Fields Method Uniaxial Tension Models`.
 
 .. Warning::
     Several reminders of constraints and potential issues for the VFM models

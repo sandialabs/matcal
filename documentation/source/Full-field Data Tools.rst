@@ -66,7 +66,7 @@ All of these tools can be used for the following tasks:
 
 Full-field Method Comparison and User Guide
 ===========================================
-The examples shown in :ref:`Full-field Study Verification`
+The examples shown in :ref:`Full-field Data Tools:Full-field Study Verification`
 are useful for showing the pros and cons of each of the methods.
 The results can be distilled down to the following observations
 and guidelines.
@@ -82,7 +82,7 @@ When and how to use VFM:
    data for at least the in plane displacements.
 #. Start with gradient methods for calibration 
    when using VFM. As seen in 
-   :ref:`Objective Sensitivity Study`, the VFM objective has a sharp and 
+   :ref:`full_field_study_verification_examples/plot_a_objective_sensitivities:Objective Sensitivity Study`, the VFM objective has a sharp and 
    deep valley toward the optimum for its objective. 
 #. If obtaining new experimental data, 
    work closely with your experimentalist to ensure 
@@ -96,11 +96,11 @@ Issues to be aware of:
    the VFM Models and objective can introduce errors in 
    calibrated parameters. In practice, 
    it is generally on the order of 1%, but can be as high as 
-   5% as shown in the :ref:`Virtual Fields Calibration Verification - Three Data Sets`
+   5% as shown in the :ref:`full_field_study_verification_examples/plot_vfm_u_three_angles_calibration_verification:Virtual Fields Calibration Verification - Three Data Sets`
 #. Do not expect to be able to characterize more parameters with 
    fewer tests. The VFM tools in MatCal tend to over fit the 
    model to the available data. 
-   As seen in :ref:`Virtual Fields Calibration Verification`, 
+   As seen in :ref:`full_field_study_verification_examples/plot_vfm_one_angle_calibration_verification:Virtual Fields Calibration Verification`, 
    the optimization will still calibrate all parameters but can 
    do so with large errors. We believe this is 
    due the plane stress assumption causing model form error.
@@ -123,15 +123,15 @@ When and how to use:
 
 #. Use default settings unless 
    you have performed your own verification 
-   as done in :ref:`Polynomial HWD Verification - X Specimen Data`
-   and :ref:`Full-field Interpolation Verification`
+   as done in :ref:`full_field_verification_examples/plot_hwd_methods_verification_not_collocated_X_specimen:Polynomial HWD Verification - X Specimen Data`
+   and :ref:`full_field_verification_examples/plot_a_interpolation_methods_verification:Full-field Interpolation Verification`
 #. Consider what is added to the full-field objective 
    carefully as memory can be an issue. It is recommended
    to carefully select time steps of interest as was done 
-   for these methods in :ref:`Full-field Study Verification`.
+   for these methods in :ref:`Full-field Data Tools:Full-field Study Verification`.
 #. Carefully setup your model to ensure robustness 
    and timely execution. See 
-   :ref:`Full-field Verification Problem Modeling Information`
+   :ref:`Full-field Data Tools:Full-field Verification Problem Modeling Information`
 #. Do not use full-field interpolation if you are 
    calibrating to many time steps or using a non-gradient methods. Running out 
    of memory is likely.
@@ -172,8 +172,8 @@ Issues to be aware of:
    to support the polynomial fit to that subdivision. 
    If the calibration performs poorly, consider 
    conducting a study such as 
-   :ref:`Polynomial HWD Verification with Colocated Points`
-   or :ref:`Polynomial HWD Verification - Analytical Function`
+   :ref:`full_field_verification_examples/plot_j_hwd_methods_verification:Polynomial HWD Verification with Colocated Points`
+   or :ref:`full_field_verification_examples/plot_hwd_methods_verification_not_collocated:Polynomial HWD Verification - Analytical Function`
    to verify the transform is valid for your 
    discretization. 
 

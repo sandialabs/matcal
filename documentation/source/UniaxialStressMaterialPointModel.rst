@@ -7,7 +7,7 @@ model subject to uniaxial loading as the simulation of the experiment.
 This can be a valid model for experiments with uniaxial tensile loading without localization
 or uniaxial compression experiments without barrelling or buckling. The 
 :class:`~matcal.sierra.models.UniaxialStressMaterialPointModel` model has most of the MatCal standard 
-model features as described in :ref:`MatCal SIERRA Solid Mechanics Standard Models`. Due to 
+model features as described in :ref:`MatCal Generated SIERRA Standard Models:MatCal SIERRA Solid Mechanics Standard Models`. Due to 
 the local nature of the model, only adiabatic thermomechanical loading is supported, 
 and implicit dynamics is not supported. 
 In this section, we will provide more information about how the geometry is generated, 
@@ -15,7 +15,7 @@ specifics on simulation boundary conditions, and what is output from the model.
 
 .. note::
    A suite of examples that include this model can be found at
-   :ref:`SIERRA/SM Material Point Model Practical Examples`
+   :ref:`introduction_examples/index:SIERRA/SM Material Point Model Practical Examples`
 
 .. warning::
    :class:`~matcal.sierra.models.UniaxialLoadingMaterialPointModel` is the
@@ -26,7 +26,7 @@ specifics on simulation boundary conditions, and what is output from the model.
    ``uniaxial_stress_material_point``. Replace
    ``UniaxialLoadingMaterialPointModel`` with
    ``UniaxialStressMaterialPointModel`` to migrate. For laterally
-   confined loading, see :ref:`Uniaxial Strain Material Point Model`.
+   confined loading, see :ref:`UniaxialStrainMaterialPointModel:Uniaxial Strain Material Point Model`.
 
 Material point geometry and mesh generation
 ===========================================
@@ -54,7 +54,7 @@ In summary, they include:
 #.  A displacement boundary condition fixed normal to the loading direction on 
     the nodes on the bottom surface of the element.
 #.  An applied displacement function that varies with time to the nodes on the top of the element. 
-    The function is determined based on the information in :ref:`Displacement function determination`.
+    The function is determined based on the information in :ref:`UniaxialStressMaterialPointModel:Displacement function determination`.
 #.  A single node on the bottom surface of the element is fixed in all directions to 
     prohibit rigid body modes.
 

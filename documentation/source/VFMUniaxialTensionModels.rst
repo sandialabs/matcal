@@ -21,7 +21,7 @@ the following are true:
 #. Global load-displacement data are measured.
 
 These models have most of the MatCal standard 
-model features as described in :ref:`MatCal SIERRA Solid Mechanics Standard Models`. 
+model features as described in :ref:`MatCal Generated SIERRA Standard Models:MatCal SIERRA Solid Mechanics Standard Models`. 
 The following features are disabled for the 
 :class:`~matcal.sierra.models.VFMUniaxialTensionHexModel`:
 
@@ -42,7 +42,7 @@ specifics on simulation boundary conditions,
 and what is output from these models.
 
 For more specifics about the VFM method theory and 
-MatCal implementation details see :ref:`Virtual Fields Method`.
+MatCal implementation details see :ref:`Full-field Data Tools:Virtual Fields Method`.
 
 VFM model geometry and mesh generation
 ======================================
@@ -124,7 +124,7 @@ displacements fully prescribed. These
 in-plane displacement boundary conditions are
 mapped onto the meshes using MatCal's
 interface to the PyCompadre's GMLS
-algorithm. See :ref:`Full-field Interpolation and Extrapolation`
+algorithm. See :ref:`Full-field Data Tools:Full-field Interpolation and Extrapolation`
 for more details. Both meshes are only one 
 element thick and both in-plane 
 faces for each element have their 
