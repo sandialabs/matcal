@@ -62,7 +62,7 @@ created data collection "my_data_collection"::
     my_data = my_data_collection["state_1"][3]
 
 For more data manipulation examples, see
-:ref:`Data manipulation`.
+:ref:`MatCal Features and Objects:Data manipulation`.
    
 Importing a single data set from a file
 ---------------------------------------
@@ -233,13 +233,13 @@ It may be desirable and beneficial, to assign these
 the state value of 500K the target temperature for 
 the test. This can be done by setting the 
 "state_precision"=1 option for the batch importer
-using the :class:`~matcal.core.data_importer.BatchDataImporter.set_options`
+using the :meth:`~matcal.core.data_importer.BatchDataImporter.set_state_precision`
 method.  Currently, "state_precision" is the only option
 that can be specified. An example input for loading 
 data with a batch import is below::
 
    my_batch_importer = BatchDataImporter("test_data*.txt", file_type="csv")
-   my_batch_importer.set_options(state_precision=1)
+   my_batch_importer.set_state_precision(1)
    my_test_data_collection = my_batch_importer.batch
 
 Data manipulation
@@ -313,7 +313,7 @@ The last :class:`~matcal.core.data.Data` method
 that can be particularly useful when importing data from
 different sources is the :meth:`~matcal.core.data.Data.remove_field` method.
 It can be used to give a field a new name. When 
-using :ref:`MatCal Generated SIERRA Standard Models`, this 
+using :ref:`MatCal Features and Objects:MatCal Generated SIERRA Standard Models`, this 
 may be required to ensure the correct fields exist in the 
 data for boundary condition generation and objective function
 calculation. An example of using this method is::
@@ -352,18 +352,18 @@ Examples of these data manipulation
 features being used for both 
 data preprocessing and 
 objective function residual weighting can be found here 
-:ref:`Successful Calibration`
+:ref:`introduction_examples/sierra_material_point_examples/plot_sierra_material_point_calibration:Successful Calibration`
 and here
-:ref:`304L stainless steel viscoplastic calibration`
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_c_tension_calibration_cluster:304L stainless steel viscoplastic calibration`
 
 Full-field Data Specific Features
 ---------------------------------
 
 .. note::
    Full-field data is currently intended to be only be used on nearly planar two-dimensional
-   surfaces. MatCal's :ref:`Virtual Fields Method` is strictly limited to two-dimensional data.
-   Technically, MatCal's :ref:`Full-field Interpolation and Extrapolation` and 
-   :ref:`Hierarchical Wavelet Decomposition` methods can be used with non-planar surfaces as 
+   surfaces. MatCal's :ref:`Full-field Data Tools:Virtual Fields Method` is strictly limited to two-dimensional data.
+   Technically, MatCal's :ref:`Full-field Data Tools:Full-field Interpolation and Extrapolation` and 
+   :ref:`Full-field Data Tools:Hierarchical Wavelet Decomposition` methods can be used with non-planar surfaces as 
    long as the points are uniquely identified by a given two-dimensional 
    set of spatial cooridnates, e.g. "X" and "Y" pairs.
 
@@ -381,7 +381,7 @@ Since it is derived from the :class:`~matcal.core.data.Data` class,
 it can be used in most MatCal functions and classes that 
 operate on :class:`~matcal.core.data.Data` objects.  
 :class:`~matcal.full_field.data.FieldData` objects can also be manipulated 
-as described in :ref:`Data manipulation` for any of their data 
+as described in :ref:`MatCal Features and Objects:Data manipulation` for any of their data 
 fields. For field data an important added attribute is the 
 :attr:`~matcal.full_field.data.FieldData.spatial_coords`. These hold the 
 reference configuration coordinates for the data held in 
@@ -473,7 +473,7 @@ similar to::
 The files that contain field data listed in the "file" field of the 
 global data file should look like a typical CSV data file
 that is read in using the :func:`~matcal.core.data_importer.FileData`
-function as documented in :ref:`CSV file data importing details`. Their 
+function as documented in :ref:`MatCal Features and Objects:CSV file data importing details`. Their 
 path that is specified in the "file" field can be absolute or 
 relative with respect to the path specified in the "series_directory"
 keyword argument to :func:`~matcal.full_field.data_importer.FieldSeriesData`.

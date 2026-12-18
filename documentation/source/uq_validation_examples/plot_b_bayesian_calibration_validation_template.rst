@@ -26,7 +26,7 @@ validates its posterior predictions. Copy it as the starting point of a new
 study, then replace the synthetic data with your data import and the Python
 model with your model. Bayesian calibration needs many thousands of model
 evaluations, so use it with inexpensive models or surrogates (see
-:ref:`Surrogates`).
+:ref:`Surrogates:Surrogates`).
 
 The workflow is:
 

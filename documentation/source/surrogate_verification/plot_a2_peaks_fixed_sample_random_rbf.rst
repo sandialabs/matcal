@@ -19,7 +19,7 @@
 
 
 Paper Peaks Verification: Fixed-sample Random-Sampling RBF Surrogate
-==================================================================
+====================================================================
 
 This example verifies a fixed-sample radial basis function (RBF) surrogate on the
 2D Peaks benchmark function used by :cite:`voronoi_adaptive_surrogates`. This example is 
@@ -331,7 +331,7 @@ sequence used by the 150-sample surrogate.
 .. GENERATED FROM PYTHON SOURCE LINES 197-202
 
 Train and score the fixed-sample RBF surrogates.
-----------------------------------------------
+------------------------------------------------
 
 ``surrogates_by_count`` and ``training_samples_by_count`` are also populated
 so the 50, 100, and 150 sample diagnostic error-field plots can be made later.

@@ -5,7 +5,7 @@ MatCal's :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
 and :class:`~matcal.sierra.models.RectangularUniaxialTensionModel`
 are meant to be used in calibrations requiring the simulation of a 
 uniaxial tension test. These models have all the MatCal standard 
-model features as described in :ref:`MatCal SIERRA Solid Mechanics Standard Models`. 
+model features as described in :ref:`MatCal Generated SIERRA Standard Models:MatCal SIERRA Solid Mechanics Standard Models`. 
 In this section, we will provide more information about how the geometries are generated, 
 specifics on simulation boundary conditions, 
 and what is output from these models.
@@ -13,9 +13,9 @@ and what is output from these models.
 .. note::
    Some examples and V&V studies that include these models are:
 
-   #. :ref:`304L annealed bar viscoplastic calibrations`
-   #. :ref:`6061T6 aluminum plate calibrations`
-   #. :ref:`MatCal Generated Models V&V Activities`
+   #. :ref:`advanced_examples/index:304L annealed bar viscoplastic calibrations`
+   #. :ref:`advanced_examples/index:6061T6 aluminum plate calibrations`
+   #. :ref:`MatCal Generated SIERRA Standard Models:MatCal Generated Models V&V Activities`
    
 Uniaxial tension geometry and mesh generation
 =============================================
@@ -206,7 +206,7 @@ described here. As discussed in the previous section,
 the boundary condition for the grip-to-specimen interface
 includes the nodes between the ends of the tension 
 specimen model and *grip_contact_length* away from the ends of the specimen. 
-As described in :ref:`Staggered and iterative coupling`, 
+As described in :ref:`MatCal Generated SIERRA Standard Models:Staggered and iterative coupling`, 
 the temperature at the nodes is fixed to the value of the :class:`~matcal.core.state.State` parameter 
 "temperature". The entire body 
 of the model is prescribed an initial temperate of  

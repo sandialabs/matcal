@@ -163,7 +163,7 @@ search_radius_mults.append(5.0)
 # with ``backend="scipy"`` to ensure the built-in numpy/scipy GMLS
 # implementation is used, even when pycompadre is installed.  We also
 # demonstrate using the low-level
-# :func:`~matcal.full_field.field_mappers._build_gmls_weight_matrix`
+# ``_build_gmls_weight_matrix()``
 # helper at the end of this example to show the sparse weight matrix
 # directly.
 #
@@ -338,7 +338,7 @@ plt.show()
 # -------------------------------------------
 # For users interested in the low-level mechanics, we demonstrate
 # building the sparse weight matrix directly using
-# :func:`~matcal.full_field.field_mappers._build_gmls_weight_matrix`.
+# ``_build_gmls_weight_matrix()``.
 # This shows the sparse structure of the interpolation operator.
 
 from scipy import sparse

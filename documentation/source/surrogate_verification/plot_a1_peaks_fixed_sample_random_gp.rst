@@ -19,7 +19,7 @@
 
 
 Paper Peaks Verification: Fixed-sample Random-Sampling Gaussian Process Surrogate
-===============================================================================
+=================================================================================
 
 This example verifies a fixed-sample Gaussian process surrogate on the 2D Peaks
 benchmark function used by :cite:`voronoi_adaptive_surrogates`. This example is 
@@ -333,7 +333,7 @@ Generate nested random training samples.
 .. GENERATED FROM PYTHON SOURCE LINES 192-194
 
 Train and score fixed-sample Gaussian process surrogates.
--------------------------------------------------------
+---------------------------------------------------------
 
 .. GENERATED FROM PYTHON SOURCE LINES 194-231
 

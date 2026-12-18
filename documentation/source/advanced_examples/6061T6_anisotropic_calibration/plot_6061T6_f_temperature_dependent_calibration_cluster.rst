@@ -28,7 +28,7 @@ functions.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.dakota.local_calibration_studies.GradientCalibrationStudy`
     #. :class:`~matcal.core.residuals.UserFunctionWeighting`
@@ -72,7 +72,7 @@ steps from this example suite. We modify the data
 after it is imported so that the stress units are in psi 
 and remove the ``time`` field as it is not required
 for the boundary condition determination for this calibration. 
-See :ref:`Uniaxial tension solid mechanics boundary conditions`.
+See :ref:`UniaxialTensionModels:Uniaxial tension solid mechanics boundary conditions`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 45-51
 
@@ -114,7 +114,7 @@ the calibrations.
 
 Next, we plot the data to verify the data imported as expected.
 See
-:class:`~matcal.core.data.DataCollection` and :ref:`Data Importing and Manipulation` 
+:class:`~matcal.core.data.DataCollection` and :ref:`MatCal Features and Objects:Data Importing and Manipulation` 
 for more information on importing, manipulating and storing data in MatCal.
 
 Because MatCal is a Python library, you can still use all the existing Python tools and features
@@ -262,7 +262,7 @@ used in the string.
 With the constants defined above, we can 
 create the material model input deck 
 string. This is a modified version of the file 
-from :ref:`6061T6 aluminum calibration with anisotropic yield`
+from :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`
 with the addition of temperature 
 dependent functions for the yield and Voce hardening 
 parameters.
@@ -401,7 +401,7 @@ Now we create the 9 MatCal parameters
 that will be calibrated for the material 
 model setup above. We use the 
 estimates for the parameters from 
-:ref:`6061T6 aluminum temperature calibration initial point estimation`
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_e_temperature_dependent_initial_point_estimation:6061T6 aluminum temperature calibration initial point estimation`
 as the initial points for the calibration. We define 
 them as variable below.
 
@@ -607,7 +607,7 @@ platform options accordingly.
 We finish the model by adding model constants 
 to the model. For this calibration, the model 
 constants are the calibrated material parameters 
-from :ref:`6061T6 aluminum calibration with anisotropic yield`
+from :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`
 
 .. GENERATED FROM PYTHON SOURCE LINES 347-350
 
@@ -953,7 +953,7 @@ similarly for a comparison to the calibrated values.
 .. GENERATED FROM PYTHON SOURCE LINES 514-516
 
 Now, we plot the functions as we did 
-in :ref:`6061T6 aluminum temperature calibration initial point estimation`.
+in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_e_temperature_dependent_initial_point_estimation:6061T6 aluminum temperature calibration initial point estimation`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 516-547
 
@@ -1027,7 +1027,7 @@ exponent decreases before increasing sharply
 and does not monotonically increase or 
 decrease as the temperature changes. In the 
 next example
-:ref:`6061T6 aluminum temperature dependence verification`,
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_g_temperature_dependent_verification_cluster:6061T6 aluminum temperature dependence verification`,
 we will investigate whether this causes any 
 issues for temperatures between the temperatures to which 
 the model was calibrated. 

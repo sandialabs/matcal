@@ -25,7 +25,7 @@ This example demonstrates how to generate a surrogate
 using a MatCal study that performs adaptive sampling
 for training the surrogate.
 This study is a follow-on example to 
-:ref:`Surrogate Generation Example`
+:ref:`surrogate_examples/plot_generate_surrogate_a_standard:Surrogate Generation Example`
 and uses the same boundary value problem from that example.
 The primary difference is that a Matcal adaptive surrogate 
 study is used for surrogate training. 
@@ -33,7 +33,7 @@ In this example we use a :class:`~matcal.core.adaptive_surrogates.SparseGridAdap
 to create the surrogate. 
 
 We re-create the model and parameters from 
-:ref:`Surrogate Generation Example`
+:ref:`surrogate_examples/plot_generate_surrogate_a_standard:Surrogate Generation Example`
 that are needed to perform the study.
 
 .. GENERATED FROM PYTHON SOURCE LINES 20-33
@@ -529,7 +529,7 @@ for each prediction.
 
 The sparse grid surrogate shows much reduced error for the chosen 
 samples points when compared to the non-adaptive surrogate from 
-:ref:`Surrogate Generation Example`. For these two samples, 
+:ref:`surrogate_examples/plot_generate_surrogate_a_standard:Surrogate Generation Example`. For these two samples, 
 The error is less than 1 K for all time. 
 The number of training samples required to reach the requested error goal depends
 on the common test set, surrogate settings, and model response. The error and

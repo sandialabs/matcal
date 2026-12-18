@@ -3,7 +3,7 @@ posterior distribution of Bayes' rule instead of approximating it. The
 samples can represent skewed, curved and bounded posteriors that a Gaussian
 cannot. The price is a large number of model evaluations, typically many
 thousands, which usually limits MCMC to inexpensive models or to surrogates
-(see :ref:`Surrogates`).
+(see :ref:`Surrogates:Surrogates`).
 
 Likelihood and prior
 ^^^^^^^^^^^^^^^^^^^^

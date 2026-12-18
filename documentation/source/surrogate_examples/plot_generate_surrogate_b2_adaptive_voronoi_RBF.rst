@@ -19,13 +19,13 @@
 
 
 Voronoi Adaptive Surrogate Example with RBF Backend
-==================================================
+===================================================
 
 This example demonstrates how to generate a Voronoi adaptive surrogate using
 MatCal with an RBF backend surrogate regressor.
 
 This study is a follow-on example to
-:ref:`Surrogate Generation Example` and uses the same layered foam/metal thermal
+:ref:`surrogate_examples/plot_generate_surrogate_a_standard:Surrogate Generation Example` and uses the same layered foam/metal thermal
 boundary-value problem. The primary difference from the Gaussian Process
 Voronoi adaptive example is that this example uses a deterministic RBF
 interpolator as the backend surrogate regressor.

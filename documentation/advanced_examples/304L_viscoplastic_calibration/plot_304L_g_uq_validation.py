@@ -4,7 +4,7 @@
 In this example, we will use MatCal's :class:`~matcal.core.parameter_studies.ParameterStudy`
 to validate the estimated parameter uncertainty for the calibration. 
 We do this by generating samples from the fitted covariance from 
-:ref:`304L stainless steel viscoplastic calibration uncertainty quantification` and 
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_f_tension_laplace_study_cluster:304L stainless steel viscoplastic calibration uncertainty quantification` and 
 running the calibrated models with these samples. Then the 
 model results are compared to the data to see how well the sampled parameter 
 sets allow the models to represent the data uncertainty. 
@@ -12,13 +12,13 @@ sets allow the models to represent the data uncertainty.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.core.models.PythonModel`
     #. :func:`~matcal.core.parameter_studies.sample_multivariate_normal`
 
 To begin, we reuse the data import, model preparation 
 and objective specification for the tension model and rate 
-models from :ref:`304L stainless steel viscoplastic calibration uncertainty quantification`.    
+models from :ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_f_tension_laplace_study_cluster:304L stainless steel viscoplastic calibration uncertainty quantification`.    
 """
 import numpy as np
 import matplotlib.pyplot as plt

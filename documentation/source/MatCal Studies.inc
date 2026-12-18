@@ -10,7 +10,7 @@ other algorithms. Our :class:`~matcal.dakota.sensitivity_studies.LhsSensitivityS
 to their LHS sensitivity analysis algorithm and our 
 :func:`~matcal.dakota.uncertainty_quantification_studies.DramBayesianCalibrationStudy`
 is our interface to their delayed rejection adaptive Metropolis (DRAM)
-Bayesian calibration method. See :ref:`Uncertainty Quantification`.
+Bayesian calibration method. See :ref:`Uncertainty Quantification:Uncertainty Quantification`.
 
 In addition to our interfaces to Dakota algorithms, we have a few pure MatCal studies 
 that use our own algorithms. Currently, we have 
@@ -31,7 +31,7 @@ It provides a simple method for parameter uncertainty quantification.
     The :class:`~matcal.core.parameter_studies.LaplaceStudy` is currently
     designed to be used with simple calibrations where there are few data sets and a single model.
     It is also a meant to provide a rough tool for parameter uncertainty estimation, but simple verification 
-    can be performed as shown in :ref:`Parameter uncertainty example - external noise and internal variability`. 
+    can be performed as shown in :ref:`introduction_examples/plot_parameter_uncertainty_quantification:Parameter uncertainty example - external noise and internal variability`. 
 
 As with most tools in MatCal, studies are python objects that 
 user are meant to interact with using the objects' methods, attributes and properties.
@@ -61,13 +61,13 @@ manipulated.
     We currently return different results objects based on the specific study being
     performed. We plan on updating this in the future for consistency, but backward
     compatibility is not guaranteed. The "\*.serialized" files are backward compatible, 
-    and those results should always be accessible. See :ref:`Results Data and Output`
+    and those results should always be accessible. See :ref:`MatCal Features and Objects:Results Data and Output`
     for more information on study results.
 
-Common attributes and methods for all studies can be found in the :ref:`User API Documentation`
+Common attributes and methods for all studies can be found in the :ref:`User API Documentation:User API Documentation`
 under :class:`~matcal.core.study_base.StudyBase`. Besides the essential methods listed above 
 and the aforementioned common features, each study may have their own 
-specific methods and attributes. These should be accessed in the :ref:`User API Documentation`
+specific methods and attributes. These should be accessed in the :ref:`User API Documentation:User API Documentation`
 under the specific study being used. Currently, the studies available in MatCal can be found
 in the following module documentation pages:
 
@@ -169,6 +169,6 @@ that may be of use and help you get started:
 #. A simple python model calibration introduction example: 
    :doc:`introduction_examples/plot_basic_example_walk_through`
 #. An in-depth SIERRA/SM material point model calibration 
-   introduction example: :ref:`SIERRA/SM Material Point Model Practical Examples`
+   introduction example: :ref:`introduction_examples/index:SIERRA/SM Material Point Model Practical Examples`
 #. A simple user defined model calibration/sensitivity 
-   study introduction example: :ref:`SIERRA User Defined Model Studies`
+   study introduction example: :ref:`advanced_examples/index:SIERRA User Defined Model Studies`

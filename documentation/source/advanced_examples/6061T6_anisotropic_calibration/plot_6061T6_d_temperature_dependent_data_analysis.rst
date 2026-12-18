@@ -21,7 +21,7 @@
 6061T6 aluminum temperature dependent data analysis
 ---------------------------------------------------
 With the room temperature anisotropic yield model parameterized 
-for this material (see :ref:`6061T6 aluminum calibration with anisotropic yield`),
+for this material (see :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`),
 we now investigate the material's temperature dependence.
 Primarily, we are concerned about the following:
 
@@ -68,7 +68,7 @@ our plotting defaults.
 
 With our tools imported, we now
 import the data of interest. Similar to the data 
-import in :ref:`6061T6 aluminum data analysis`, 
+import in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_a_anisotropy_data_analysis:6061T6 aluminum data analysis`, 
 we import the data using our 
 :class:`~matcal.core.data_importer.BatchDataImporter` 
 which assigns states to the file according to the state 
@@ -212,7 +212,7 @@ the anisotropy is fairly constant
 through the lower temperatures, however, the trends 
 are not clearly identified by this plot.
 As a result, we will quantitatively assess the anisotropy with 
-box-and-whisker plots as we did in :ref:`6061T6 aluminum data analysis`. 
+box-and-whisker plots as we did in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_a_anisotropy_data_analysis:6061T6 aluminum data analysis`. 
 
 First, we must extract the quantities 
 we need for the box-and-whisker plots 
@@ -466,7 +466,7 @@ This plot shows that
 the ultimate stress 
 behavior is similar to the 
 yield stress. As noted in 
-:ref:`6061T6 aluminum data analysis`, the anisotropy 
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_a_anisotropy_data_analysis:6061T6 aluminum data analysis`, the anisotropy 
 is generally less prominent higher strains for this material
 indicating anisotropic hardening. 
 We will continue to ignore anisotropic hardening for this example
@@ -530,7 +530,7 @@ With the above plots as guidance,
 we choose to model the material with the anisotropy
 calibrated to only the room temperature data. 
 The base material model parameters at room temperature (533 R) will come 
-from :ref:`6061T6 aluminum calibration with anisotropic yield`.
+from :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`.
 However, this fit will be modified so that the yield and hardening parameters 
 will include temperature dependence. Essentially, 
 the yield and Voce hardening parameters will vary 
@@ -539,7 +539,7 @@ temperature dependence where the values will be calibrated at each temperature
 the material was tested and linear interpolation will be used to predict behavior between 
 this temperatures. 
 
-In :ref:`6061T6 aluminum temperature calibration initial point estimation`,
+In :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_e_temperature_dependent_initial_point_estimation:6061T6 aluminum temperature calibration initial point estimation`,
 we calculate initial estimates
 for these functions using MatFit. To support this, 
 we save the data required to use MatFit. We use 

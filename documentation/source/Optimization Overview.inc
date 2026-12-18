@@ -80,7 +80,7 @@ A number of common issues complicate the calibration and are worth mentioning:
     #. Discrepancy between the model and the data (the model cannot fit the data perfectly)
     #. Non-identifiability of the parameters (combinations of parameters produce identical output and/or the data is too simple to determine all the parameter uniquely)
 
-These issues are investigated further in :ref:`Introduction Examples` where potential solutions to handling them are demonstrated.
+These issues are investigated further in :ref:`introduction_examples/index:Introduction Examples` where potential solutions to handling them are demonstrated.
 More details on specifics to optimization can be found in :cite:p:`luenberger1984linear`
 and a book with relevance for using optimization for calibration and inverse problems 
 is :cite:p:`sun_model_cal`.

@@ -185,7 +185,7 @@ class _ComputerControllerComponentBase(ABC):
         :param default_field_values: keyword arguments to set the default values
             for failed model evaluations. All arguments passed must have the same 
             number of values. 
-        :type default_field_values: list or ArrayLike
+        :type default_field_values: list or numpy.typing.ArrayLike
 
         .. note::
             If the simulation errors out before any data can be returned to 
@@ -781,13 +781,13 @@ class MatCalSurrogateModel(PythonModel):
       single monolithic regressor
     * :class:`~matcal.core.adaptive_surrogates.AdaptiveSurrogate` - Base class for
       adaptive surrogates (Created with :class:`~matcal.core.adaptive_surrogates.VoronoiAdaptiveSurrogateStudy`)
-    * :class:`~matcal.core.adaptive_surrogates.AdaptiveSparseGridSurrogate` - Adaptive
+    * :class:`~matcal.core.adaptive_surrogates.SparseGridAdaptiveSurrogate` - Adaptive
       surrogate with sparse grid refinement
     
     If used with the ``AdaptiveSurrogate`` models, 
     it automatically selects best retained surrogate by default. 
     For detailed information about surrogate generation and types, see the
-    :ref:`Surrogates` documentation.
+    :ref:`Surrogates:Surrogates` documentation.
     
     .. note::
         This class extends :class:`~matcal.core.models.PythonModel` and uses an

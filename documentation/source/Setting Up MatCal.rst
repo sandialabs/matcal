@@ -1,6 +1,6 @@
-************
+*****************
 Setting Up MatCal
-************
+*****************
 
 
 Simple Setup 
@@ -13,12 +13,12 @@ setup is working correctly.
 This setup will allow users to use MatCal in a limited capacity. MatCal will be
 able to interface with models that have a Python interface and be limited to optimization 
 methods from scipy. To enable more complex models and optimization methods, following
-the :ref:`Advanced Setup` will be required. 
+the :ref:`Setting Up MatCal:Advanced Setup` will be required. 
 
 Instructions for compiling the documentation will be added in the near future. 
 
 Clone Repository
--------------
+----------------
 From the main page of the MatCal repository, copy your preferred remote URL (HTTPS or SSH).
 Open up a terminal on your local computer, and navigate to the desired directory to contain
 the MatCal repository. 
@@ -34,7 +34,7 @@ The repo will be cloned in to a directory called 'matcal'.
 
 
 Set Python Environment
--------------
+----------------------
 It is recommended that you create a new python environment to run MatCal in. 
 Conda can be used to do this. MatCal requires Python 3.12 or newer, because
 its dependency PyApprox does. To create this python environment you can do: 
@@ -120,19 +120,19 @@ those originating from problems with 'site_matcal'.
 At this point you can now start using some of the basic features of MatCal. To enable 
 more features, such as enabling a direct interface to finite element software or 
 to use advanced optimizer and sampling tools from the Dakota software package 
-please see the :ref:`Advanced Setup` section.
+please see the :ref:`Setting Up MatCal:Advanced Setup` section.
 
 
 
 Advanced Setup 
 =======================
-To run the advanced setup, it is necessary to to have completed the :ref:`Simple Setup` instructions first.
+To run the advanced setup, it is necessary to to have completed the :ref:`Setting Up MatCal:Simple Setup` instructions first.
 Please note that this section is under active development, with more sections sections and details 
 to come in the near future. For any unaddressed questions please file an issue at the github or 
 reach out to one of the main points of contact(listed at the github).  
 
 Creating Platform Specifics
--------------
+---------------------------
 Before establishing platform specifics it is recommended that all desired optional 
 installs are performed before establishing the side specific details.
 
@@ -168,7 +168,7 @@ function calls or other criteria.
 
 
 Registration Location
--------------
+---------------------
 To get MatCal to register custom and site specific tools, MatCal looks for an 
 importable Python package named ``site_matcal``. Any custom or site specific code 
 should live inside this package, and it is recommended that as much custom code 
@@ -253,7 +253,7 @@ level ``site_matcal.register()`` can reach it:
     __all__ = ["register"]
 
 What to Register
--------------
+----------------
 If you have access to a SIERRA distribution. The following factories will need to be registered to
 link SIERRA to MatCal:
 
@@ -282,7 +282,7 @@ For development and testing, details will be covered in future documentation:
 
 
 matcal_exodus_importer_identifier
--------------
+---------------------------------
 This factory returns a function that correctly returns the exodus python module
 for MatCal to read in exodus meshes. 
 This factory is included because exodus installs may require specific environmental 
@@ -309,7 +309,7 @@ can be as simple as:
 
 
 matcal_mesh_decomposer_identifier and matcal_mesh_composer_identifier
--------------
+---------------------------------------------------------------------
 These factories return a handle to a class that can properly decompose or compose a given mesh. 
 The registration to these classes expects as string of the file extension for a given 
 mesh type, and the class of the decomposer/composer. Custom decomposers/composers can be created by 
@@ -341,7 +341,7 @@ An fake example that would act on a file of extsion 'mock' is:
     matcal_mesh_composer_identifier.register(file_extension, MockComposer)
 
 matcal_platform_environment_setup_identifier
--------------
+--------------------------------------------
 This factory returns a class that can do specific environment setup if setup 
 changes between platforms (e.g. running on a local computer versus a compute cluster).
 Registration for this factory is a function to identify what computing platform 
@@ -377,7 +377,7 @@ A simple example of this is:
 
 
 matcal_parameter_reporter_identifier
--------------
+------------------------------------
 This factory will change the way MatCal writes the results files for a calibration study. 
 Altering the default behavior may be useful if there are common from the parameters 
 are expected to be used or reported. To register with this factory it expects a 
@@ -409,7 +409,7 @@ a dictionary of parameters to record the results.
 
 
 Monkey Patching Site Specific Behavior
--------------
+--------------------------------------
 Most site specific behavior can and should be handled through MatCal's factories, 
 as described above. The factory pattern keeps the core of MatCal "open to extension, 
 closed to modification" so that your customizations survive upgrades to MatCal.
@@ -422,7 +422,7 @@ cases you can *monkey patch* the method: define a replacement function in your
 
 For example, suppose a site named ``mysite`` runs a locally built ``sierra-my-patch`` 
 executable rather than the standard ``sierra`` command. The command that 
-:class:`~matcal.sierra.simulators.SierraSimulator` builds is produced by its 
+``SierraSimulator`` builds is produced by its 
 ``_get_commands`` method, which is not exposed through a factory. You can replace 
 it with your own implementation:
 
@@ -466,7 +466,7 @@ A few cautions when monkey patching:
 
 
 Installing Dakota
--------------
+-----------------
 Dakota is an advanced optimization and uncertainty quantification(UQ) library
 developed by Sandia National Labs. It contains an array of useful methods for 
 the calibration and study of material models. 
@@ -484,12 +484,12 @@ correctly by running the dakota tests in matcal/dakota/tests/unit.
 
 
 Installing Cubit
--------------
+----------------
 TBD
 
 
 Running Local Software with MatCal:
-======================
+===================================
 If you have local physics/engineering codes that you want to use with MatCal, the
 easiest way to have matcal use these programs is by using the :class:`~matcal.core.models.UserExecutableModel`.
 This model allows one to specify an external program to use with MatCal's studies. 
@@ -533,7 +533,7 @@ this case.
 
 
 In our larger calibration file we will use a :class:`~matcal.core.models.UserExecutableModel`
- to run this file. 
+to run this file. 
 The full calibration script will be included at the end of this section. 
 To use our python script as our math model
 

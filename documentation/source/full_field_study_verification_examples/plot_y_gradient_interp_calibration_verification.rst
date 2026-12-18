@@ -20,7 +20,7 @@
 Full-field Interpolation Calibration Verification - Success!
 ============================================================
 This example is a repeat of the 
-:ref:`Full-field Interpolation Calibration Verification`
+:ref:`full_field_study_verification_examples/plot_w_gradient_interp_calibration_verification:Full-field Interpolation Calibration Verification`
 with a simplification of the full-field interpolating objective.
 
 There are two differences in this calibration that allows

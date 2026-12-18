@@ -135,7 +135,7 @@ high_flux_data_1.set_state(high_flux_state)
 # should be unique, and a single state can be assigned to multiple datasets. While we wrote our data importing 
 # explicitly in this example, if we had more repeats of our experiments, it would be easier for us to import 
 # data using the :class:`~matcal.core.data_importer.BatchDataImporter`. 
-# See :ref:`Data Importing and Manipulation`. 
+# See :ref:`MatCal Features and Objects:Data Importing and Manipulation`. 
 #
 # With our individual pieces of data imported, we then group it all together in a :class:`~matcal.core.data.DataCollection`,
 # which is a cohesive set of data that can be used together to calibrate a given model. 

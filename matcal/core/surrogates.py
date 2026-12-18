@@ -82,7 +82,7 @@ class SurrogateGenerator:
             surrogate to output at or an array-like of values for the interpolation locations.
             If a number of locations is given, the surrogate will linearly space the points
             over the min and max value for the interpolation field for all evaluations.
-        :type interpolation_locations: int or Array-like
+        :type interpolation_locations: int or numpy.typing.ArrayLike
         
         :param surrogate_type: What type of surrogate to run. Details of each are detailed in the 
             surrogate's documentation. Currently the only available 
@@ -210,7 +210,7 @@ class SurrogateGenerator:
         :param interpolation_locations: Optional replacement interpolation locations.
             If provided, updates the interpolation locations used during surrogate
             generation.
-        :type interpolation_locations: int, array-like, or None
+        :type interpolation_locations: int, numpy.typing.ArrayLike, or None
         
         :param test_eval_info: A container of the relevant
             information to test a surrogate generated
@@ -267,10 +267,10 @@ class SurrogateGenerator:
 
         .. note::
             * The independent interpolation field (if any) is never treated as a
-            field of interest and is automatically excluded; you should not 
-            pass it here.
+              field of interest and is automatically excluded; you should not 
+              pass it here.
             * Fields that are **not** listed will be ignored during surrogate
-            generation and will not appear in the surrogate’s output.
+              generation and will not appear in the surrogate’s output.
         """
         if fields_of_interest:
             for field in fields_of_interest:
@@ -1943,7 +1943,7 @@ class MatCalPCASurrogateBase(MatCalSurrogateBase):
             If not a dict, the parameters are expected to be in an order as detailed by 
             :meth:`~matcal.core.surrogates.MatCalPCASurrogateBase.parameter_order`. 
             As an array, the input should have shape (n_samples, n_parameters).
-        :type parameters: np.ndarray or list or dict
+        :type parameters: numpy.ndarray or list or dict
 
         :return: Ordered dictionary containing predicted fields and, when applicable,
             the interpolation field.

@@ -20,7 +20,6 @@ import os
 import inspect
 import shutil
 from glob import glob
-from sphinx_gallery.sorting import FileNameSortKey
 
 
 sys.path.insert(0, os.path.abspath("../../"))
@@ -154,7 +153,10 @@ nitpicky = True
 nitpick_ignore = [('py:class', "matcal.core.pruner.DirectoryPrunerBase"),
                 ('py:class', "matcal.core.objective.MetricFunctionBase"),
                 ('py:class', "TextIOWrapper"), 
-                ("py:class", "matcal.core.input_file_writer.InputFileTable"),
+                # Classes named in type hints whose modules are not in the
+                # API documentation.
+                ("py:class", "matcal.dakota.gradient_convergence.ConvergenceSettings"),
+                ("py:class", "matcal.full_field.TwoDimensionalFieldGrid.MeshSkeleton"),
                 ("py:meth", "os.path.split")]
 nitpick_ignore_regex = [('py:exc', ".*Err.*"), 
                         ('py:class', '.*HWD.*SurfaceExtractor'), 
@@ -178,6 +180,10 @@ extensions = [
     'sphinx.ext.imgmath',
     'sphinx.ext.autosectionlabel',
     'matplotlib.sphinxext.plot_directive']
+
+# Prefix section labels with their document (``:ref:`doc:Title```), so
+# repeated headings such as "Theory" in different documents do not collide.
+autosectionlabel_prefix_document = True
 
 # Figures drawn by ``.. plot::`` blocks: show the figure, not its source code.
 plot_include_source = False
@@ -223,7 +229,7 @@ sphinx_gallery_conf = {
                      'uq_validation_examples',
                      ],
     # 'solid_mechanics_steel'],  # path to where to save gallery generated out
-    'within_subsection_order': FileNameSortKey,
+    'within_subsection_order': "FileNameSortKey",
     'nested_sections': False,
 #    'filename_pattern': '/plot_6061',
 }
@@ -240,7 +246,8 @@ def autodoc_skip_filter(app, what, name, obj, skip, options):
     filters = []
     filters += [autodoc_skip_exceptions, autodoc_skip_private_functions_classes,
                  autodoc_skip_nonmatcal_objects, 
-                 autodoc_skip_explicit_class_patterns]
+                 autodoc_skip_explicit_class_patterns,
+                 autodoc_skip_undocumented_functions_classes]
     for current_filter in filters:
         exclude = exclude or current_filter(app, what, name, obj, skip, options)
         if exclude:
@@ -290,6 +297,18 @@ def autodoc_skip_nonmatcal_objects(app, what, name, obj, skip, options):
             exclude = True
             print(f"Skipping: {name} --- Not MatCal")
     return skip or exclude
+
+
+def autodoc_skip_undocumented_functions_classes(app, what, name, obj, skip,
+                                                options):
+    """Skip functions and classes without a docstring.
+
+    autodoc already leaves these out of the module pages; this also keeps
+    them out of the autosummary tables, whose entries would otherwise link
+    to nothing.
+    """
+    is_function_or_class = inspect.isfunction(obj) or inspect.isclass(obj)
+    return skip or (is_function_or_class and not inspect.getdoc(obj))
 
 
 def _is_class(what):
@@ -392,7 +411,8 @@ with open("latex_macros.sty", "r") as f:
 # Example configuration for intersphinx: refer to the Python standard library.
 
 
-intersphinx_mapping = {"numpy":('https://numpy.org/doc/stable/', None), 
+intersphinx_mapping = {"python": ('https://docs.python.org/3', None),
+        "numpy":('https://numpy.org/doc/stable/', None), 
         "matplotlib":('https://matplotlib.org/stable/', None)}
 
 # -- Options for todo extension ----------------------------------------------
@@ -405,17 +425,14 @@ todo_include_todos = True
 bibtex_bibfiles = ['refs.bib']
 bibtex_default_style = 'plain'
 
-extra_foot_txt = "<img src=\"images/snl.jpg\" alt=\"Sandia National Laboratories\" style=\"height:40px\">"
 
 
 
 html_theme_options = {
-    'display_version': True,
     # Toc options
     'collapse_navigation': False,
     'sticky_navigation': True,
     'navigation_depth': 4,
     'includehidden': True,
     'titles_only': False,
-    "extra_footer": extra_foot_txt,
 }

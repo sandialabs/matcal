@@ -22,7 +22,7 @@ Load Displacement Calibration Verification -  First Attempt
 In this example, we attempt to calibrate 
 the five parameters of our verification 
 problem using only the load-displacement curve.
-Since the :ref:`Objective Sensitivity Study`
+Since the :ref:`full_field_study_verification_examples/plot_a_objective_sensitivities:Objective Sensitivity Study`
 shows that the objective is at a minimum  
 it should be possible. However,
 since the model is fairly expensive 
@@ -225,7 +225,7 @@ model constants to it and provide the model
 with the correct results model output 
 information. The model constants
 passed to the model are the uncalibrated parameters
-described in :ref:`Full-field Verification Problem Material Model`.
+described in :ref:`Full-field Data Tools:Full-field Verification Problem Material Model`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 125-140
 

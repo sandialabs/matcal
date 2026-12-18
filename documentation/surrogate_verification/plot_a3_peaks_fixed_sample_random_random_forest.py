@@ -1,6 +1,6 @@
 r"""
 Paper Peaks Verification: Fixed-sample Random-Sampling Random Forest Surrogate
-===========================================================================
+==============================================================================
 
 This example verifies a fixed-sample random forest surrogate on the 2D Peaks
 benchmark function used by :cite:`voronoi_adaptive_surrogates`. This example is 
@@ -186,7 +186,7 @@ random_samples = make_uniform_random_samples(
 
 ###############################################################################
 # Train and score fixed-sample random forest surrogates.
-# ----------------------------------------------------
+# ------------------------------------------------------
 
 rmse_history = []
 max_error_history = []

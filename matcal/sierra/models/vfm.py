@@ -80,7 +80,7 @@ class _VFMStandardSierraModel(_CoupledStandardSierraModelBase):
         :type material: matcal.sierra.material.Material
 
         :param mesh: surface mesh filename (or FieldGridBase) used for VFM meshing.
-        :type mesh: str or FieldGridBase
+        :type mesh: str or ``FieldGridBase``
 
         :param thickness: specimen thickness.
         :type thickness: float

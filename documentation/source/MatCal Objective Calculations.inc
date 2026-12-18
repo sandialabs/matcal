@@ -1,7 +1,7 @@
 MatCal Objective Calculations
 =============================
 
-As discussed in the :ref:`General MatCal Overview`, the objective is the key value used to 
+As discussed in the :ref:`Introduction:General MatCal Overview`, the objective is the key value used to 
 drive parameter selection in MatCal's study methods. 
 In the simplest case, this calculation simply requires subtracting a vector of 
 simulation predictions from a vector of reference data, and then taking its Euclidean norm. 
@@ -62,7 +62,7 @@ MatCal conditions data by analyzing the experimental data
 and defining a linear scaling by state that brings the 
 data into the desired range for all data by state.
 For more information on what is meant by state 
-see :ref:`Data Object Creation and Storage` 
+see :ref:`MatCal Features and Objects:Data Object Creation and Storage` 
 and :class:`~matcal.core.state.State`.
 This is done by using equation :eq:`eq_matcal_conditioning` as follows: 
 

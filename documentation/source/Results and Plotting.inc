@@ -64,8 +64,8 @@ be called from a python interactive shell or a python script to
 make the same plots. See its documentation for use.
 
 Example showing results created with the plotting script are 
-:ref:`304L stainless steel viscoplastic calibration` and
-:ref:`Successful Calibration`.
+:ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_c_tension_calibration_cluster:304L stainless steel viscoplastic calibration` and
+:ref:`introduction_examples/sierra_material_point_examples/plot_sierra_material_point_calibration:Successful Calibration`.
 
 Results Data and Output
 -----------------------
@@ -141,5 +141,5 @@ In the results dictionary returned from these studies these are accessed with th
 under the "best" attribute using "results.best". 
 
 The examples are also a good reference for how to access and use results data 
-for post-study analysis, results plotting or follow-on studies. The :ref:`Introduction Examples`
+for post-study analysis, results plotting or follow-on studies. The :ref:`introduction_examples/index:Introduction Examples`
 include most study types, and demonstrate how to manipulate the output data from some of these studies. 

@@ -24,16 +24,16 @@ Comparing iterative, staggered and adiabatic coupling solutions
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.core.objective_results.ObjectiveResults`
     #. :class:`~matcal.core.parameter_studies.ParameterStudy`
-    #. :ref:`304L annealed bar viscoplastic calibrations`
+    #. :ref:`advanced_examples/index:304L annealed bar viscoplastic calibrations`
     
 
 .. GENERATED FROM PYTHON SOURCE LINES 16-51
 
-As discussed in :ref:`Uniaxial Tension Models`, three coupling options are available
+As discussed in :ref:`UniaxialTensionModels:Uniaxial Tension Models`, three coupling options are available
 in MatCal when using MatCal standard models. The easiest to use is adiabatic coupling 
 which relies primarily on the SIERRA/SM material model to handle the temperature 
 evolution due to heating due to plastic work. The adiabatic coupling feature
@@ -56,7 +56,7 @@ so that they will also be modeling the adiabatic condition.
 Since adiabatic coupling is well verified, we use it as 
 the reference to which the iterative and staggered solutions will be compared.
 This example is an extension of the 
-:ref:`304L annealed bar viscoplastic calibrations` examples. 
+:ref:`advanced_examples/index:304L annealed bar viscoplastic calibrations` examples. 
 We use the calibrated parameters, 
 the study setup and the converged discretizations from 
 that set of examples here. 

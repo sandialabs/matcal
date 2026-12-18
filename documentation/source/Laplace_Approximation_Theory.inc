@@ -256,10 +256,10 @@ uncorrelated,
 holds without approximation. The embedded Laplace method then recovers
 :math:`\boldsymbol{\Sigma}_{\boldsymbol{\theta}}` up to the sampling error of
 the finite number of repeats, as shown in
-:ref:`Embedded Laplace Verification: Multivariate Normal Parameter Scatter`.
+:ref:`uq_verification_examples/plot_b_embedded_laplace_normal_scatter_verification:Embedded Laplace Verification: Multivariate Normal Parameter Scatter`.
 Likewise, the classic Laplace approximation is the exact posterior of a
 linear model with Gaussian noise and a flat prior, as shown in
-:ref:`Gaussian Posterior Verification: Linear Model`.
+:ref:`uq_verification_examples/plot_a_linear_gaussian_posterior_verification:Gaussian Posterior Verification: Linear Model`.
 
 Limitations
 ^^^^^^^^^^^

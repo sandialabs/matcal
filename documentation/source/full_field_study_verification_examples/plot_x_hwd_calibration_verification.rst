@@ -19,12 +19,12 @@
 
 Polynomial HWD with Point Colocation Calibration Verification
 =============================================================
-This example is a repeat of the :ref:`Full-field Interpolation Calibration Verification`.
+This example is a repeat of the :ref:`full_field_study_verification_examples/plot_w_gradient_interp_calibration_verification:Full-field Interpolation Calibration Verification`.
 The primary difference is that the :class:`~matcal.full_field.objective.PolynomialHWDObjective`
 with point colocation is used instead of the 
 :class:`~matcal.full_field.objective.InterpolatedFullFieldObjective`.
 Since the objective function space using HWD is similar to the full-field interpolation
-objective as shown in :ref:`Objective Sensitivity Study`, we expect similar behavior 
+objective as shown in :ref:`full_field_study_verification_examples/plot_a_objective_sensitivities:Objective Sensitivity Study`, we expect similar behavior 
 but not exact replication of the results. 
 
 All other inputs and classes are the same for this calibration 

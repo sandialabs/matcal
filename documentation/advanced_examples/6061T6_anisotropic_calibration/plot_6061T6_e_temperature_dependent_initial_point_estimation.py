@@ -3,12 +3,12 @@
 ----------------------------------------------------------------
 In this example, we use MatFit to estimate the initial point for our 
 material model temperature dependence functions. For more on the chosen 
-model form see :ref:`6061T6 aluminum temperature dependent data analysis`.
+model form see :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_d_temperature_dependent_data_analysis:6061T6 aluminum temperature dependent data analysis`.
 
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Running MatFit`
+    #. :ref:`Running MatCal at Sandia:Running MatFit`
     #. :class:`~matcal.core.data_importer.FileData`    
 
 We begin by importing the data metrics that are required for MatFit
@@ -150,7 +150,7 @@ y_1032_ip, A_1032_ip, b_1032_ip = matfit_single_state("temperature_1032_directio
 # As a result, we will need the room temperature (533 R)
 # parameter values, so we create a dictionary storing these parameters 
 # that resulted from the calibration in
-# :ref:`6061T6 aluminum calibration with anisotropic yield`.
+# :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`.
 RT_calibrated_params = matcal_load("anisotropy_parameters.serialized")
 
 #%%
@@ -196,7 +196,7 @@ plt.show()
 # and verify this does not cause undesirable behavior once the MatCal 
 # calibration is complete. We print the scale factors at each function 
 # below and write them to a file
-# so that they can be seen and imported into :ref:`6061T6 aluminum temperature dependent calibration`
+# so that they can be seen and imported into :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_f_temperature_dependent_calibration_cluster:6061T6 aluminum temperature dependent calibration`
 # as the initial point for the calibration.
 print(yield_scale_factors)
 print(A_scale_factors)

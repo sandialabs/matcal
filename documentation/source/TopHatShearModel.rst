@@ -6,7 +6,7 @@ is meant to be used in calibrations requiring the simulation of the
 Sandia developed top hat shear test where lower stress triaxialities are 
 required for parameter calibration (See :cite:p:`top_hat_paper` and :cite:p:`top_hat_sand`). 
 This model has all the MatCal standard 
-model features as described in :ref:`MatCal SIERRA Solid Mechanics Standard Models`. 
+model features as described in :ref:`MatCal Generated SIERRA Standard Models:MatCal SIERRA Solid Mechanics Standard Models`. 
 In this section, we will provide more information about how the geometry is generated, 
 specifics on simulation boundary conditions, 
 and what is output from this model.
@@ -152,7 +152,7 @@ described here. The boundary condition for the
 platen-to-specimen interface
 includes the nodes at the top and bottom of the top 
 hat specimen. 
-As described in :ref:`Staggered and iterative coupling`, 
+As described in :ref:`MatCal Generated SIERRA Standard Models:Staggered and iterative coupling`, 
 the temperature at the nodes is fixed to the value of the :class:`~matcal.core.state.State` parameter 
 "temperature". The entire body 
 of the model is prescribed an initial temperate of  

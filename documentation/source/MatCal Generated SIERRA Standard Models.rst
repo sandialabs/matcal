@@ -136,11 +136,11 @@ and the finite element model geometry.
 #. The :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.activate_thermal_coupling`
    method activates adiabatic heating or staggered thermomechanical coupling based on the passed 
    arguments to the method. For more detail on this feature 
-   see :ref:`Staggered and iterative coupling`.
+   see :ref:`MatCal Generated SIERRA Standard Models:Staggered and iterative coupling`.
 #. The :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.use_iterative_coupling`
    method changes the thermomechanical coupling from staggered coupling to iterative coupling.
    Note that this method is only valid after staggered coupling has been activated. Once again, see 
-   :ref:`Staggered and iterative coupling` for more details.
+   :ref:`MatCal Generated SIERRA Standard Models:Staggered and iterative coupling` for more details.
 #. The :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.set_allowable_load_drop_factor`
    method allows the user activate solution termination for the simulation after the load field 
    for the model has decreased by 
@@ -152,7 +152,7 @@ and the finite element model geometry.
 #. The :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.set_start_time`, 
    :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.set_end_time`, and
    :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.set_number_of_time_steps`
-   methods are used to set model time control settings. See :ref:`Simulation time control settings`.
+   methods are used to set model time control settings. See :ref:`MatCal Generated SIERRA Standard Models:Simulation time control settings`.
 #. The :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.use_under_integrated_element`
    changes the model element type from the total lagrange element with volume averaged pressure 
    to the SIERRA/SM default under integrated hexahedral 8 node element with hourglass control.
@@ -161,7 +161,7 @@ and the finite element model geometry.
 #. The :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.activate_exodus_output`, 
    :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.add_element_output_variable`, and
    :meth:`~matcal.sierra.models.RoundUniaxialTensionModel.add_nodal_output_variable`
-   methods control the simulation exodus output. See :ref:`Simulation exodus output and settings`.
+   methods control the simulation exodus output. See :ref:`MatCal Generated SIERRA Standard Models:Simulation exodus output and settings`.
 
 Simulation Coordinate Systems Available to the Material Model
 -------------------------------------------------------------
@@ -188,12 +188,12 @@ is shown in :numref:`cylindrical_coordinate_system`.
    interest in the model's deformed configuration.
 
 
-Note that the :ref:`Uniaxial Tension Models`, 
-:ref:`Round Notched Tension Model`, :ref:`Top Hat Shear Model`, 
-and :ref:`Solid Bar Torsion Model` are loaded such that the 
+Note that the :ref:`UniaxialTensionModels:Uniaxial Tension Models`, 
+:ref:`RoundNotchedTensionModel:Round Notched Tension Model`, :ref:`TopHatShearModel:Top Hat Shear Model`, 
+and :ref:`SolidBarTorsionModel:Solid Bar Torsion Model` are loaded such that the 
 reaction force and displacements are positive in the
-Y direction. For the :ref:`Solid Bar Torsion Model`, this is a rotation 
-and torque about the Y axis. The :ref:`Uniaxial Stress Material Point Model`
+Y direction. For the :ref:`SolidBarTorsionModel:Solid Bar Torsion Model`, this is a rotation 
+and torque about the Y axis. The :ref:`UniaxialStressMaterialPointModel:Uniaxial Stress Material Point Model`
 is loaded such that the 
 reaction force and displacements are positive in the Z direction.
 

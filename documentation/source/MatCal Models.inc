@@ -35,7 +35,7 @@ This precedence system ensures that parameters being actively explored in a stud
 always take priority over fixed configuration values. State-specific overrides allow fine-grained
 control when different experimental conditions require different constant values.
 
-For more details on parameter types and their usage, see :ref:`Parameter Types and Specification`.
+For more details on parameter types and their usage, see :ref:`MatCal Features and Objects:Parameter Types and Specification`.
 
 **Example of Parameter Precedence:**
 
@@ -361,10 +361,10 @@ MatCal supports two categories of surrogates:
   from :mod:`~matcal.core.adaptive_surrogates`
   
   * :class:`~matcal.core.adaptive_surrogates.AdaptiveSurrogate`
-  * :class:`~matcal.core.adaptive_surrogates.AdaptiveSparseGridSurrogate`
+  * :class:`~matcal.core.adaptive_surrogates.SparseGridAdaptiveSurrogate`
 
 For complete details on generating, configuring, and using surrogates, see the
-:ref:`Surrogates` documentation section.
+:ref:`Surrogates:Surrogates` documentation section.
 
 .. toctree::
    :maxdepth: 1
@@ -411,7 +411,7 @@ A custom model class must implement four abstract methods:
 .. code-block:: python
 
     from matcal.core.models import ModelBase
-    from matcal.core.simulators import SimulatorBase
+    from matcal.core.simulators import Simulator
     from typing import ClassVar
     
     class MyCustomModel(ModelBase):
@@ -475,9 +475,9 @@ You also need a simulator class that executes your model:
 
 .. code-block:: python
 
-    from matcal.core.simulators import SimulatorBase
+    from matcal.core.simulators import Simulator
     
-    class MyCustomSimulator(SimulatorBase):
+    class MyCustomSimulator(Simulator):
         """Simulator that runs my custom model."""
         
         def __init__(self, model_name, sim_info, results_info, state, 
@@ -600,8 +600,8 @@ You also need a simulator class that executes your model:
 
 * Inherit from :class:`~matcal.core.models.ModelBase`
 * Implement the four required abstract methods
-* Use :meth:`~matcal.core.models.ModelBase.get_model_constants` to access constants
+* Use the model's ``get_model_constants(state)`` method to access constants
 * Parameter precedence is automatically handled if you use
-  :func:`~matcal.core.parameters._get_parameters_according_to_precedence`
-* Your simulator can inherit from :class:`~matcal.core.simulators.SimulatorBase`
-  or :class:`~matcal.core.simulators.ExecutableSimulator` for common patterns
+  ``_get_parameters_according_to_precedence()``
+* Your simulator can inherit from ``matcal.core.simulators.Simulator``
+  or ``matcal.core.simulators.ExecutableSimulator`` for common patterns

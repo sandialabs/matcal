@@ -59,7 +59,7 @@ Next we will review the data for model calibration. For the
 :class:`~matcal.sierra.models.UniaxialStressMaterialPointModel`, 
 we support only specific data fields for calibration. These are 
 'time', 'engineering_strain', 'engineering_stress', 'true_strain', 'true_stress' and 'contraction'. 
-To learn more see :ref:`Uniaxial Stress Material Point Model`. For this calibration,
+To learn more see :ref:`UniaxialStressMaterialPointModel:Uniaxial Stress Material Point Model`. For this calibration,
 we will be using true stress and strain data for the calibration. This data is used for 
 both the objective calculation and boundary condition generation. To load the data, 
 we can use the :class:`~matcal.core.data_importer.BatchDataImporter` tool that imports 

@@ -27,7 +27,7 @@ the temperatures at which they were calibrated.
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.core.parameter_studies.ParameterStudy`
     
@@ -42,9 +42,9 @@ the appropriate
 :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
 in the evaluation set. The study will run a single evaluation 
 with parameter values from the results of 
-:ref:`6061T6 aluminum temperature dependent calibration`
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_f_temperature_dependent_calibration_cluster:6061T6 aluminum temperature dependent calibration`
 and
-:ref:`6061T6 aluminum calibration with anisotropic yield`.
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield`.
 Once all states are complete, we will plot the result and 
 visually inspect the curves to verify the behavior is as desired.
 
@@ -116,7 +116,7 @@ responses.
 
 With the fictitious boundary condition data created, 
 we create the :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
-as we did in :ref:`6061T6 aluminum temperature dependent calibration`
+as we did in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_f_temperature_dependent_calibration_cluster:6061T6 aluminum temperature dependent calibration`
 and add the :class:`~matcal.core.data.DataCollection` that we created
 as the model model boundary condition data.   
 
@@ -167,9 +167,9 @@ as the model model boundary condition data.
 
 We now create our parameters for our parameter 
 study. The parameters are the parameters 
-from :ref:`6061T6 aluminum temperature dependent calibration`
+from :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_f_temperature_dependent_calibration_cluster:6061T6 aluminum temperature dependent calibration`
 and
-:ref:`6061T6 aluminum calibration with anisotropic yield` with 
+:ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_c_anisotropy_calibration_cluster:6061T6 aluminum calibration with anisotropic yield` with 
 their current value set to their calibration values.
 
 .. GENERATED FROM PYTHON SOURCE LINES 117-174
@@ -345,7 +345,7 @@ results
 We then can plot the results 
 using :meth:`~matcal.core.data.DataCollection.plot` 
 and color the results according to temperature 
-as was done in :ref:`6061T6 aluminum temperature dependent calibration`.
+as was done in :ref:`advanced_examples/6061T6_anisotropic_calibration/plot_6061T6_f_temperature_dependent_calibration_cluster:6061T6 aluminum temperature dependent calibration`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 227-248
 

@@ -829,7 +829,7 @@ class AdaptiveSurrogate:
 
         :param indep_variable_values: Values of the independent variable at
             which the surrogate response is reported.
-        :type indep_variable_values: array-like of real numbers
+        :type indep_variable_values: numpy.typing.ArrayLike of float
 
         :param test_params: Parameter samples used to evaluate surrogate
             accuracy. These are always stored, regardless of the surrogate
@@ -1869,7 +1869,7 @@ class AdaptiveSurrogate:
         :param metrics: Metric or metrics to plot. A single metric may be passed
             as a string. Multiple metrics may be passed as a sequence of strings.
             Defaults to ``("rmse", "max_error")``.
-        :type metrics: str or sequence[str]
+        :type metrics: str or collections.abc.Sequence[str]
 
         :param figure: Optional Matplotlib figure. If provided and ``axes`` is
             not provided, the first axes in the figure is used. If the figure has
@@ -2053,7 +2053,7 @@ class AdaptiveSurrogate:
 
         :param sample_indices: Optional subset of test-sample indices to use.
             If ``None``, all stored test samples are used.
-        :type sample_indices: array-like of int or None
+        :type sample_indices: numpy.typing.ArrayLike of int or None
 
         :param error_type: Error definition. Must be one of ``"absolute"``,
             ``"signed"``, or ``"squared"``.
@@ -2244,7 +2244,7 @@ class AdaptiveSurrogate:
 
         :param sample_indices: Optional subset of test-sample indices to plot.
             If ``None``, all stored test samples are plotted.
-        :type sample_indices: array-like of int or None
+        :type sample_indices: numpy.typing.ArrayLike of int or None
 
         :param figure: Optional Matplotlib figure. If provided and ``axes`` is
             not provided, the first axes in the figure is used. If the figure has
@@ -2903,11 +2903,11 @@ class AdaptiveSurrogateStudyBase(HaltonStudy):
 
         :param rmse_goal: Desired upper bound for the root mean squared
             error. Must be a positive number. 
-        :type rmse_goal: float, optional
+        :type rmse_goal: float
 
         :param max_abs_error_goal: Desired upper bound for the maximum absolute
             error. Must be a positive number. 
-        :type max_abs_error_goal: float, optional
+        :type max_abs_error_goal: float
         """
         check_value_is_positive_real(rmse_goal, "rmse_goal")
         self._rmse_goal = float(rmse_goal)
@@ -2932,7 +2932,7 @@ class AdaptiveSurrogateStudyBase(HaltonStudy):
         :type independent_variable: str
         :param independent_variable_values: A 1‑D array‑like collection of real numbers
             indicating the points at which the surrogate should be queried.
-        :type independent_variable_values: array‑like of real numbers
+        :type independent_variable_values: numpy.typing.ArrayLike of float
         """
         check_value_is_nonempty_str(independent_variable, "independent_variable")
         self._independent_variable = independent_variable
@@ -2991,11 +2991,13 @@ class AdaptiveSurrogateStudyBase(HaltonStudy):
         behavior.
 
         :param study_results: The test data to be used for surrogate evaluation.
+
             * **StudyResults** – a :class:`~matcal.core.study_base.StudyResults`
-            instance containing the desired parameter history and simulation
-            results.
+              instance containing the desired parameter history and simulation
+              results.
             * **str** – a path to a serialized ``.joblib`` file that, when loaded
-            returns a ``StudyResults`` object.
+              returns a ``StudyResults`` object.
+
         :type study_results: :class:`~matcal.core.study_base.StudyResults` or ``str``
 
         :raises TypeError: If ``study_results`` is neither a ``StudyResults`` instance
@@ -3006,11 +3008,11 @@ class AdaptiveSurrogateStudyBase(HaltonStudy):
 
         :notes:
             * The supplied test set is **only** used for validation of the surrogate;
-            it is never incorporated into the training data.
+              it is never incorporated into the training data.
             * Calling this method multiple times replaces any previously stored test
-            data with the most recent value.
+              data with the most recent value.
             * The test data must be compatible with the study’s parameter space
-            (same parameter names and bounds as the training data).
+              (same parameter names and bounds as the training data).
         """
         check_item_is_correct_type(study_results, (StudyResults, str), "study_results")
         if isinstance(study_results, str):
@@ -3202,7 +3204,8 @@ class AdaptiveSurrogateStudyBase(HaltonStudy):
             training points are adaptively chosen based on the response of
             interest.
 
-        This method is a thin wrapper around :meth:`StudyBase.add_evaluation_set`.  
+        This method is a thin wrapper around
+        :meth:`~matcal.core.study_base.StudyBase.add_evaluation_set`.
         It accepts only the *model* (required) and an optional *state* argument.
         ``state`` must be a single :class:`~matcal.core.state.State` instance; a
         collection of states is **not** supported.  If ``state`` is ``None`` MatCal's
@@ -3216,7 +3219,7 @@ class AdaptiveSurrogateStudyBase(HaltonStudy):
         :type model: :class:`~matcal.core.models.ModelBase`
         :param state: The single state to which the evaluation set should be applied.
             If ``None`` the model’s default state is used.
-        :type state: :class:`~matcal.core.state.State`, optional
+        :type state: :class:`~matcal.core.state.State` or None
 
         :param qoi_extractor: Provide a  
             :class:`~matcal.core.qoi_extractor.UserDefinedExtractor` that will act on the 
@@ -3650,7 +3653,7 @@ def _make_bounded_nd_grid(bounds, npts_along_dim):
 
     :param bounds: Parameter bounds with shape ``(n_parameters, 2)``.
         Column 0 contains lower bounds and column 1 contains upper bounds.
-    :type bounds: array-like
+    :type bounds: numpy.typing.ArrayLike
 
     :param npts_along_dim: Number of grid points along each parameter dimension.
     :type npts_along_dim: int
@@ -3689,7 +3692,7 @@ def _normalize_candidate_array(candidates, n_parameters):
     ``(1, n_parameters)``.
 
     :param candidates: Candidate points.
-    :type candidates: array-like
+    :type candidates: numpy.typing.ArrayLike
 
     :param n_parameters: Expected number of parameter columns.
     :type n_parameters: int
@@ -3726,10 +3729,10 @@ def _filter_points_within_bounds(points, bounds, n_parameters):
     inclusive, so points exactly on the lower or upper bound are retained.
 
     :param points: Candidate points.
-    :type points: array-like
+    :type points: numpy.typing.ArrayLike
 
     :param bounds: Parameter bounds with shape ``(n_parameters, 2)``.
-    :type bounds: array-like
+    :type bounds: numpy.typing.ArrayLike
 
     :param n_parameters: Expected number of parameter columns.
     :type n_parameters: int
@@ -3771,10 +3774,10 @@ def _remove_duplicate_rows_against_existing(
     absolute tolerance. Candidate order is preserved.
 
     :param candidate_points: Proposed new points.
-    :type candidate_points: array-like
+    :type candidate_points: numpy.typing.ArrayLike
 
     :param existing_points: Existing training points.
-    :type existing_points: array-like
+    :type existing_points: numpy.typing.ArrayLike
 
     :param n_parameters: Expected number of parameter columns.
     :type n_parameters: int
@@ -3824,7 +3827,7 @@ def _random_subset_rows(values, n_rows, random_generator, n_parameters):
     ordering in the returned subset.
 
     :param values: Candidate rows.
-    :type values: array-like
+    :type values: numpy.typing.ArrayLike
 
     :param n_rows: Maximum number of rows to select.
     :type n_rows: int
@@ -3855,10 +3858,10 @@ def _find_matching_row_index(rows, target_row, atol=1.0e-10):
     Return the first row index matching ``target_row`` within tolerance.
 
     :param rows: Candidate row array.
-    :type rows: array-like
+    :type rows: numpy.typing.ArrayLike
 
     :param target_row: Row to find.
-    :type target_row: array-like
+    :type target_row: numpy.typing.ArrayLike
 
     :param atol: Absolute matching tolerance.
     :type atol: float
@@ -3884,10 +3887,10 @@ def _assign_points_to_nearest_seed(query_points, seed_points):
     Assign each query point to its nearest seed point.
 
     :param query_points: Points to classify.
-    :type query_points: array-like
+    :type query_points: numpy.typing.ArrayLike
 
     :param seed_points: Seed points defining nearest-neighbor cells.
-    :type seed_points: array-like
+    :type seed_points: numpy.typing.ArrayLike
 
     :return: Seed index for each query point.
     :rtype: numpy.ndarray
@@ -3912,10 +3915,10 @@ def _select_farthest_point(candidate_points, seed_location):
     Select the candidate point farthest from a seed location.
 
     :param candidate_points: Candidate points in a selected Voronoi cell.
-    :type candidate_points: array-like
+    :type candidate_points: numpy.typing.ArrayLike
 
     :param seed_location: Selected Voronoi seed.
-    :type seed_location: array-like
+    :type seed_location: numpy.typing.ArrayLike
 
     :return: Farthest candidate point, or ``None`` if no candidates exist.
     :rtype: numpy.ndarray or None
@@ -3993,7 +3996,7 @@ def _finite_vertex_indices(region):
     excluded. Valid vertex index ``0`` is retained.
 
     :param region: Voronoi region vertex-index list.
-    :type region: sequence[int]
+    :type region: collections.abc.Sequence[int]
 
     :return: Valid finite vertex indices.
     :rtype: list[int]
@@ -4006,7 +4009,7 @@ def _remove_invalid_rows(array):
     Remove rows containing ``NaN`` or infinite values.
 
     :param array: Input array.
-    :type array: array-like
+    :type array: numpy.typing.ArrayLike
 
     :return: Array containing only finite rows.
     :rtype: numpy.ndarray
@@ -4379,10 +4382,12 @@ class VoronoiAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
         
         :param voronoi_type: Defines which Voronoi-based sampling strategy to use.
             Supported options are:
-                * 'full': Constructs the full Voronoi tessellation over all points (Default)
-                * 'local': Constructs a local Voronoi tessellation using only nearby
-                    points determined by k-nearest neighbors. This can reduce computational
-                    cost in high dimensions.
+
+            * 'full': Constructs the full Voronoi tessellation over all points (Default)
+            * 'local': Constructs a local Voronoi tessellation using only nearby
+              points determined by k-nearest neighbors. This can reduce computational
+              cost in high dimensions.
+
         :type voronoi_type: str
         
         :param finite_only: If True, only Voronoi vertices that lie inside the 
@@ -4578,15 +4583,15 @@ class VoronoiAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
         the KFCV-Voronoi procedure:
 
         1. Split the current training samples into ``kfold_splits`` folds and build one
-        surrogate per held-out fold.
+           surrogate per held-out fold.
         2. Compute the original data response-space prediction error on each held-out
-        fold.
+           fold.
         3. Select the ``kfold_regions_for_loo`` folds with the largest original data space
-        cross-validation errors.
+           cross-validation errors.
         4. Optionally perform leave-one-out cross validation only on the samples
-        contained in those selected folds.
+           contained in those selected folds.
         5. Select Voronoi cells associated with the largest leave-one-out original data space
-        errors and place new samples at farthest vertices of those cells.
+           errors and place new samples at farthest vertices of those cells.
 
         If ``kfold_splits`` is set to ``0``, the cross-validation filter is disabled.
         In that case, all current training samples are treated as candidate Voronoi
@@ -4629,9 +4634,9 @@ class VoronoiAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
             * positive scalar: divide all response values by this scalar;
             * positive array-like: divide response values componentwise; or
             * ``"cbrt"``: apply a cube-root transform to true and predicted
-            responses before error calculation.
+              responses before error calculation.
 
-        :type cv_scale: float, array-like, str, or None
+        :type cv_scale: float, numpy.typing.ArrayLike, str, or None
 
         :param cv_metric: Cross-validation ranking metric used for both K-fold and
             leave-one-out ranking. Deterministic metrics are the original data response-space
@@ -4640,11 +4645,11 @@ class VoronoiAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
             * ``"rmse"``: root mean squared original data space response error.
             * ``"mae"`` or ``"abs"``: mean absolute original data space response error.
             * ``"sum_abs"``: sum of absolute original data space response errors. This is
-            closest to the error expression used in the KFCV-Voronoi paper.
+              closest to the error expression used in the KFCV-Voronoi paper.
             * ``"nrmse"``: normalized root mean squared original data space response error.
             * ``"nlpd"``: Gaussian-process latent-space negative log predictive density.
-            This requires predictive standard deviations and is only valid for
-            ``regressor_type="Gaussian Process"``.
+              This requires predictive standard deviations and is only valid for
+              ``regressor_type="Gaussian Process"``.
 
         :type cv_metric: str
 
@@ -4667,14 +4672,14 @@ class VoronoiAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
 
         :notes:
             * ``kfold_regions_for_loo`` controls how many high-error K-fold groups pass the
-            global KFCV filter.
+              global KFCV filter.
             * ``loo_seed_candidate_count`` controls how many individual high-error samples are used
-            after the optional leave-one-out refinement step.
+              after the optional leave-one-out refinement step.
             * The actual number of new samples added in a batch may be smaller than
-            ``loo_seed_candidate_count`` if some Voronoi regions produce invalid, duplicate, or
-            out-of-bounds candidate points.
+              ``loo_seed_candidate_count`` if some Voronoi regions produce invalid,
+              duplicate, or out-of-bounds candidate points.
             * For behavior closest to the paper, use ``cv_metric="sum_abs"``.
-            For fold-size-independent ranking, use ``cv_metric="rmse"``.
+              For fold-size-independent ranking, use ``cv_metric="rmse"``.
         """
         check_value_is_nonnegative_integer(kfold_splits, "kfold_splits")
         self._kfold_splits = int(kfold_splits)
@@ -5837,10 +5842,10 @@ class VoronoiTessellation:
         """Find where a ray crosses the convex hull of the boundary.
 
         :param U: Ray direction.
-        :type U: np.ndarray
+        :type U: numpy.ndarray
         
         :param z: Ray origin.
-        :type z: np.ndarray
+        :type z: numpy.ndarray
 
         :return: Closest positive ray intersection with the boundary hull, or ``None``
             if the ray has no positive intersection.
@@ -5993,7 +5998,7 @@ class VoronoiTessellation:
         :param points: New sample point or points to add. A single point
             may be supplied with shape ``(n_dimensions,)``. Multiple points should
             have shape ``(n_points, n_dimensions)``.
-        :type points: array-like
+        :type points: numpy.typing.ArrayLike
 
         :raises TypeError or ValueError: If ``points`` cannot be converted to a
             floating-point NumPy array.
@@ -6381,7 +6386,7 @@ def _extract_response_matrix(model_evals, target_field,
 
     :param interpolation_values: Independent-variable values at which the
         surrogate response is evaluated.
-    :type interpolation_values: array-like or None
+    :type interpolation_values: numpy.typing.ArrayLike or None
 
     :return: Physical response array with shape ``(n_samples, n_qois)``.
     :rtype: numpy.ndarray

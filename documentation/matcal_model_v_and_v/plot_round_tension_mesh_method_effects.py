@@ -5,17 +5,17 @@ Effect of *mesh_method* on simulation results
 .. note::
     Useful Documentation links:
 
-    #. :ref:`Uniaxial Tension Models`
+    #. :ref:`UniaxialTensionModels:Uniaxial Tension Models`
     #. :class:`~matcal.sierra.models.RoundUniaxialTensionModel`
     #. :class:`~matcal.core.objective_results.ObjectiveResults`
     #. :class:`~matcal.core.parameter_studies.ParameterStudy`
-    #. :ref:`304L annealed bar viscoplastic calibrations`
+    #. :ref:`advanced_examples/index:304L annealed bar viscoplastic calibrations`
 
 """
 
 
 #%%
-# As discussed in :ref:`Uniaxial Tension Models`, several meshing options are available
+# As discussed in :ref:`UniaxialTensionModels:Uniaxial Tension Models`, several meshing options are available
 # in MatCal when using these models. Since changing the meshing scheme can result in small
 # changes to the results, we compare the
 # engineering stress-strain curves and objective values 
@@ -27,7 +27,7 @@ Effect of *mesh_method* on simulation results
 #   of element size relative to the gauge radius.
 #
 # This example is an extension of the 
-# :ref:`304L annealed bar viscoplastic calibrations` examples. 
+# :ref:`advanced_examples/index:304L annealed bar viscoplastic calibrations` examples. 
 # We use the calibrated parameters and 
 # the study setup from 
 # that set of examples here. 
@@ -218,7 +218,7 @@ plt.legend()
 # to use *mesh_method* = 1, 2, or 3 for the coarsest mesh as the discretization errors should be much larger 
 # than the results changes due to *mesh_method* alone. However, for the remaining meshes that are better resolved,
 # a consistent value for *mesh_method* should be used. For example, in  
-# :ref:`304L stainless steel mesh and time step convergence`
+# :ref:`advanced_examples/304L_viscoplastic_calibration/plot_304L_d_tension_convergence_study_cluster:304L stainless steel mesh and time step convergence`
 # we use *mesh_method* = 1 for the coarsest mesh and *mesh_method* = 4 for the remaining
 # simulations. Also, *mesh_method* = 5 should be used with caution since the 
 # mesh size transition at the necking region border likely interferes with the 

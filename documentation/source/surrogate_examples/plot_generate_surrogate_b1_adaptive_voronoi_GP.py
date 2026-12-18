@@ -6,7 +6,7 @@ This example demonstrates how to generate a surrogate
 using a MatCal study that performs adaptive sampling
 for training the surrogate.
 This study is a follow-on example to 
-:ref:`Surrogate Generation Example`
+:ref:`surrogate_examples/plot_generate_surrogate_a_standard:Surrogate Generation Example`
 and uses the same boundary value problem from that example.
 The primary difference is that a Matcal adaptive surrogate 
 study is used for surrogate training. 
@@ -14,7 +14,7 @@ In this example we use a :class:`~matcal.core.adaptive_surrogates.VoronoiAdaptiv
 to create the surrogate. 
 
 We re-create the model and parameters from 
-:ref:`Surrogate Generation Example`
+:ref:`surrogate_examples/plot_generate_surrogate_a_standard:Surrogate Generation Example`
 that are needed to perform the study.
 """
 # sphinx_gallery_thumbnail_number = 2

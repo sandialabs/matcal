@@ -239,10 +239,10 @@ class HaltonStudy(ParameterStudy):
         Scale samples to be within defined bounds.
 
         :param samples: samples to be scaled
-        :type samples: np.ndarray of size (nsamples x nfeatures)
+        :type samples: numpy.ndarray of size (nsamples x nfeatures)
 
         :return: scaled samples
-        :type return: np.ndarray of size (nsamples x nfeatures)
+        :type return: numpy.ndarray of size (nsamples x nfeatures)
         """
         return qmc.scale(samples, self.l_bounds, self.u_bounds)
 
@@ -573,11 +573,11 @@ def _solve_for_parameter_covariance(output_covariance,
         directly in a least-squares sense, enforcing symmetry of Sigma_theta.
 
     :param output_covariance: observed/sample residual covariance, Sigma_y.
-    :type output_covariance: np.ndarray
+    :type output_covariance: numpy.ndarray
 
     :param residual_sensitivities: residual sensitivity matrix, A, with shape
         n_outputs x n_parameters.
-    :type residual_sensitivities: np.ndarray
+    :type residual_sensitivities: numpy.ndarray
 
     :param noise_variance: measurement noise variance, sigma^2.
     :type noise_variance: float
@@ -601,7 +601,7 @@ def _solve_for_parameter_covariance(output_covariance,
     :type min_eigenvalue: float
 
     :return: estimated parameter covariance matrix.
-    :rtype: np.ndarray
+    :rtype: numpy.ndarray
 
     :raises ValueError: for an unknown method, or when the problem is under
         determined: for "least_squares", when Sigma_y has too little scatter or
@@ -972,7 +972,7 @@ def _get_log_determinant_of_positive_definite_matrix(
     """Return the log determinant of a positive definite matrix.
 
     :param matrix: symmetric matrix expected to be positive definite.
-    :type matrix: np.ndarray
+    :type matrix: numpy.ndarray
     :return: the log determinant, or ``None`` if the determinant is not
         positive or not finite (the matrix is numerically not positive
         definite).
@@ -1238,11 +1238,11 @@ def sample_multivariate_normal(nsamples, mean, covariance_matrix, seed=None, par
 
     :param mean: the mean value for the parameters. This would be the calibrated 
         value for most MatCal studies.
-    :type mean: Array-like
+    :type mean: numpy.typing.ArrayLike
 
     :param covariance_matrix: parameter covariance matrix from which to generate
         samples from.
-    :type covariance_matrix: Array-like
+    :type covariance_matrix: numpy.typing.ArrayLike
     
     :param seed: an optional seed for the random number generator performing the sampling
     :type seed: int

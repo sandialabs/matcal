@@ -6,12 +6,12 @@ a model from an external
 physics modeling software. MatCal is written to be modular, so any tools taught 
 here can be mixed and matched with tools presented in other examples. 
 This example builds on the work done in the previous section, :ref:`Calibration 
-of Two Different Material Conductivities`. The points discussed in 
+of Two Different Material Conductivities <advanced_examples/user_model_studies/plot_user_supplied_calibration:Calibration of Two Different Material Conductivities>`. The points discussed in 
 this example will be used to elucidate the differences in setup between a 
 calibration study and a sensitivity study. 
 
 If you want more details about particular types of studies please see 
-:ref:`MatCal Studies`. 
+:ref:`MatCal Features and Objects:MatCal Studies`. 
 
 After performing our calibration in the previous example, we want to know 
 how important our 

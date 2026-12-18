@@ -89,7 +89,7 @@ to avoid extrapolating.
     edged. Care must be taken to ensure the extrapolation values are valid.
     We choose parameters for the GMLS algorithm in an effort to make the method robust
     and reliable, however, these parameters may need to be changed depending on the 
-    your data and modeling choices.  See :ref:`Full-field Interpolation Verification`
+    your data and modeling choices.  See :ref:`full_field_verification_examples/plot_a_interpolation_methods_verification:Full-field Interpolation Verification`
     for more information on how these parameters were chosen.
 
 MatCal's GMLS Implementation
@@ -165,7 +165,7 @@ meaningfully interpolate.
 In addition to the point cloud data supplied to these tools, the key values that the user needs to supply to the methods is the 
 order of polynomial to use and the search radius multiplier. The first one is the polynomial order used to approximate the field
 and the other effectively changes the number of reference points used in the local polynomial fit.
-More details about these terms can be found in section :ref:`Full-field Methods Verification`. 
+More details about these terms can be found in section :ref:`Full-field Data Tools:Full-field Methods Verification`. 
 
 MatCal uses GMLS for extrapolation in space. MatCal does not separate its interpolation and extrapolation workflows.
 Keeping the two together means that they share the same polynomial order and search radius. Extrapolation often 

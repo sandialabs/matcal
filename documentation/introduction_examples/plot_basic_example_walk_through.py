@@ -67,7 +67,7 @@ my_calibration = GradientCalibrationStudy(my_parameters)
 my_calibration.set_results_storage_options(results_save_frequency=len(my_parameters)+1)
 
 #%%
-# The central MatCal tool is a study. As discussed in :ref:`MatCal Studies`, 
+# The central MatCal tool is a study. As discussed in :ref:`MatCal Features and Objects:MatCal Studies`, 
 # a study will assess how the parameters 
 # affect a model's response when compared to a set of data using an objective. 
 # In this case, the goal is to calibrate the slope and y-intercept of a line 
@@ -167,7 +167,7 @@ results = my_calibration.launch()
 # MatCal's progress is recorded in "matcal.log", and, if the study encounters 
 # an error, details of the error will be stored there. More information 
 # on MatCal's output and results 
-# can be found at :ref:`Results and Plotting`.
+# can be found at :ref:`MatCal Features and Objects:Results and Plotting`.
 make_standard_plots('time')
 print(f"Print best as results attribute:\n{results.best}")
 print(f"\nAccess and print y0 as attribute from best:\n{results.best.y0}")

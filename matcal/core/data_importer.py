@@ -737,6 +737,7 @@ class BatchDataImporter:
         Values must be either strings or numeric real values.
 
         Optional naming:
+
         - If *no* state information is found in any imported file (i.e., all data sets have
           :class:`~matcal.core.state.SolitaryState`), then providing ``name`` will cause the
           fixed-state name to be used as the state name for the batch-created state.

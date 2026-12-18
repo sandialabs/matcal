@@ -351,13 +351,13 @@ def _poly_basis_nd(points: np.ndarray, order: int) -> np.ndarray:
     ``[1, x, y, x^2, xy, y^2]``.
 
     :param points: Coordinates, shape ``(n_points, n_dims)``.
-    :type points: np.ndarray
+    :type points: numpy.ndarray
 
     :param order: Maximum total polynomial degree.
     :type order: int
 
     :return: Basis matrix, shape ``(n_points, n_basis_terms)``.
-    :rtype: np.ndarray
+    :rtype: numpy.ndarray
     """
     n_pts, n_dim = points.shape
     cols: list = []
@@ -394,10 +394,10 @@ def _build_gmls_weight_matrix(
     ``f``, the interpolated values at targets are ``W @ f``.
 
     :param source_coords: Shape ``(n_sources, n_dims)``.
-    :type source_coords: np.ndarray
+    :type source_coords: numpy.ndarray
 
     :param target_coords: Shape ``(n_targets, n_dims)``.
-    :type target_coords: np.ndarray
+    :type target_coords: numpy.ndarray
 
     :param polynomial_order: Local polynomial order (>= 1).
     :type polynomial_order: int
@@ -536,11 +536,11 @@ class MeshlessMapperGMLS:
 
     :param target_coords: Coordinates of target points where field
         values are desired. Shape ``(n_targets, n_dims)``.
-    :type target_coords: np.ndarray
+    :type target_coords: numpy.ndarray
 
     :param source_coords: Coordinates of source points where field
         values are known. Shape ``(n_sources, n_dims)``.
-    :type source_coords: np.ndarray
+    :type source_coords: numpy.ndarray
 
     :param polynomial_order: Order of the local polynomial basis.
         Must be >= 1 and <= 10.
@@ -683,10 +683,10 @@ class MeshlessMapperGMLS:
 
         :param source_value: Scalar field values at source points.
             Shape ``(n_sources,)``.
-        :type source_value: np.ndarray
+        :type source_value: numpy.ndarray
 
         :return: Interpolated field values at target points.
-        :rtype: np.ndarray
+        :rtype: numpy.ndarray
         """
         n_points = source_value.shape[0]
         if n_points != self._n_source_points:
@@ -784,7 +784,7 @@ def meshless_remapping(
     :param target_points: Two-dimensional array containing the points to be interpolated on.
         each column holding the coordinate, and each row representing a new point. Currently only tested for
         two-dimensional interpolation. Other dimensions may work as well, but should be used with caution.
-    :type target_points: ArrayLike
+    :type target_points: numpy.typing.ArrayLike
 
     :param polynomial_order: The order of polynomial to use for interpolation/extrapolation.
     :type polynomial_order: int
