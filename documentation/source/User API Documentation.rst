@@ -28,6 +28,7 @@ User API Documentation
    matcal.core.state
    matcal.core.study_base
    matcal.core.surrogates
+   matcal.core.variational_inference_study
    matcal.dakota.global_calibration_studies
    matcal.dakota.local_calibration_studies
    matcal.dakota.sensitivity_studies

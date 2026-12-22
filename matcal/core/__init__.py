@@ -28,6 +28,7 @@ from .state import State, SolitaryState, StateCollection
 from .residuals import UserFunctionWeighting, NoiseWeightingFromFile, \
     ConstantFactorWeighting, NoiseWeightingConstant
 from .surrogates import SurrogateGenerator
+from .variational_inference_study import VariationalInferenceStudy
 from .serializer_wrapper import matcal_save, matcal_load
 
 __all__ += ["SparseGridAdaptiveSurrogateStudy", "VoronoiAdaptiveSurrogateStudy"]
@@ -54,5 +55,6 @@ __all__ += ["DirectCurveBasedInterpolatedObjective"]
 __all__ += ["ObjectiveResults", "Objective"]
 __all__ += ['make_standard_plots']
 __all__ += ["SurrogateGenerator"]
+__all__ += ["VariationalInferenceStudy"]
 __all__ += ["matcal_save", "matcal_load"]
 __all__ += ["UserExecutableModel"]

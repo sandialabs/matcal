@@ -8,9 +8,17 @@ from collections import OrderedDict
 import numpy as np
 from scipy.stats import qmc
 
-from matcal.core.data import MaxAbsDataConditioner, DataCollectionStatistics
+from matcal.core.data import MaxAbsDataConditioner
 from matcal.core.logger import initialize_matcal_logger
 from matcal.core.parameter_batch_evaluator import ParameterBatchEvaluator
+from matcal.core.repeat_residuals import (
+    _combine_array_list_into_zero_padded_single_array,  # noqa: F401 (re-export)
+    check_objectives_have_repeatable_residuals,
+    extract_repeat_residual_matrices,
+    maximum_number_of_repeats,
+    residual_hessians_from_hessian,
+    residual_sensitivities_from_gradient,
+)
 from matcal.core.study_base import StudyBase
 from matcal.core.utilities import (check_value_is_real_between_values, 
                                    check_value_is_positive_integer, 
@@ -1032,26 +1040,24 @@ def _assemble_covariance_matrix(variances, correlation_coefficients):
     return Sigma
 
 
-class _LaplaceStudyBase(ParameterStudy):
+class _CenteredFiniteDifferenceStudyBase(ParameterStudy):
+    """Base for studies that evaluate a finite-difference stencil about a
+    user-supplied parameter center, such as the Laplace and variational
+    inference studies."""
 
     def __init__(self, *parameters):
         super().__init__(*parameters)
         self._center = None
         self._finite_difference = None
         self._step_size = None
-
-        self._initial_covariance_method = "least_squares"
-        self._initial_covariance_rcond = 1e-10
-        self._initial_covariance_regularization = 0.0
-        self._initial_covariance_project_to_psd = False
-        self._initial_covariance_min_eigenvalue = _small
-
         self.set_step_size()
 
-    def _check_parameter_sets_populated(self):
+    def _check_parameter_sets_populated(self) -> None:
         if not self._parameter_sets_to_evaluate:
-            raise RuntimeError("The LaplaceStudy has no parameter center defined. "
-                 "Please use the \"set_parameter_center\" method before launching the study.")
+            raise RuntimeError(
+                f"The {self.study_class} has no parameter center defined. "
+                "Please use the \"set_parameter_center\" method before "
+                "launching the study.")
     
     def set_parameter_center(self, **parameters):
         """
@@ -1085,7 +1091,7 @@ class _LaplaceStudyBase(ParameterStudy):
 
     def set_step_size(self, step_size=1e-3):
         """
-        Sets the finite difference step sizes for the LaplaceStudy hessian 
+        Sets the finite difference step sizes for the study hessian 
         and gradient approximations. This is a relative step size.
         Default step size is a relative step of 1e-3. The value must be between
         zero and one.
@@ -1097,6 +1103,53 @@ class _LaplaceStudyBase(ParameterStudy):
         self._step_size=step_size
         if self._finite_difference is not None:
             self._setup_finite_difference()
+
+    def _add_parameter_evaluation(self, **p):
+      super().add_parameter_evaluation(**p)
+
+    def add_parameter_evaluation(self, **parameters):
+        """"""
+        raise self.StudyInputError(
+            f"Users cannot add parameter evaluations to a {self.study_class}.")
+
+    def _get_center_eval_index(self):
+        return 0
+
+    def _gradient(self): 
+        G = self._finite_difference.gradient()
+        return G
+
+    def _get_normalized_weighted_conditioned_residuals(self, model_name, obj_name, eval_index, 
+        flatten=False):
+        batch_objectives = self._batch_results['objectives']
+        eval_model_obj_res = batch_objectives[eval_index][model_name][obj_name]
+        result = eval_model_obj_res.weighted_conditioned_normalized_residuals
+        if flatten:
+            result = eval_model_obj_res.flatten_data_collection(result)
+        return result
+        
+    def _get_parameter_specific_results(self, gradient_key):
+        results = OrderedDict()
+        results[gradient_key]   = self._gradient()
+        results["mean"] = self.mean
+        results = _package_parameter_specific_results(self._parameter_collection, results)
+        return results
+
+    @abstractmethod
+    def _get_finite_difference_evaluation_points(self):
+        """"""
+
+class _LaplaceStudyBase(_CenteredFiniteDifferenceStudyBase):
+    """Base for the Laplace studies: adds the initial covariance estimator
+    options and covariance logging."""
+
+    def __init__(self, *parameters):
+        super().__init__(*parameters)
+        self._initial_covariance_method = "least_squares"
+        self._initial_covariance_rcond = 1e-10
+        self._initial_covariance_regularization = 0.0
+        self._initial_covariance_project_to_psd = False
+        self._initial_covariance_min_eigenvalue = _small
 
     def set_initial_covariance_estimator(self,
                                          method="least_squares",
@@ -1174,33 +1227,6 @@ class _LaplaceStudyBase(ParameterStudy):
         self._initial_covariance_project_to_psd = project_to_psd
         self._initial_covariance_min_eigenvalue = min_eigenvalue
 
-    def _add_parameter_evaluation(self, **p):
-      super().add_parameter_evaluation(**p)
-
-    def add_parameter_evaluation(self, **parameters):
-        """"""
-        raise self.StudyInputError("Users cannot add parameter evaluations to a LaplaceStudy.")
-
-    def _get_center_eval_index(self):
-        return 0
-
-    def _gradient(self): 
-        G = self._finite_difference.gradient()
-        return G
-
-    def _get_raw_residuals(self, model_name, obj_name, eval_index):
-        batch_objectives = self._batch_results['objectives']
-        return batch_objectives[eval_index][model_name][obj_name].residuals
-
-    def _get_normalized_weighted_conditioned_residuals(self, model_name, obj_name, eval_index, 
-        flatten=False):
-        batch_objectives = self._batch_results['objectives']
-        eval_model_obj_res = batch_objectives[eval_index][model_name][obj_name]
-        result = eval_model_obj_res.weighted_conditioned_normalized_residuals
-        if flatten:
-            result = eval_model_obj_res.flatten_data_collection(result)
-        return result
-        
     def _log_total_sensitivity_information(self):
         logger.info("\n")
         logger.info("Parameter center:")
@@ -1210,17 +1236,6 @@ class _LaplaceStudyBase(ParameterStudy):
         init_sigma = (self._results.outcome["estimated_parameter_covariance"])
         logger.info(str(repr(init_sigma)))
         logger.info("\n")
-
-    def _get_parameter_specific_results(self, gradient_key):
-        results = OrderedDict()
-        results[gradient_key]   = self._gradient()
-        results["mean"] = self.mean
-        results = _package_parameter_specific_results(self._parameter_collection, results)
-        return results
-
-    @abstractmethod
-    def _get_finite_difference_evaluation_points(self):
-        """"""
 
     @abstractmethod
     def _get_overall_results(self):
@@ -1317,26 +1332,6 @@ def _package_parameter_specific_results(param_collect, sens_info):
                 out[out_name] = sens_val[param_i]
     return out
 
-
-def _combine_array_list_into_zero_padded_single_array(arrays):
-    max_shape = [0,0]
-    num_resids = 0
-    for array in arrays:
-        current_shape = array.shape
-        max_shape[0] = np.max((max_shape[0], current_shape[0]))
-        max_shape[1] = np.max((max_shape[1], current_shape[1]))
-        num_resids += current_shape[0]
-    
-    combined_array = np.zeros((num_resids, max_shape[1]))
-    current_eval_set_row = 0
-    from copy import deepcopy
-    for array in arrays:
-        start_row = current_eval_set_row
-        end_row = current_eval_set_row+array.shape[0]
-        end_col = array.shape[1]
-        combined_array[start_row:end_row, 0:end_col] = deepcopy(array)
-        current_eval_set_row = end_row
-    return combined_array
 
 class ClassicLaplaceStudy(_LaplaceStudyBase):
     """
@@ -1510,14 +1505,8 @@ class LaplaceStudy(_LaplaceStudyBase):
     def add_evaluation_set(self, model, objectives, data=None, 
                            states=None, data_conditioner_class=MaxAbsDataConditioner):
         super().add_evaluation_set(model, objectives, data, states, data_conditioner_class)
-        for eval_set in self._evaluation_sets.values():
-            for obj_set in eval_set.objective_sets:
-                for obj_name in obj_set.objectives:
-                    obj = obj_set.objectives[obj_name]
-                    more_than_one_qoi = self._check_obj_qois_for_more_than_one_qoi(obj_set, 
-                                                                                   obj_name)
-                    objs_invalid = more_than_one_qoi and not obj.has_independent_field()
-                    self._raise_error_if_objs_invalid(objs_invalid)
+        check_objectives_have_repeatable_residuals(self._evaluation_sets,
+                                                   self.study_class)
 
     def _run_study(self):
         self._check_parameter_sets_populated()
@@ -1536,13 +1525,7 @@ class LaplaceStudy(_LaplaceStudyBase):
     def _get_maximum_number_of_repeats(self) -> int:
         """Return the largest number of repeat data sets for any state of any
         objective; this is the number of repeats in the residual matrix."""
-        repeat_counts = [
-            len(qois[state])
-            for eval_set in self._evaluation_sets.values()
-            for obj_set in eval_set.objective_sets
-            for qois in obj_set.conditioned_experiment_qoi_collection.values()
-            for state in qois]
-        return max(repeat_counts, default=0)
+        return maximum_number_of_repeats(self._evaluation_sets)
 
     def set_noise_estimate(self, noise_estimate=0.0):
         """
@@ -1617,23 +1600,6 @@ class LaplaceStudy(_LaplaceStudyBase):
             logger.info(str(self._results.outcome["objective_hessian_type"]))
             logger.info("\n")
 
-    def _check_obj_qois_for_more_than_one_qoi(self, obj_set, obj_name):
-        more_than_one_qoi = False
-        conditioned_exp_qois = obj_set.conditioned_experiment_qoi_collection[obj_name]
-        for state in conditioned_exp_qois:
-            for data in conditioned_exp_qois[state]:
-                if data.length > 1:
-                    more_than_one_qoi = True
-        return more_than_one_qoi
-
-    def _raise_error_if_objs_invalid(self, objs_invalid):
-        if objs_invalid:
-            raise ValueError(f"The {LaplaceStudy.study_class}Study"
-                            " only accepts residuals/objectives of length 1 or" 
-                            " objectives with independent fields variables"
-                            " so that repeat data can be compared at common" 
-                            " independent variable locations.")
-
     def _study_specific_postprocessing(self):
         total_eval_residual_vecs = self._extract_residual_information_for_processing()
 
@@ -1689,15 +1655,7 @@ class LaplaceStudy(_LaplaceStudyBase):
 
     def _calculate_residual_sensitivities(self, total_eval_residuals):
         self._finite_difference.set_function_values(total_eval_residuals)
-
-        residual_sensitivities = np.atleast_3d(self._gradient())
-
-        # Grab first one from repeats. This is the most populated and since this is 
-        # the derivative of the residuals where the third index is the repeat #, 
-        # the first one is good enough for derivative of the model w.r.t. the parameters.
-        residual_sensitivities = residual_sensitivities.T[0, :, :]
-
-        return residual_sensitivities
+        return residual_sensitivities_from_gradient(self._gradient())
 
     def _calculate_objective_hessian(self, center_resids, residual_sensitivities):
         """
@@ -1796,49 +1754,7 @@ class LaplaceStudy(_LaplaceStudyBase):
                 "set_use_hessian(True) before launch()."
             )
 
-        residual_hessians = np.asarray(self._finite_difference.hessian())
-
-        if residual_hessians.ndim == 4:
-            # Shape:
-            #
-            #     n_parameters x n_parameters x n_residuals x n_repeats
-            #
-            # Use the first repeat, consistent with
-            # _calculate_residual_sensitivities().
-            residual_hessians = residual_hessians[:, :, :, 0]
-
-        elif residual_hessians.ndim == 3:
-            # Shape:
-            #
-            #     n_parameters x n_parameters x n_residuals
-            pass
-
-        elif residual_hessians.ndim == 2:
-            # Scalar residual case:
-            #
-            #     n_parameters x n_parameters
-            #
-            # Convert to:
-            #
-            #     n_parameters x n_parameters x 1
-            residual_hessians = residual_hessians[:, :, np.newaxis]
-
-        else:
-            raise RuntimeError(
-                "Unexpected residual Hessian shape in LaplaceStudy: "
-                f"{residual_hessians.shape}"
-            )
-
-        # Convert from:
-        #
-        #     n_parameters x n_parameters x n_residuals
-        #
-        # to:
-        #
-        #     n_residuals x n_parameters x n_parameters
-        residual_hessians = np.moveaxis(residual_hessians, -1, 0)
-
-        return residual_hessians
+        return residual_hessians_from_hessian(self._finite_difference.hessian())
 
     def _get_center_residual_vector_for_objective_hessian(self, center_resids):
         """
@@ -1941,82 +1857,5 @@ class LaplaceStudy(_LaplaceStudyBase):
         return covariance_results
 
     def _extract_residual_information_for_processing(self):
-        residual_matrices = []
-
-        for eval_index in range(self._results.number_of_evaluations):
-            eval_sub_residual_matrices = []
-
-            for model, eval_set in self._evaluation_sets.items():
-                for obj_set in eval_set.objective_sets:
-                    for obj_name in obj_set.objectives:
-                        resids_dc = self._get_raw_residuals(
-                            model.name,
-                            obj_name,
-                            eval_index
-                        )
-
-                        if obj_set.objectives[obj_name].has_independent_field():
-                            indep_field = obj_set.objectives[obj_name].independent_field
-                            exp_dc = obj_set.data_collection
-                            new_resids = self._get_interpolated_responses(
-                                resids_dc,
-                                exp_dc,
-                                indep_field
-                            )
-                        else:
-                            new_resids = self._get_single_response_set(resids_dc)
-
-                        eval_sub_residual_matrices += new_resids
-
-            _combine_array_method = _combine_array_list_into_zero_padded_single_array
-            total_residual_matrix = _combine_array_method(eval_sub_residual_matrices)
-            residual_matrices.append(np.atleast_2d(total_residual_matrix))
-
-        return residual_matrices
-
-    def _get_interpolated_responses(self, residuals_dc, exp_dc, indep_field):
-        data_stats = DataCollectionStatistics()
-        combined_interpolated_residuals = []
-
-        for state in residuals_dc:
-            register_data_method = (
-                data_stats._interpolate_state_data_to_common_independent_variable
-            )
-
-            interpolated_resids = register_data_method(
-                indep_field,
-                residuals_dc,
-                state,
-                exp_dc
-            )
-
-            interpolated_resids.pop(indep_field)
-
-            for field in interpolated_resids:
-                combined_interpolated_residuals.append(
-                    np.atleast_2d(interpolated_resids[field]).T
-                )
-
-        return combined_interpolated_residuals
-
-    def _get_single_response_set(self, response_dc):
-        combined_responses = []
-
-        for state in response_dc:
-            for field in response_dc.state_common_field_names(state):
-                combined_resids_current_field = []
-
-                for data in response_dc[state]:
-                    if data.length > 1:
-                        raise RuntimeError(
-                            f"Error in {LaplaceStudy.study_class}Study."
-                            " Contact MatCal support"
-                        )
-
-                    combined_resids_current_field.append(data[field][0])
-
-                combined_responses.append(
-                    np.atleast_2d(combined_resids_current_field)
-                )
-
-        return combined_responses
+        return extract_repeat_residual_matrices(self._evaluation_sets,
+                                                self._batch_results["objectives"])

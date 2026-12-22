@@ -39,6 +39,10 @@ MatCal provides the following tools:
 * :class:`~matcal.core.parameter_studies.ClassicLaplaceStudy`: the classic
   Laplace approximation of the posterior of the best fit parameters. It is a
   Gaussian whose covariance comes from the objective Hessian.
+* :class:`~matcal.core.variational_inference_study.VariationalInferenceStudy`:
+  variational inference. It fits a normal, uniform or beta distribution of
+  the parameters, with full or diagonal dependence, to either the embedded
+  error formulation of the Laplace study or the Bayesian posterior.
 * :func:`~matcal.dakota.uncertainty_quantification_studies.DramBayesianCalibrationStudy`:
   Bayesian calibration by MCMC through Dakota. It samples the posterior of
   the best fit parameters.
@@ -81,6 +85,96 @@ Laplace Approximation Theory
 Laplace Approximation Implementation
 ------------------------------------
 .. include:: Laplace_Approximation_Implementation.inc
+
+Variational Inference
+=====================
+
+Variational Inference Overview
+------------------------------
+The
+:class:`~matcal.core.variational_inference_study.VariationalInferenceStudy`
+fits a distribution :math:`q_\phi(\theta)` from a chosen family to the
+parameters by optimizing its variables :math:`\phi`. Like the
+:class:`~matcal.core.parameter_studies.LaplaceStudy`, it starts from a
+calibrated center and repeat data. Unlike the Laplace studies, the family
+need not be Gaussian. Uniform and beta families stay within the parameter
+bounds and can be skewed.
+
+The study combines three choices:
+
+* **Objective** (``set_objective``). ``"embedded_error"`` (the default)
+  answers the embedded Laplace question, the variation of the parameters
+  between repeats. ``"bayesian_posterior"`` answers the classic question,
+  the uncertainty of the best fit parameters.
+* **Forward model** (``set_forward_model``). ``"linear"`` (the default)
+  and ``"quadratic"`` expand the residuals about the center using the
+  gradient or Hessian finite-difference stencil, so they need only
+  :math:`2 n_\theta + 1` or :math:`2 n_\theta^2 + 1` evaluations.
+  ``"direct"`` evaluates the model at every sample during the fit, which
+  is only affordable for inexpensive models and surrogates.
+* **Family** (``set_variational_family``). ``"normal"``, ``"uniform"`` or
+  ``"beta"``, each with ``"full"`` or ``"diagonal"`` dependence. For the
+  uniform and beta families, full dependence joins the marginals with a
+  Gaussian copula.
+
+Variational Inference Theory
+----------------------------
+Write the repeat residuals at the center as
+:math:`\mathbf{r}_k = \mathbf{m}(\theta_c) - \mathbf{y}_k` and the change of
+the model from the center as
+:math:`\mathbf{d}(\theta) = \mathbf{m}(\theta) - \mathbf{m}(\theta_c)`.
+
+For the embedded error objective each repeat comes from its own parameter
+draw, :math:`\mathbf{y}_k = \mathbf{m}(\theta_k) + \eta` with
+:math:`\theta_k \sim q_\phi` and :math:`\eta \sim N(0, \sigma^2 I)`. The
+push forward of :math:`q_\phi` is approximated by a normal distribution
+with the mean :math:`\mu_d` and covariance :math:`\Sigma_d` of
+:math:`\mathbf{d}(\theta)` under :math:`q_\phi`, and the study maximizes
+the average log likelihood of the repeats
+
+.. math::
+
+   L(\phi) = \frac{1}{n_r} \sum_{k=1}^{n_r}
+   \log N\left(-\mathbf{r}_k ;\, \mu_d,\, \Sigma_d + \sigma^2 I\right).
+
+For a linear model and a normal family centered at :math:`\theta_c` this is
+the objective of the fitted covariance of the
+:class:`~matcal.core.parameter_studies.LaplaceStudy`.
+
+For the Bayesian posterior objective all repeats share one parameter value
+and the study maximizes the evidence lower bound
+
+.. math::
+
+   \mathrm{ELBO}(\phi) = E_{q_\phi}\left[\sum_{k=1}^{n_r}
+   \log N\left(\mathbf{r}_k + \mathbf{d}(\theta);\, 0,\, \sigma^2 I\right)
+   + \log p(\theta)\right] + H[q_\phi],
+
+where :math:`H` is the entropy of the family. The prior :math:`p` is flat
+unless one is given with ``set_log_prior``. For the uniform and beta
+families a flat prior equals a uniform prior on the parameter bounds.
+
+Variational Inference Implementation
+------------------------------------
+The expectations are averages over a fixed set of standard normal draws
+(``set_number_of_samples``, default 200, and ``set_seed``). Samples are
+transformed draws: :math:`\theta = \mu + L z` for the normal family, and
+quantile functions of the (copula correlated) normal probabilities for the
+uniform and beta families. With the draws fixed, the objective is a smooth
+deterministic function of :math:`\phi`, which is maximized with L-BFGS-B
+for the linear and quadratic forward models and with Nelder-Mead for the
+direct forward model. Every Nelder-Mead objective evaluation runs one
+batch of model evaluations, so limit it with ``set_maximum_iterations``.
+Samples outside the parameter bounds are evaluated at the nearest bound.
+
+The objectives need a positive noise level, from ``set_noise_estimate`` or
+``set_estimate_noise``. As in the embedded Laplace study, residuals are in
+raw data units under one noise level. The results include the fitted family
+variables (for example ``normal_covariance``, ``uniform_lower_bounds`` or
+``beta_alpha`` and ``copula_correlation``) and the ``mean`` and
+``covariance`` of the family estimated from the draws. Draw samples for
+push-forward studies with
+:meth:`~matcal.core.variational_inference_study.VariationalInferenceStudy.sample_surrogate_posterior`.
 
 Bayesian Calibration
 ====================
@@ -165,6 +259,21 @@ toward the bound at :math:`a = 10`, so they underestimate the standard
 deviation of :math:`a`. For heavy tailed posteriors like this one, use
 chains with effective sample sizes of several thousand.
 
+**Variational families.** For the quadratic model of
+:ref:`uq_verification_examples/plot_d_variational_inference_family_verification:Variational Inference Verification: Family Comparison`,
+whose posterior is strongly correlated, skewed and truncated by a bound,
+the quadratic forward model is exact, so the differences come from the
+families alone. The diagonal families cannot represent the correlation of
+about -0.95 and underestimate the variances by more than a factor of ten.
+With full dependence the uniform and beta families reduce the mean error of
+the Laplace approximation from 12 % to 2-3 % and the marginal :math:`W_1`
+distances by a factor of two to four, and they place no probability outside
+the bounds, where the Laplace approximation places 18 %. All variational
+fits underestimate the spread of the tail, as expected for the reverse
+Kullback-Leibler divergence that the evidence lower bound minimizes, so
+their covariance errors (33 % to 43 %) are larger than that of the Laplace
+approximation (15 %).
+
 QUESO is the current default DRAM library, based on these verification
 tests.
 
@@ -186,6 +295,13 @@ goal is the uncertainty of the best fit parameters, the model is expensive,
 and the posterior is expected to be close to Gaussian. This holds when the
 data constrain all parameters well and the model is not strongly nonlinear
 over the posterior.
+
+Use :class:`~matcal.core.variational_inference_study.VariationalInferenceStudy`
+when a Gaussian is not adequate, for example when samples must stay within
+the parameter bounds or the distribution is skewed, but MCMC is too
+expensive. With the linear or quadratic forward model it costs the same
+evaluations as a Laplace study. Use full dependence unless the parameters are known
+to be nearly independent.
 
 Use :func:`~matcal.dakota.uncertainty_quantification_studies.DramBayesianCalibrationStudy`
 when the goal is the uncertainty of the best fit parameters and the model or
@@ -216,6 +332,15 @@ Issues to be aware of:
    chains with different seeds or the two halves of one chain, and start
    from a calibrated point with a Laplace proposal covariance. Remember that
    the number of samples includes the burn-in.
+#. Variational fits tend to underestimate the spread of the distribution,
+   especially in its tails, and diagonal families underestimate it badly
+   when the parameters are correlated, as seen in
+   :ref:`uq_verification_examples/plot_d_variational_inference_family_verification:Variational Inference Verification: Family Comparison`.
+#. The direct forward model of the variational inference study runs one
+   batch of ``number_of_samples`` model evaluations per objective
+   evaluation. Each evaluation goes through the full MatCal evaluation
+   pipeline, so even a Python model costs seconds per batch, and a fit can
+   take an hour or more. Prefer the quadratic forward model where it is adequate.
 
 Uncertainty Quantification Validation and Template Examples
 ===========================================================

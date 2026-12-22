@@ -20,3 +20,10 @@ grid. They are not meant to be used as templates for user MatCal files.
     A saturating model with sparse, noisy data, for which the posterior is
     curved, skewed and truncated by the bounds. The Laplace approximation
     and both DRAM libraries are compared with the grid posterior.
+
+``plot_d_variational_inference_family_verification.py``
+    A model whose residuals are quadratic in its parameters, with a
+    correlated, skewed posterior truncated by a bound. The normal, uniform
+    and beta families of the variational inference study, with full and
+    diagonal dependence, are compared with the Laplace approximation and
+    the grid posterior.
