@@ -461,7 +461,9 @@ def _build_gmls_weight_matrix(
     2. Every source within that radius is weighted by
        ``(1 - r/h)**2``, so close sources dominate the fit.
     3. A weighted local polynomial least-squares fit gives the
-       interpolation weights.
+       interpolation weights. A target with a zero radius (at least
+       ``n_basis`` sources coincide with it) gets the mean of those
+       coincident sources, as pycompadre gives.
 
     The returned sparse matrix ``W`` has shape
     ``(n_targets, n_sources)`` so that for any source field vector
@@ -473,8 +475,7 @@ def _build_gmls_weight_matrix(
     :param epsilon_multiplier: Radius expansion factor (> 1.0).
     :return: Sparse weight matrix.
     :raises MeshlessMapperGMLS.NeighborDetectionError: If there are fewer
-        sources than basis terms, or a target's nearest sources all
-        coincide with it, so no support radius can be found.
+        sources than basis terms.
     """
     n_basis = comb(source_coords.shape[1] + polynomial_order, polynomial_order)
     tree = cKDTree(source_coords)
@@ -504,18 +505,16 @@ def _gmls_support_radii(
     :param target_coords: Shape ``(n_targets, n_dims)``.
     :param n_basis: Number of polynomial basis terms.
     :param epsilon_multiplier: Radius expansion factor.
-    :return: Radii, shape ``(n_targets,)``.
-    :raises MeshlessMapperGMLS.NeighborDetectionError: If a radius is zero
-        or there are fewer sources than basis terms.
+    :return: Radii, shape ``(n_targets,)``; zero where at least
+        ``n_basis`` sources coincide with the target.
+    :raises MeshlessMapperGMLS.NeighborDetectionError: If there are fewer
+        sources than basis terms.
     """
     if tree.n < n_basis:
         raise MeshlessMapperGMLS.NeighborDetectionError()
     # k is a list so the result is 2-D even for a single target or none.
     distances, _ = tree.query(target_coords, k=[n_basis])
-    radii = distances[:, 0] * epsilon_multiplier
-    if np.any(radii <= 0.0):
-        raise MeshlessMapperGMLS.NeighborDetectionError()
-    return radii
+    return distances[:, 0] * epsilon_multiplier
 
 
 def _gmls_target_weights(
@@ -525,7 +524,9 @@ def _gmls_target_weights(
 
     The weights evaluate, at the target, the kernel-weighted
     least-squares polynomial fit to the neighbor values. Offsets are
-    scaled by the radius, which only improves conditioning.
+    scaled by the radius, which only improves conditioning. With a zero
+    radius the neighbors all coincide with the target, and the weights
+    average them.
 
     :param offsets: Neighbor coordinates minus the target coordinates,
         shape ``(n_neighbors, n_dims)``.
@@ -533,6 +534,8 @@ def _gmls_target_weights(
     :param polynomial_order: Local polynomial order.
     :return: One weight per neighbor, shape ``(n_neighbors,)``.
     """
+    if radius == 0.0:
+        return np.full(offsets.shape[0], 1.0 / offsets.shape[0])
     scaled_offsets = offsets / radius
     distances = np.linalg.norm(scaled_offsets, axis=1)
     kernel = np.clip(1.0 - distances, 0.0, None) ** GMLS_KERNEL_EXPONENT
