@@ -30,7 +30,10 @@ from matcal.full_field.field_mappers import (
     _check_gmls_parameters,
     meshless_remapping,
 )
-from matcal.full_field.field_mappers import _check_pycompadre_available
+from matcal.full_field.field_mappers import (
+    PYCOMPADRE_FALLBACK_WARNING,
+    _check_pycompadre_available,
+)
 import unittest
 from unittest.mock import patch
 from matcal.full_field.shapefunctions import TwoDim4NodeBilinearShapeFunction
@@ -784,6 +787,30 @@ class TestMeshlessMappingScipyBackend(_MeshlessMappingTestBase):
         self._confirm_interp_bad_dim_neighbor_detection_error(
             test_function, n_points, n_dim, poly_order, eps
         )
+
+
+class TestMeshlessMapperGMLSFallbackWarning(MatcalUnitTest):
+    """The automatic scipy fallback is logged as a warning."""
+
+    def setUp(self) -> None:
+        super().setUp(__file__)
+        grid = np.linspace(0.0, 1.0, 6)
+        x, y = np.meshgrid(grid, grid)
+        self._points = np.column_stack([x.ravel(), y.ravel()])
+
+    def _make_mapper(self, backend: str | None) -> MeshlessMapperGMLS:
+        return MeshlessMapperGMLS(self._points, self._points, backend=backend)
+
+    def test_warns_when_pycompadre_cannot_be_imported(self) -> None:
+        target = "matcal.full_field.field_mappers._check_pycompadre_available"
+        no_pycompadre = patch(target, return_value=False)
+        with no_pycompadre, self.assertLogs(level="WARNING") as logs:
+            self._make_mapper(backend=None)
+        self.assertIn(PYCOMPADRE_FALLBACK_WARNING, logs.output[0])
+
+    def test_no_warning_when_scipy_is_requested(self) -> None:
+        with self.assertNoLogs(level="WARNING"):
+            self._make_mapper(backend="scipy")
 
 
 @unittest.skipUnless(

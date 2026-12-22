@@ -333,6 +333,18 @@ def _check_gmls_parameters(polynomial_order, epsilon_multiplier):
         raise SmallSearchRadiusError(epsilon_multiplier)
 
 
+# Logged when pycompadre cannot be imported and MatCal uses its own GMLS. A
+# warning, not info: the two backends can give slightly different mapped
+# fields, which can move a full-field calibration's result.
+PYCOMPADRE_FALLBACK_WARNING = (
+    "pycompadre cannot be imported, so MatCal uses its built-in numpy/scipy "
+    "GMLS for meshless field mapping. Results can differ slightly from "
+    "pycompadre's and it may be slower for large point clouds. Install "
+    "pycompadre for this Python, or pass backend='scipy' to use the "
+    "built-in GMLS without this warning."
+)
+
+
 def _check_pycompadre_available() -> bool:
     """Check if pycompadre is importable."""
     try:
@@ -382,10 +394,7 @@ def _automatic_gmls_backend() -> str:
     """
     if _check_pycompadre_available():
         return "pycompadre"
-    logger.info(
-        "pycompadre is not available; using numpy/scipy GMLS "
-        "fallback. This may be slower for large point clouds."
-    )
+    logger.warning(PYCOMPADRE_FALLBACK_WARNING)
     return "scipy"
 
 
