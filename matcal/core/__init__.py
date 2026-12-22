@@ -7,7 +7,7 @@ from .data import (Data, DataCollection, scale_data_collection, Scaling,
     convert_data_to_dictionary, convert_dictionary_to_data, MaxAbsDataConditioner, 
     AverageAbsDataConditioner, RangeDataConditioner, ReturnPassedDataConditioner, 
     DataCollectionStatistics)
-from .data_analysis import determine_pt2_offset_yield
+from .data_analysis import bootstrap_resample_data_collection, determine_pt2_offset_yield
 from .data_importer import FileData, BatchDataImporter
 from .file_modifications import use_jinja_preprocessor
 from .models import PythonModel, MatCalSurrogateModel, UserExecutableModel
@@ -34,6 +34,7 @@ __all__ += ["SparseGridAdaptiveSurrogateStudy", "VoronoiAdaptiveSurrogateStudy"]
 __all__ += ["ScipyLeastSquaresStudy", "ScipyMinimizeStudy"]
 __all__ += ["use_jinja_preprocessor"]
 __all__ += ["Data", "FileData", "determine_pt2_offset_yield"]
+__all__ += ["bootstrap_resample_data_collection"]
 __all__ += ["MaxAbsDataConditioner", "AverageAbsDataConditioner", "RangeDataConditioner"
             , "ReturnPassedDataConditioner"]
 __all__ += ["DataCollection", "BatchDataImporter", "scale_data_collection", "Scaling", 
