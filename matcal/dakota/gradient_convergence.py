@@ -187,21 +187,40 @@ def method_specific_lines(method: str) -> dict[str, str | float]:
     return dict(_method_settings(method).fixed_lines)
 
 
+# ROL's General > Output Level. At 1 ROL prints its termination status
+# ("Optimization Terminated with Status: ..."), which MatCal reads to report
+# success. Dakota 7.0 prints it only when this is set, whatever Dakota's own
+# output level; Dakota 6.24 printed it either way.
+ROL_OUTPUT_LEVEL = 1
+
+
+def _rol_trust_region_xml(initial_radius: float | None) -> str:
+    if initial_radius is None:
+        return ""
+    radius = f'name="Initial Radius" type="double" value="{initial_radius!r}"'
+    return (
+        '  <ParameterList name="Step">\n'
+        '    <ParameterList name="Trust Region">\n'
+        f"      <Parameter {radius}/>\n"
+        "    </ParameterList>\n"
+        "  </ParameterList>\n"
+    )
+
+
 def rol_options_xml(initial_radius: float | None) -> str:
     """
     :param initial_radius: the trust region radius for ROL's first iteration,
         or None to let ROL choose it.
-    :return: a ROL parameter list for Dakota's ``options_file`` keyword.
+    :return: a ROL parameter list for Dakota's ``options_file`` keyword. It
+        always sets ROL's output level so that ROL reports its termination
+        status.
     """
-    if initial_radius is None:
-        return '<ParameterList name="Inputs">\n</ParameterList>\n'
     return (
         '<ParameterList name="Inputs">\n'
-        '  <ParameterList name="Step">\n'
-        '    <ParameterList name="Trust Region">\n'
-        f'      <Parameter name="Initial Radius" type="double" value="{initial_radius!r}"/>\n'
-        "    </ParameterList>\n"
+        '  <ParameterList name="General">\n'
+        f'    <Parameter name="Output Level" type="int" value="{ROL_OUTPUT_LEVEL}"/>\n'
         "  </ParameterList>\n"
+        f"{_rol_trust_region_xml(initial_radius)}"
         "</ParameterList>\n"
     )
 

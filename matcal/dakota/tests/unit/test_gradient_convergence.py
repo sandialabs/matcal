@@ -327,10 +327,21 @@ class TestRolOptions(MatcalUnitTest):
     def test_other_methods_have_no_specific_lines(self):
         self.assertEqual(method_specific_lines("nl2sol"), {})
 
-    def test_rol_options_xml_without_radius_is_empty_list(self):
+    def test_rol_options_xml_without_radius_sets_no_radius(self):
         root = ElementTree.fromstring(rol_options_xml(None))
         self.assertEqual(root.get("name"), "Inputs")
         self.assertIsNone(root.find(".//Parameter[@name='Initial Radius']"))
+
+    def test_rol_options_xml_sets_output_level_with_and_without_radius(self):
+        # Dakota 7.0's ROL prints its termination status only with an output
+        # level, and MatCal reads that status to report success.
+        for radius in (None, 0.25):
+            with self.subTest(radius=radius):
+                root = ElementTree.fromstring(rol_options_xml(radius))
+                level = root.find(
+                    "./ParameterList[@name='General']/Parameter[@name='Output Level']")
+                self.assertEqual(level.get("type"), "int")
+                self.assertEqual(int(level.get("value")), 1)
 
     def test_rol_options_xml_sets_initial_radius(self):
         root = ElementTree.fromstring(rol_options_xml(0.25))
