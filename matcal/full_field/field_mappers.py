@@ -334,13 +334,13 @@ def _check_gmls_parameters(polynomial_order, epsilon_multiplier):
 
 
 # Logged when pycompadre cannot be imported and MatCal uses its own GMLS. A
-# warning, not info: the two backends can give slightly different mapped
-# fields, which can move a full-field calibration's result.
+# warning, not info, so that a missing pycompadre build is noticed: the
+# built-in GMLS gives the same mapped fields but is slower.
 PYCOMPADRE_FALLBACK_WARNING = (
     "pycompadre cannot be imported, so MatCal uses its built-in numpy/scipy "
-    "GMLS for meshless field mapping. Results can differ slightly from "
-    "pycompadre's and it may be slower for large point clouds. Install "
-    "pycompadre for this Python, or pass backend='scipy' to use the "
+    "GMLS for meshless field mapping. It gives the same results as "
+    "pycompadre's default GMLS but may be slower for large point clouds. "
+    "Install pycompadre for this Python, or pass backend='scipy' to use the "
     "built-in GMLS without this warning."
 )
 
@@ -438,6 +438,11 @@ def _poly_basis_nd(points: np.ndarray, order: int) -> np.ndarray:
     return np.column_stack(cols)
 
 
+# pycompadre's default GMLS weighting kernel is Power with exponent 2:
+# w(r) = (1 - r/h)^2 inside the support radius h, and 0 outside it.
+GMLS_KERNEL_EXPONENT = 2
+
+
 def _build_gmls_weight_matrix(
     source_coords: np.ndarray,
     target_coords: np.ndarray,
@@ -446,15 +451,16 @@ def _build_gmls_weight_matrix(
 ) -> sparse.csr_matrix:
     """Compute a sparse GMLS interpolation weight matrix.
 
-    Replicates pycompadre's radius-based neighbor search:
+    Reproduces pycompadre's default GMLS (``ScalarPointEvaluation``
+    with its default Power kernel and a KNN-sized radius search):
 
-    1. For each target, find the minimum number of source neighbors
-       required to determine a polynomial of the given order.
-    2. Determine the radius to the outermost of those minimum
-       neighbors.
-    3. Expand the radius by *epsilon_multiplier* to gather additional
-       support points.
-    4. Solve a local polynomial least-squares problem to obtain
+    1. For each target, the support radius is the distance to the
+       ``n_basis``-th nearest source (a coincident source counts) times
+       *epsilon_multiplier*, where ``n_basis`` is the number of
+       polynomial basis terms.
+    2. Every source within that radius is weighted by
+       ``(1 - r/h)**2``, so close sources dominate the fit.
+    3. A weighted local polynomial least-squares fit gives the
        interpolation weights.
 
     The returned sparse matrix ``W`` has shape
@@ -462,98 +468,102 @@ def _build_gmls_weight_matrix(
     ``f``, the interpolated values at targets are ``W @ f``.
 
     :param source_coords: Shape ``(n_sources, n_dims)``.
-    :type source_coords: numpy.ndarray
-
     :param target_coords: Shape ``(n_targets, n_dims)``.
-    :type target_coords: numpy.ndarray
-
     :param polynomial_order: Local polynomial order (>= 1).
-    :type polynomial_order: int
-
     :param epsilon_multiplier: Radius expansion factor (> 1.0).
-    :type epsilon_multiplier: float
-
     :return: Sparse weight matrix.
-    :rtype: scipy.sparse.csr_matrix
+    :raises MeshlessMapperGMLS.NeighborDetectionError: If there are fewer
+        sources than basis terms, or a target's nearest sources all
+        coincide with it, so no support radius can be found.
     """
-    n_source = source_coords.shape[0]
-    n_target = target_coords.shape[0]
-    n_dim = source_coords.shape[1]
-
-    # Minimum neighbors = number of polynomial basis terms
-    n_basis = int(comb(n_dim + polynomial_order, polynomial_order))
-
+    n_basis = comb(source_coords.shape[1] + polynomial_order, polynomial_order)
     tree = cKDTree(source_coords)
+    radii = _gmls_support_radii(tree, target_coords, n_basis, epsilon_multiplier)
+    neighbors = tree.query_ball_point(target_coords, radii)
+    weights = [
+        _gmls_target_weights(
+            source_coords[indices] - target_coords[target_index],
+            radii[target_index],
+            polynomial_order,
+        )
+        for target_index, indices in enumerate(neighbors)
+    ]
+    shape = (target_coords.shape[0], source_coords.shape[0])
+    return _assemble_weight_matrix(neighbors, weights, shape)
 
-    # Query n_basis + 1 neighbors so that when a target coincides
-    # with a source the zero-distance point does not collapse the
-    # search radius.
-    k_query = min(n_basis + 1, n_source)
-    dist_min, _ = tree.query(target_coords, k=k_query)
-    if dist_min.ndim == 1:
-        dist_min = dist_min.reshape(n_target, 1)
 
-    # Base radius = distance to farthest of the k_query neighbors
-    min_radius = dist_min[:, -1].copy()
+def _gmls_support_radii(
+    tree: cKDTree,
+    target_coords: np.ndarray,
+    n_basis: int,
+    epsilon_multiplier: float,
+) -> np.ndarray:
+    """Support radius per target, sized as pycompadre's KNN search does.
 
-    # Handle targets coinciding with source points (radius ~ 0)
-    zero_mask = min_radius < 1e-14
-    if np.any(zero_mask):
-        for t_idx in np.where(zero_mask)[0]:
-            nonzero_dists = dist_min[t_idx][dist_min[t_idx] > 1e-14]
-            if len(nonzero_dists) > 0:
-                min_radius[t_idx] = nonzero_dists[-1]
-            else:
-                k_extra = min(n_source, n_basis * 3)
-                d_extra, _ = tree.query(target_coords[t_idx], k=k_extra)
-                nonzero_extra = d_extra[d_extra > 1e-14]
-                if len(nonzero_extra) > 0:
-                    min_radius[t_idx] = nonzero_extra[-1]
-                else:
-                    min_radius[t_idx] = 1.0
+    :param tree: KD-tree of the source coordinates.
+    :param target_coords: Shape ``(n_targets, n_dims)``.
+    :param n_basis: Number of polynomial basis terms.
+    :param epsilon_multiplier: Radius expansion factor.
+    :return: Radii, shape ``(n_targets,)``.
+    :raises MeshlessMapperGMLS.NeighborDetectionError: If a radius is zero
+        or there are fewer sources than basis terms.
+    """
+    if tree.n < n_basis:
+        raise MeshlessMapperGMLS.NeighborDetectionError()
+    # k is a list so the result is 2-D even for a single target or none.
+    distances, _ = tree.query(target_coords, k=[n_basis])
+    radii = distances[:, 0] * epsilon_multiplier
+    if np.any(radii <= 0.0):
+        raise MeshlessMapperGMLS.NeighborDetectionError()
+    return radii
 
-    # Expand by epsilon_multiplier
-    search_radius = min_radius * epsilon_multiplier
 
-    # Find all source points within expanded radius
-    neighbors_list = tree.query_ball_point(target_coords, search_radius)
+def _gmls_target_weights(
+    offsets: np.ndarray, radius: float, polynomial_order: int
+) -> np.ndarray:
+    """Interpolation weights of one target's neighbors.
 
-    # Evaluation vector: polynomial at origin = [1, 0, 0, ...]
-    p_target = np.zeros(n_basis)
-    p_target[0] = 1.0
+    The weights evaluate, at the target, the kernel-weighted
+    least-squares polynomial fit to the neighbor values. Offsets are
+    scaled by the radius, which only improves conditioning.
 
-    rows: list = []
-    cols_list: list = []
-    data: list = []
+    :param offsets: Neighbor coordinates minus the target coordinates,
+        shape ``(n_neighbors, n_dims)``.
+    :param radius: Support radius of the target.
+    :param polynomial_order: Local polynomial order.
+    :return: One weight per neighbor, shape ``(n_neighbors,)``.
+    """
+    scaled_offsets = offsets / radius
+    distances = np.linalg.norm(scaled_offsets, axis=1)
+    kernel = np.clip(1.0 - distances, 0.0, None) ** GMLS_KERNEL_EXPONENT
+    root_kernel = np.sqrt(kernel)
+    weighted_basis = root_kernel[:, None] * _poly_basis_nd(
+        scaled_offsets, polynomial_order
+    )
+    # Row 0 of the pseudo-inverse evaluates the fit's constant term, which
+    # is the fitted value at the target (the origin of the offsets).
+    return np.linalg.pinv(weighted_basis)[0] * root_kernel
 
-    for t_idx in range(n_target):
-        nbr_idx = np.asarray(neighbors_list[t_idx], dtype=int)
 
-        # Fallback to KNN if radius search found too few
-        if len(nbr_idx) < n_basis:
-            _, nbr_idx_knn = tree.query(target_coords[t_idx], k=min(n_basis, n_source))
-            nbr_idx = np.asarray(nbr_idx_knn, dtype=int).ravel()
+def _assemble_weight_matrix(
+    neighbors: list,
+    weights: list[np.ndarray],
+    shape: tuple[int, int],
+) -> sparse.csr_matrix:
+    """Assemble per-target neighbor weights into a sparse matrix.
 
-        # Shift to target-centered coordinates
-        shifted = source_coords[nbr_idx] - target_coords[t_idx]
-
-        # Local polynomial basis at shifted neighbors
-        P = _poly_basis_nd(shifted, polynomial_order)
-
-        # Weights: w = p_target^T @ (P^T P)^{-1} @ P^T
-        PtP = P.T @ P
-        try:
-            weights = p_target @ np.linalg.solve(PtP, P.T)
-        except np.linalg.LinAlgError:
-            weights = p_target @ np.linalg.lstsq(PtP, P.T, rcond=None)[0]
-
-        for i, w in enumerate(weights):
-            if abs(w) > 1e-15:
-                rows.append(t_idx)
-                cols_list.append(nbr_idx[i])
-                data.append(w)
-
-    return sparse.csr_matrix((data, (rows, cols_list)), shape=(n_target, n_source))
+    :param neighbors: Source indices of each target's neighbors.
+    :param weights: Weights matching *neighbors*, one array per target.
+    :param shape: ``(n_targets, n_sources)``.
+    :return: Sparse weight matrix without explicit zeros.
+    """
+    counts = [len(indices) for indices in neighbors]
+    rows = np.repeat(np.arange(len(neighbors)), counts)
+    columns = np.array([index for indices in neighbors for index in indices], int)
+    values = np.concatenate(weights) if weights else np.empty(0)
+    matrix = sparse.csr_matrix((values, (rows, columns)), shape=shape)
+    matrix.eliminate_zeros()
+    return matrix
 
 
 class _KokkosLifecycleManager:

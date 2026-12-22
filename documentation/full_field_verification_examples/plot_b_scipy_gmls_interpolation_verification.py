@@ -5,10 +5,10 @@ In this example, we use an analytical function
 to test and verify MatCal's built-in numpy/scipy GMLS
 implementation by explicitly selecting the ``"scipy"`` backend.
 
-The built-in implementation uses the same radius-based neighbor
-search and local polynomial least-squares approach as pycompadre,
-but relies only on numpy, scipy, and their ``cKDTree`` and sparse
-matrix utilities.  This example follows the same verification
+The built-in implementation reproduces pycompadre's default GMLS:
+the same radius-based neighbor search and kernel-weighted local
+polynomial least-squares fit, but relying only on numpy, scipy, and
+their ``cKDTree`` and sparse matrix utilities.  This example follows the same verification
 procedure as :ref:`sphx_glr_full_field_verification_examples_plot_a_interpolation_methods_verification.py`
 to demonstrate that the scipy backend produces equivalent
 results.

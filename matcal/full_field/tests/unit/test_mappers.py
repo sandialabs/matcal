@@ -32,7 +32,9 @@ from matcal.full_field.field_mappers import (
 )
 from matcal.full_field.field_mappers import (
     PYCOMPADRE_FALLBACK_WARNING,
+    _build_gmls_weight_matrix,
     _check_pycompadre_available,
+    _gmls_target_weights,
 )
 import unittest
 from unittest.mock import patch
@@ -811,6 +813,91 @@ class TestMeshlessMapperGMLSFallbackWarning(MatcalUnitTest):
     def test_no_warning_when_scipy_is_requested(self) -> None:
         with self.assertNoLogs(level="WARNING"):
             self._make_mapper(backend="scipy")
+
+
+class TestBuiltInGMLSWeights(MatcalUnitTest):
+    """The built-in GMLS uses pycompadre's kernel-weighted fit."""
+
+    def setUp(self) -> None:
+        super().setUp(__file__)
+
+    def test_weights_solve_the_kernel_weighted_least_squares(self) -> None:
+        offsets = np.array([[-1.0], [1.0], [3.0]])
+        radius = 4.0
+        kernel = (1.0 - np.abs(offsets[:, 0]) / radius) ** 2
+        basis = np.column_stack([np.ones(3), offsets[:, 0] / radius])
+        normal = basis.T @ np.diag(kernel)
+        expected = np.linalg.solve(normal @ basis, normal)[0]
+        weights = _gmls_target_weights(offsets, radius, 1)
+        self.assert_close_arrays(expected, weights)
+
+    def test_source_on_the_support_radius_gets_no_weight(self) -> None:
+        offsets = np.array([[-1.0], [0.5], [2.0]])
+        weights = _gmls_target_weights(offsets, 2.0, 1)
+        self.assertEqual(0.0, weights[2])
+
+    def test_radius_comes_from_the_basis_size_nearest_source(self) -> None:
+        sources = np.array([[0.0], [1.0], [2.5], [10.0]])
+        matrix = _build_gmls_weight_matrix(sources, np.array([[0.0]]), 1, 3.0)
+        # Two basis terms, so h = 3 * |1 - 0|: x = 2.5 is inside, 10 outside.
+        self.assertEqual([0, 1, 2], sorted(matrix.indices))
+
+    def test_reproduces_a_quadratic_on_coincident_points(self) -> None:
+        points = np.random.default_rng(1).uniform(0.0, 1.0, (60, 2))
+        values = 1.0 + points[:, 0] ** 2 - 3.0 * points[:, 0] * points[:, 1]
+        matrix = _build_gmls_weight_matrix(points, points, 2, 2.0)
+        self.assert_close_arrays(values, matrix @ values)
+
+    def test_no_targets_gives_an_empty_matrix(self) -> None:
+        sources = np.random.default_rng(2).uniform(0.0, 1.0, (10, 2))
+        matrix = _build_gmls_weight_matrix(sources, np.empty((0, 2)), 1, 2.0)
+        self.assertEqual((0, 10), matrix.shape)
+
+    def test_too_few_sources_raises_neighbor_detection_error(self) -> None:
+        sources = np.random.default_rng(3).uniform(0.0, 1.0, (5, 2))
+        with self.assertRaises(MeshlessMapperGMLS.NeighborDetectionError):
+            _build_gmls_weight_matrix(sources, sources, 2, 2.0)
+
+    def test_duplicate_sources_raise_neighbor_detection_error(self) -> None:
+        sources = np.zeros((4, 2))
+        with self.assertRaises(MeshlessMapperGMLS.NeighborDetectionError):
+            _build_gmls_weight_matrix(sources, sources[:1], 1, 2.0)
+
+
+@unittest.skipUnless(
+    _check_pycompadre_available(),
+    "pycompadre not installed",
+)
+class TestBuiltInGMLSMatchesPycompadre(MatcalUnitTest):
+    """The scipy and pycompadre backends map fields identically."""
+
+    def setUp(self) -> None:
+        super().setUp(__file__)
+        rng = np.random.default_rng(0)
+        grid = np.linspace(0.0, 1.0, 21)
+        x, y = np.meshgrid(grid, grid)
+        self._sources = np.column_stack([x.ravel(), y.ravel()])
+        self._sources += rng.normal(0.0, 0.003, self._sources.shape)
+        self._other_targets = rng.uniform(0.05, 0.95, (100, 2))
+        self._values = np.sin(3.0 * self._sources[:, 0]) * self._sources[:, 1]
+
+    def _assert_backends_match(self, targets: np.ndarray, order: int) -> None:
+        mapped = {}
+        for backend in ("scipy", "pycompadre"):
+            mapper = MeshlessMapperGMLS(
+                targets, self._sources, order, 2.0, backend=backend
+            )
+            mapped[backend] = mapper.map(self._values)
+            mapper.finish()
+        self.assert_close_arrays(
+            mapped["pycompadre"], mapped["scipy"], atol=1e-11, rtol=1e-10
+        )
+
+    def test_match_on_coincident_points(self) -> None:
+        self._assert_backends_match(self._sources, 2)
+
+    def test_match_between_points(self) -> None:
+        self._assert_backends_match(self._other_targets, 1)
 
 
 @unittest.skipUnless(
