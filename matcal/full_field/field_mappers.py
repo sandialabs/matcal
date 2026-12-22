@@ -343,6 +343,65 @@ def _check_pycompadre_available() -> bool:
         return False
 
 
+def _select_gmls_backend(backend: str | None) -> str:
+    """Return the GMLS backend to use for a requested *backend*.
+
+    :param backend: ``"pycompadre"``, ``"scipy"``, or ``None`` to use
+        pycompadre when it can be imported and scipy otherwise.
+    :return: ``"pycompadre"`` or ``"scipy"``.
+    :raises ValueError: If *backend* is not one of the above.
+    :raises ImportError: If pycompadre is requested but not importable.
+    """
+    if backend == "scipy":
+        return backend
+    if backend == "pycompadre":
+        _require_pycompadre()
+        return backend
+    if backend is not None:
+        raise ValueError(
+            f"Unknown backend {backend!r}. Must be 'pycompadre', 'scipy', or None."
+        )
+    return _automatic_gmls_backend()
+
+
+def _require_pycompadre() -> None:
+    """Raise if pycompadre cannot be imported.
+
+    :raises ImportError: If pycompadre is not importable.
+    """
+    if not _check_pycompadre_available():
+        raise ImportError(
+            "backend='pycompadre' was requested but pycompadre is not installed."
+        )
+
+
+def _automatic_gmls_backend() -> str:
+    """Return pycompadre if it can be imported, else log and return scipy.
+
+    :return: ``"pycompadre"`` or ``"scipy"``.
+    """
+    if _check_pycompadre_available():
+        return "pycompadre"
+    logger.info(
+        "pycompadre is not available; using numpy/scipy GMLS "
+        "fallback. This may be slower for large point clouds."
+    )
+    return "scipy"
+
+
+def _as_point_array(coords: np.ndarray) -> np.ndarray:
+    """Return *coords* as a float array of shape ``(n_points, n_dims)``.
+
+    :param coords: Point coordinates; arrays with more than two
+        dimensions are flattened to one point per row.
+    :return: The coordinates as a 2-D float array.
+    """
+    points = np.asarray(coords, dtype=float)
+    if points.ndim > 2:
+        points = points.reshape(-1, points.shape[-1])
+    return points
+
+
 def _poly_basis_nd(points: np.ndarray, order: int) -> np.ndarray:
     """Build polynomial basis matrix for n-dimensional points.
 
@@ -576,37 +635,16 @@ class MeshlessMapperGMLS:
         backend: str | None = None,
     ) -> None:
         _check_gmls_parameters(polynomial_order, epsilon_multiplier)
-
-        if backend is not None and backend not in ("pycompadre", "scipy"):
-            raise ValueError(
-                f"Unknown backend {backend!r}. "
-                "Must be 'pycompadre', 'scipy', or None."
-            )
-
-        source_coords = np.asarray(source_coords, dtype=float)
-        target_coords = np.asarray(target_coords, dtype=float)
-        if source_coords.ndim > 2:
-            source_coords = source_coords.reshape(-1, source_coords.shape[-1])
-        if target_coords.ndim > 2:
-            target_coords = target_coords.reshape(-1, target_coords.shape[-1])
+        self._backend: str = _select_gmls_backend(backend)
+        source_coords = _as_point_array(source_coords)
+        target_coords = _as_point_array(target_coords)
 
         self._n_source_points: int = source_coords.shape[0]
         self._weight_matrix: sparse.csr_matrix | None = None
         self._pycompadre_gmls = None
         self._pycompadre_helper = None
 
-        use_pycompadre = backend == "pycompadre" or (
-            backend is None and _check_pycompadre_available()
-        )
-
-        if backend == "pycompadre" and not _check_pycompadre_available():
-            raise ImportError(
-                "backend='pycompadre' was requested but pycompadre " "is not installed."
-            )
-
-        if use_pycompadre:
-            # --- pycompadre path ---
-            self._backend = "pycompadre"
+        if self._backend == "pycompadre":
             _KokkosLifecycleManager.ensure_initialized()
             self._init_pycompadre(
                 source_coords,
@@ -616,13 +654,6 @@ class MeshlessMapperGMLS:
                 number_of_batches,
             )
         else:
-            # --- numpy/scipy path ---
-            self._backend = "scipy"
-            if backend is None:
-                logger.info(
-                    "pycompadre is not available; using numpy/scipy GMLS "
-                    "fallback. This may be slower for large point clouds."
-                )
             self._weight_matrix = _build_gmls_weight_matrix(
                 source_coords,
                 target_coords,
