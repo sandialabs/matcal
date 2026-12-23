@@ -7,6 +7,7 @@ import numpy as np
 import unittest
 from unittest.mock import patch
 
+from matcal.core import adaptive_surrogates as adaptive_surrogates_module
 from matcal.core.adaptive_surrogates import (
     _apply_axis_limits,
     _apply_axis_scales,
@@ -67,6 +68,7 @@ from matcal.core.objective import SimulationResultsSynchronizer
 from matcal.core.models import PythonModel
 from matcal.core.parameters import Parameter
 from matcal.core.parameter_studies import HaltonStudy
+from matcal.core.portable_sparse_grid import PortableSparseGridFitResult
 from matcal.core.qoi_extractor import UserDefinedExtractor, InterpolatingExtractor
 from matcal.core.serializer_wrapper import matcal_load
 from matcal.core.study_base import StudyBase, StudyResults
@@ -4618,6 +4620,41 @@ class TestSparseGridAdaptiveSurrogateStudy(
         results = self.study.launch()
         self.assertFalse(os.path.exists("test_samples"))
         self.assertIsInstance(self.study.surrogate, SparseGridAdaptiveSurrogate)
+
+    def _launch_small_sparse_grid_study(self, basis_type):
+        self.study.set_independent_variable("x", np.linspace(0.0, 1.0, 4))
+        self.study.set_target_field_name("y")
+        self.study.set_max_training_samples(1)
+        self.study.set_number_of_test_samples(1)
+        self.study.set_sparse_grid_basis(basis_type=basis_type)
+        self.study.add_evaluation_set(light_model)
+        self.study.launch()
+        return matcal_load("light_model_sparse_grid_surrogate.joblib")
+
+    @unittest.skipIf(not HAS_PYAPPROX,
+                 "pyapprox not installed – skipping pyapprox‑dependent tests")
+    def test_lagrange_study_saves_portable_surrogates(self):
+        saved = self._launch_small_sparse_grid_study("lagrange")
+        for surrogate in (self.study.surrogate, saved):
+            retained = list(surrogate.stored_surrogates.values())
+            self.assertTrue(retained)
+            for result in retained:
+                self.assertIsInstance(result, PortableSparseGridFitResult)
+        np.testing.assert_allclose(
+            saved(p1=0.5, p2=0.0)["y"], self.study.surrogate(p1=0.5, p2=0.0)["y"]
+        )
+
+    @unittest.skipIf(not HAS_PYAPPROX,
+                 "pyapprox not installed – skipping pyapprox‑dependent tests")
+    def test_piecewise_study_keeps_pyapprox_results_and_warns(self):
+        with patch.object(adaptive_surrogates_module.logger, "warning") as warning:
+            self._launch_small_sparse_grid_study("piecewise")
+        self.assertTrue(
+            any("'piecewise' basis" in str(call) for call in warning.call_args_list)
+        )
+        for result in self.study.surrogate.stored_surrogates.values():
+            self.assertNotIsInstance(result, PortableSparseGridFitResult)
+
     # -------------------------
     # Validation / API errors
     # -------------------------

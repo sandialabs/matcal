@@ -21,6 +21,7 @@ User API Documentation
    matcal.core.plotting
    matcal.core.parameters
    matcal.core.parameter_studies
+   matcal.core.portable_sparse_grid
    matcal.core.qoi_extractor
    matcal.core.residuals
    matcal.core.serializer_wrapper

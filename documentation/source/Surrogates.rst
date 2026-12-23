@@ -1063,8 +1063,18 @@ The sparse-grid study stores its adaptive history in a
 :class:`matcal.core.adaptive_surrogates.SparseGridAdaptiveSurrogate`, which is a
 subclass of :class:`~matcal.core.adaptive_surrogates.AdaptiveSurrogate`. This
 wrapper converts MatCal-style parameter inputs into the orientation expected by
-PyApprox and packages sparse-grid predictions into the same field-based format
-used by other MatCal surrogates.
+the sparse grid and packages sparse-grid predictions into the same field-based
+format used by other MatCal surrogates.
+
+With the default Lagrange basis, each retained sparse grid is stored as a
+:class:`~matcal.core.portable_sparse_grid.PortableSparseGridFitResult`: the
+same interpolant held in plain NumPy arrays. A saved surrogate therefore loads
+and evaluates without PyApprox and keeps working when PyApprox changes. Its
+``surrogate``, ``indices``, ``coefficients``, ``nsamples``, ``nsteps``,
+``error`` and ``converged`` attributes match those of the PyApprox fit result.
+Surrogates with the piecewise basis are still stored as PyApprox fit results,
+so loading them needs a compatible PyApprox version; the study logs a warning
+when it trains one.
 
 Because sparse-grid surrogates are not built with
 :class:`~matcal.core.surrogates.SurrogateGenerator`, the following fixed-sample
@@ -1079,10 +1089,14 @@ surrogate options do not apply:
 Sparse-grid evaluation performance
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-PyApprox evaluates sparse-grid surrogates with parallel kernels compiled by
+Sparse grids with the Lagrange basis are evaluated by MatCal with NumPy
+matrix products, so numba settings do not affect them.
+
+PyApprox evaluates its own sparse grids during training and when evaluating
+piecewise-basis surrogates. It uses parallel kernels compiled by
 `numba <https://numba.pydata.org>`_ when numba is installed. Without numba,
 PyApprox falls back to a much slower NumPy implementation, so install numba
-when using sparse-grid surrogates.
+when training sparse-grid surrogates.
 
 A sparse-grid surrogate is evaluated one subspace at a time, and a large
 surrogate can contain thousands of subspaces. Each subspace evaluation is a
