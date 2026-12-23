@@ -15,6 +15,7 @@ from matcal.core.adaptive_surrogates import (
     _assign_points_to_nearest_seed,
     _calculate_cv_error,
     _calculate_surrogate_latent_nlpd,
+    _check_piecewise_degree,
     _create_ghost_points,
     _error_units_for_type,
     _evaluate_kfold_cv_splits,
@@ -49,6 +50,8 @@ from matcal.core.adaptive_surrogates import (
     _remove_invalid_rows,
     _select_farthest_point,
     _setup_pyapprox_adaptive_sparse_grid_fitter,
+    _normalized_sparse_grid_basis_type,
+    _validated_sparse_grid_bounds,
     _validate_error_statistic,
     _validate_surrogate_generator_regressor_type,
     _validate_surrogate_storage_options,
@@ -4792,6 +4795,53 @@ class TestSetupPyapproxAdaptiveSparseGridFitter(MatcalUnitTest):
     def test_invalid_bounds_raise_value_error(self) -> None:
         with self.assertRaises(ValueError):
             _setup_pyapprox_adaptive_sparse_grid_fitter(2, [[1.0, 0.0], [0.0, 1.0]])
+
+    def test_wrongly_shaped_bounds_raise_value_error(self) -> None:
+        with self.assertRaises(ValueError):
+            _setup_pyapprox_adaptive_sparse_grid_fitter(3, [[0.0, 1.0], [0.0, 1.0]])
+
+    def test_unknown_basis_type_raises_value_error(self) -> None:
+        with self.assertRaises(ValueError):
+            _setup_pyapprox_adaptive_sparse_grid_fitter(
+                2, [[0.0, 1.0], [0.0, 1.0]], basis_type="spline"
+            )
+
+    def test_invalid_piecewise_degree_raises_value_error(self) -> None:
+        with self.assertRaises(ValueError):
+            _setup_pyapprox_adaptive_sparse_grid_fitter(
+                2,
+                [[0.0, 1.0], [0.0, 1.0]],
+                basis_type="piecewise",
+                piecewise_degree=4,
+            )
+
+
+class TestSparseGridSetupValidationHelpers(MatcalUnitTest):
+    def setUp(self) -> None:
+        super().setUp(__file__)
+
+    def test_validated_bounds_are_float_array(self) -> None:
+        bounds = _validated_sparse_grid_bounds([[0, 1], [2, 5]], 2)
+        np.testing.assert_array_equal(bounds, [[0.0, 1.0], [2.0, 5.0]])
+        self.assertEqual(bounds.dtype, float)
+
+    def test_validated_bounds_reject_shape_and_order(self) -> None:
+        with self.assertRaises(ValueError):
+            _validated_sparse_grid_bounds([[0.0, 1.0]], 2)
+        with self.assertRaises(ValueError):
+            _validated_sparse_grid_bounds([[1.0, 1.0]], 1)
+
+    def test_basis_type_is_normalized(self) -> None:
+        self.assertEqual(_normalized_sparse_grid_basis_type(" Piecewise "), "piecewise")
+        with self.assertRaises(ValueError):
+            _normalized_sparse_grid_basis_type("spline")
+
+    def test_piecewise_degree_check(self) -> None:
+        for degree in (1, 2, 3):
+            _check_piecewise_degree(degree)
+        for degree in (0, 4):
+            with self.assertRaises(ValueError):
+                _check_piecewise_degree(degree)
 
 
 @unittest.skipIf(

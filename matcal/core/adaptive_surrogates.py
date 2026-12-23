@@ -673,6 +673,57 @@ def _reduce_voronoi_candidates(
     return candidates[:batch_size]
 
 
+def _validated_sparse_grid_bounds(bounds, n_parameters: int) -> np.ndarray:
+    """
+    Return sparse-grid parameter bounds as a float array after checking them.
+
+    :param bounds: Lower and upper bound of each parameter.
+    :type bounds: numpy.typing.ArrayLike
+    :param n_parameters: Number of parameters.
+    :return: Bounds with shape ``(n_parameters, 2)``.
+    :raises ValueError: If the shape is wrong or an upper bound is not greater
+        than its lower bound.
+    """
+    bounds = np.asarray(bounds, dtype=float)
+    expected_shape = (n_parameters, 2)
+    if bounds.shape != expected_shape:
+        raise ValueError(
+            f"bounds must have shape {expected_shape}. Received {bounds.shape}."
+        )
+    if np.any(bounds[:, 1] <= bounds[:, 0]):
+        raise ValueError(
+            "Each parameter upper bound must be greater than its lower bound."
+        )
+    return bounds
+
+
+def _normalized_sparse_grid_basis_type(basis_type: str) -> str:
+    """
+    Return the lower-case, stripped sparse-grid basis type after checking it.
+
+    :param basis_type: ``"lagrange"`` or ``"piecewise"``, in any case.
+    :return: The normalized basis type.
+    :raises ValueError: If the basis type is not supported.
+    """
+    basis_type = basis_type.lower().strip()
+    if basis_type not in ("lagrange", "piecewise"):
+        raise ValueError(
+            f"basis_type must be 'lagrange' or 'piecewise'. Got '{basis_type}'."
+        )
+    return basis_type
+
+
+def _check_piecewise_degree(piecewise_degree: int) -> None:
+    """
+    Check the polynomial degree of a piecewise sparse-grid basis.
+
+    :param piecewise_degree: Degree of the local polynomials.
+    :raises ValueError: If the degree is not 1, 2 or 3.
+    """
+    if piecewise_degree not in (1, 2, 3):
+        raise ValueError("piecewise_degree must be 1, 2, or 3")
+
+
 def _setup_pyapprox_adaptive_sparse_grid_fitter(
     n_parameters: int,
     bounds,
@@ -720,28 +771,12 @@ def _setup_pyapprox_adaptive_sparse_grid_fitter(
 
     bkd = NumpyBkd()
 
-    bounds = np.asarray(bounds, dtype=float)
-    expected_shape = (n_parameters, 2)
-    if bounds.shape != expected_shape:
-        raise ValueError(
-            f"bounds must have shape {expected_shape}. Received {bounds.shape}."
-        )
-
-    if np.any(bounds[:, 1] <= bounds[:, 0]):
-        raise ValueError(
-            "Each parameter upper bound must be greater than its lower bound."
-        )
-
+    bounds = _validated_sparse_grid_bounds(bounds, n_parameters)
     marginals = [
         UniformMarginal(float(bounds[ii, 0]), float(bounds[ii, 1]), bkd)
         for ii in range(n_parameters)
     ]
-
-    basis_type = basis_type.lower().strip()
-    if basis_type not in ("lagrange", "piecewise"):
-        raise ValueError(
-            f"basis_type must be 'lagrange' or 'piecewise'. Got '{basis_type}'."
-        )
+    basis_type = _normalized_sparse_grid_basis_type(basis_type)
 
     if basis_type == "lagrange":
         factories = [
@@ -750,9 +785,7 @@ def _setup_pyapprox_adaptive_sparse_grid_fitter(
         ]
         growth = ClenshawCurtisGrowthRule()
     else:
-        if piecewise_degree not in (1, 2, 3):
-            raise ValueError("piecewise_degree must be 1, 2, or 3")
-
+        _check_piecewise_degree(piecewise_degree)
         basis_class = {
             1: PiecewiseLinear,
             2: PiecewiseQuadratic,
