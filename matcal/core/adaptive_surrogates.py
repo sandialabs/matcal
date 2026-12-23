@@ -5,10 +5,12 @@ from collections import OrderedDict
 import copy
 import numpy as np
 import os
+from typing import Any
 
 from matcal.core.logger import initialize_matcal_logger
 from matcal.core.objective import SimulationResultsSynchronizer
 from matcal.core.parameter_studies import HaltonStudy
+from matcal.core.portable_sparse_grid import portable_sparse_grid_from_pyapprox
 from matcal.core.qoi_extractor import UserDefinedExtractor
 from matcal.core.state import State
 from matcal.core.study_base import StudyResults
@@ -673,6 +675,57 @@ def _reduce_voronoi_candidates(
     return candidates[:batch_size]
 
 
+def _validated_sparse_grid_bounds(bounds, n_parameters: int) -> np.ndarray:
+    """
+    Return sparse-grid parameter bounds as a float array after checking them.
+
+    :param bounds: Lower and upper bound of each parameter.
+    :type bounds: numpy.typing.ArrayLike
+    :param n_parameters: Number of parameters.
+    :return: Bounds with shape ``(n_parameters, 2)``.
+    :raises ValueError: If the shape is wrong or an upper bound is not greater
+        than its lower bound.
+    """
+    bounds = np.asarray(bounds, dtype=float)
+    expected_shape = (n_parameters, 2)
+    if bounds.shape != expected_shape:
+        raise ValueError(
+            f"bounds must have shape {expected_shape}. Received {bounds.shape}."
+        )
+    if np.any(bounds[:, 1] <= bounds[:, 0]):
+        raise ValueError(
+            "Each parameter upper bound must be greater than its lower bound."
+        )
+    return bounds
+
+
+def _normalized_sparse_grid_basis_type(basis_type: str) -> str:
+    """
+    Return the lower-case, stripped sparse-grid basis type after checking it.
+
+    :param basis_type: ``"lagrange"`` or ``"piecewise"``, in any case.
+    :return: The normalized basis type.
+    :raises ValueError: If the basis type is not supported.
+    """
+    basis_type = basis_type.lower().strip()
+    if basis_type not in ("lagrange", "piecewise"):
+        raise ValueError(
+            f"basis_type must be 'lagrange' or 'piecewise'. Got '{basis_type}'."
+        )
+    return basis_type
+
+
+def _check_piecewise_degree(piecewise_degree: int) -> None:
+    """
+    Check the polynomial degree of a piecewise sparse-grid basis.
+
+    :param piecewise_degree: Degree of the local polynomials.
+    :raises ValueError: If the degree is not 1, 2 or 3.
+    """
+    if piecewise_degree not in (1, 2, 3):
+        raise ValueError("piecewise_degree must be 1, 2, or 3")
+
+
 def _setup_pyapprox_adaptive_sparse_grid_fitter(
     n_parameters: int,
     bounds,
@@ -704,7 +757,7 @@ def _setup_pyapprox_adaptive_sparse_grid_fitter(
         ClenshawCurtisLagrangeFactory,
         PiecewiseFactory,
     )
-    from pyapprox.surrogates.affine.indices import (
+    from pyapprox.multiindex import (
         ClenshawCurtisGrowthRule,
         CubicNestedGrowthRule,
         MaxLevelCriteria,
@@ -712,7 +765,7 @@ def _setup_pyapprox_adaptive_sparse_grid_fitter(
     from pyapprox.surrogates.sparsegrids.error_indicators import (
         L2SurplusIndicator,
     )
-    from pyapprox.surrogates.affine.univariate.piecewisepoly import (
+    from pyapprox.polynomials.univariate.piecewisepoly import (
         PiecewiseCubic,
         PiecewiseLinear,
         PiecewiseQuadratic,
@@ -720,28 +773,12 @@ def _setup_pyapprox_adaptive_sparse_grid_fitter(
 
     bkd = NumpyBkd()
 
-    bounds = np.asarray(bounds, dtype=float)
-    expected_shape = (n_parameters, 2)
-    if bounds.shape != expected_shape:
-        raise ValueError(
-            f"bounds must have shape {expected_shape}. Received {bounds.shape}."
-        )
-
-    if np.any(bounds[:, 1] <= bounds[:, 0]):
-        raise ValueError(
-            "Each parameter upper bound must be greater than its lower bound."
-        )
-
+    bounds = _validated_sparse_grid_bounds(bounds, n_parameters)
     marginals = [
         UniformMarginal(float(bounds[ii, 0]), float(bounds[ii, 1]), bkd)
         for ii in range(n_parameters)
     ]
-
-    basis_type = basis_type.lower().strip()
-    if basis_type not in ("lagrange", "piecewise"):
-        raise ValueError(
-            f"basis_type must be 'lagrange' or 'piecewise'. Got '{basis_type}'."
-        )
+    basis_type = _normalized_sparse_grid_basis_type(basis_type)
 
     if basis_type == "lagrange":
         factories = [
@@ -750,9 +787,7 @@ def _setup_pyapprox_adaptive_sparse_grid_fitter(
         ]
         growth = ClenshawCurtisGrowthRule()
     else:
-        if piecewise_degree not in (1, 2, 3):
-            raise ValueError("piecewise_degree must be 1, 2, or 3")
-
+        _check_piecewise_degree(piecewise_degree)
         basis_class = {
             1: PiecewiseLinear,
             2: PiecewiseQuadratic,
@@ -2760,14 +2795,17 @@ class AdaptiveSurrogate:
 
 class SparseGridAdaptiveSurrogate(AdaptiveSurrogate):
     """
-    Adaptive surrogate wrapper for PyApprox sparse-grid surrogate objects.
+    Adaptive surrogate wrapper for sparse-grid surrogate objects.
 
-    The retained surrogate objects are PyApprox fitter results. This subclass
+    The retained surrogate objects are
+    :class:`~matcal.core.portable_sparse_grid.PortableSparseGridFitResult`
+    objects, which need only NumPy, or PyApprox fitter results for bases
+    without a portable form. Both expose ``result.surrogate``. This subclass
     handles the additional steps required to evaluate those objects:
 
     * process MatCal-style positional, keyword, dictionary, or batch inputs;
     * check parameter bounds;
-    * evaluate the PyApprox sparse-grid surrogate in original input parameter space; and
+    * evaluate the sparse-grid surrogate in original input parameter space; and
     * package the response with the independent-variable values.
 
     Surrogate-object retention, score histories, test data storage, and
@@ -2776,7 +2814,8 @@ class SparseGridAdaptiveSurrogate(AdaptiveSurrogate):
     """
     def _evaluate_surrogate_object(self, result, *args, batch_evaluate=False,
                                 transpose=True, **kwargs):
-        # Stored object is a PyApprox fitter.result().
+        # Stored object is a PortableSparseGridFitResult or a PyApprox
+        # fitter.result(); both evaluate with the same call.
         surrogate_fun = result.surrogate
 
         params_array = _process_surrogate_args_call(
@@ -2818,7 +2857,7 @@ class SparseGridAdaptiveSurrogate(AdaptiveSurrogate):
     def __call__(self, *args, surrogate_index="best", batch_evaluate=False,
                  transpose=True, **kwargs):
         """
-        Evaluate a retained PyApprox sparse-grid surrogate.
+        Evaluate a retained sparse-grid surrogate.
 
         See :meth:`AdaptiveSurrogate.__call__` for the retained-surrogate
         selection rules. This subclass uses ``transpose=True`` by default
@@ -3495,7 +3534,13 @@ class SparseGridAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
       1 (linear), 2 (quadratic), or 3 (cubic). More stable for non-smooth responses.
 
     Use :meth:`set_sparse_grid_basis` to choose the basis.
-    
+
+    Surrogates with the Lagrange basis are saved as
+    :class:`~matcal.core.portable_sparse_grid.PortableSparseGridFitResult`
+    objects, which load and evaluate without PyApprox. Surrogates with the
+    piecewise basis are saved as PyApprox fit results and need a compatible
+    PyApprox version to load.
+
     These generally behave well for larger parameter spaces.
     Some downsides for these surrogates
     is that one must be trained independently for each response of interest. 
@@ -3529,6 +3574,7 @@ class SparseGridAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
             max_level=self._sg_max_level,
             pnorm=self._sg_pnorm,
         )
+        self._warn_if_saved_surrogate_needs_pyapprox()
 
         # Run at least one refinement step, then check the existing criteria.
         while True:
@@ -3552,7 +3598,7 @@ class SparseGridAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
             fitter.step_values(new_vals.T)
 
             # Store this iteration's surrogate.
-            result = fitter.result()
+            result = self._retainable_sparse_grid_result(fitter.result())
             self._surrogate._add_iteration(result, self._results.number_of_evaluations)
 
             # Persist after each batch.
@@ -3563,6 +3609,21 @@ class SparseGridAdaptiveSurrogateStudy(AdaptiveSurrogateStudyBase):
                 break
 
         return self._results
+
+    def _warn_if_saved_surrogate_needs_pyapprox(self) -> None:
+        if self._sg_basis_type != "lagrange":
+            logger.warning(
+                f"Sparse grids with the '{self._sg_basis_type}' basis are saved "
+                "as PyApprox objects; loading the saved surrogate needs a "
+                "compatible PyApprox version."
+            )
+
+    def _retainable_sparse_grid_result(self, result: Any) -> Any:
+        """Return the fit result to store: a portable copy for the Lagrange
+        basis, otherwise the PyApprox result itself."""
+        if self._sg_basis_type != "lagrange":
+            return result
+        return portable_sparse_grid_from_pyapprox(result, self._bounds)
 
     def _populate_parameter_evaluations_adaptive(self, samples):
         samples = np.asarray(samples, dtype=float)
