@@ -14,7 +14,7 @@ dependencies = [
     "numpy",
     "exodus_helper",
     "h5py",
-    "pyapprox @ git+https://github.com/sandialabs/pyapprox.git@dev/main#subdirectory=packages/pyapprox",
+    "pyapprox @ git+https://github.com/sandialabs/pyapprox.git@8f80e7449e2e24017e0444b424dc0479e359412b#subdirectory=packages/pyapprox",
     "numba",
     "jinja2",
     "matplotlib",

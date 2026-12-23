@@ -704,7 +704,7 @@ def _setup_pyapprox_adaptive_sparse_grid_fitter(
         ClenshawCurtisLagrangeFactory,
         PiecewiseFactory,
     )
-    from pyapprox.surrogates.affine.indices import (
+    from pyapprox.multiindex import (
         ClenshawCurtisGrowthRule,
         CubicNestedGrowthRule,
         MaxLevelCriteria,
@@ -712,7 +712,7 @@ def _setup_pyapprox_adaptive_sparse_grid_fitter(
     from pyapprox.surrogates.sparsegrids.error_indicators import (
         L2SurplusIndicator,
     )
-    from pyapprox.surrogates.affine.univariate.piecewisepoly import (
+    from pyapprox.polynomials.univariate.piecewisepoly import (
         PiecewiseCubic,
         PiecewiseLinear,
         PiecewiseQuadratic,
